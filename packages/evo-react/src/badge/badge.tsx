@@ -21,12 +21,11 @@ import "@ebay/skin/badge.mjs";
  */
 export function EvoBadge({
   number,
-  type,
+  role = "img",
   a11yText = number ? `${number} notifications` : "notification",
   className,
   ...rest
 }: EvoBadgeProps) {
-  const role = type === "icon" ? undefined : "img";
   const ariaLabel = a11yText ?? undefined;
 
   if (number == null) {
@@ -35,7 +34,7 @@ export function EvoBadge({
         {...rest}
         className={classNames("badge", className)}
         aria-label={ariaLabel}
-        role={role}
+        role={role ?? undefined}
       />
     );
   }
@@ -46,7 +45,7 @@ export function EvoBadge({
         {...rest}
         className={classNames("badge", className)}
         aria-label={ariaLabel}
-        role={role}
+        role={role ?? undefined}
       >
         99+
       </span>
@@ -59,7 +58,7 @@ export function EvoBadge({
         {...rest}
         className={classNames("badge", "badge--circle", className)}
         aria-label={ariaLabel}
-        role={role}
+        role={role ?? undefined}
       >
         {number}
       </span>
