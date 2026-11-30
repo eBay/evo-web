@@ -154,6 +154,8 @@
     text-align: center;
     width: 48px;
 
+    // DEPRECATED: the spin-button and `[type="number"]` rules below are removed in the
+    // next major version. Use `type="text"` with `role="spinbutton"` instead.
     &::-webkit-outer-spin-button,
     &::-webkit-inner-spin-button {
         -webkit-appearance: none;
