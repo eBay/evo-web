@@ -43,28 +43,31 @@ describe("evo-number-input", () => {
 
   it("drops typed text that isn't part of a whole number", async () => {
     const component = await render(Default, { value: 1 });
-    const input = component.getByLabelText<HTMLInputElement>("Enter a number");
+    const input = component.getByLabelText("Enter a number");
     await userEvent.click(input);
-    input.setSelectionRange(1, 1);
 
-    await userEvent.keyboard(".");
+    await userEvent.keyboard("{ArrowRight}.5");
 
-    await waitFor(() => expect(input).toHaveValue("1"));
+    await waitFor(() => expect(input).toHaveValue("15"));
   });
 
-  it("steps with the arrow keys and jumps to the bounds with Home and End", async () => {
-    const component = await render(Default, { min: 1, max: 5, value: 2 });
+  it("steps with the arrow keys unless keydown is canceled", async () => {
+    const component = await render(Default, {
+      value: 2,
+      onKeyDown(e: KeyboardEvent) {
+        if (e.shiftKey) e.preventDefault();
+      },
+    });
     const input = component.getByRole("spinbutton");
     await userEvent.click(input);
 
     await userEvent.keyboard("{ArrowUp}");
     await waitFor(() => expect(input).toHaveAttribute("aria-valuenow", "3"));
-    await userEvent.keyboard("{ArrowDown}{ArrowDown}");
-    await waitFor(() => expect(input).toHaveValue("1"));
-    await userEvent.keyboard("{End}");
-    await waitFor(() => expect(input).toHaveValue("5"));
-    await userEvent.keyboard("{Home}");
-    await waitFor(() => expect(input).toHaveValue("1"));
+    await userEvent.keyboard("{ArrowDown}");
+    await waitFor(() => expect(input).toHaveValue("2"));
+
+    await userEvent.keyboard("{Shift>}{ArrowDown}{/Shift}{ArrowUp}");
+    await waitFor(() => expect(input).toHaveValue("3"));
   });
 
   it("shows delete at a configured minimum", async () => {

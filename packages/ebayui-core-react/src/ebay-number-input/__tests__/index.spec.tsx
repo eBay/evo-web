@@ -147,21 +147,27 @@ describe("given a number input textbox when typing", () => {
         expect(input).toHaveValue("1");
     });
 
-    it("should step with the arrow keys and jump to the bounds with Home and End", () => {
+    it("should step with the arrow keys", () => {
         const onInputChange = vi.fn();
-        const { getByRole } = render(<EbayNumberInput min={1} max={5} value={2} onInputChange={onInputChange} />);
+        const { getByRole } = render(
+            <EbayNumberInput value={2} onInputChange={(e, { value }) => onInputChange(e.target.value, value)} />,
+        );
         const input = getByRole("spinbutton");
 
         fireEvent.keyDown(input, { key: "ArrowUp" });
         expect(input).toHaveAttribute("aria-valuenow", "3");
+        expect(onInputChange).toHaveBeenLastCalledWith("3", 3);
         fireEvent.keyDown(input, { key: "ArrowDown" });
-        fireEvent.keyDown(input, { key: "ArrowDown" });
-        expect(input).toHaveValue("1");
-        fireEvent.keyDown(input, { key: "End" });
-        expect(input).toHaveValue("5");
-        fireEvent.keyDown(input, { key: "Home" });
-        expect(input).toHaveValue("1");
-        expect(onInputChange).toHaveBeenLastCalledWith(expect.anything(), { value: 1 });
+        expect(input).toHaveValue("2");
+    });
+
+    it("should not step when keydown is canceled", () => {
+        const { getByRole } = render(<EbayNumberInput value={2} onKeyDown={(e) => e.preventDefault()} />);
+        const input = getByRole("spinbutton");
+
+        fireEvent.keyDown(input, { key: "ArrowUp" });
+
+        expect(input).toHaveValue("2");
     });
 });
 

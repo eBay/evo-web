@@ -84,19 +84,13 @@ export type Input = Omit<TextboxInput, "value" | "valueChange"> & {
       value = checkBoundary(parseInt(newValue, 10), 0);
     }
     onKeyDown(e, el) {
-      const next = controlsDisabled
-        ? undefined
-        : {
-            ArrowUp: checkBoundary(displayValue, 1),
-            ArrowDown: checkBoundary(displayValue, -1),
-            Home: min,
-            End: max,
-          }[e.key];
-      if (next !== undefined && Number.isFinite(next)) {
-        e.preventDefault();
-        value = next;
-      }
       onKeyDown && onKeyDown(e, el);
+
+      const inc = e.key === "ArrowUp" ? 1 : e.key === "ArrowDown" ? -1 : 0;
+      if (inc && !controlsDisabled && !e.defaultPrevented) {
+        e.preventDefault();
+        value = checkBoundary(displayValue, inc);
+      }
     }
   >
     <@prefixIcon>

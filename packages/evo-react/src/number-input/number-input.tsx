@@ -154,32 +154,21 @@ export function EvoNumberInput({
 
   const handleKeyDown = useCallback(
     (event: KeyboardEvent<HTMLInputElement>) => {
-      const keyValues: Partial<Record<string, number>> = {
-        ArrowUp: checkBoundary(displayValue + 1),
-        ArrowDown: checkBoundary(displayValue - 1),
-        Home: resolvedMin,
-        End: resolvedMax,
-      };
-      const nextValue = controlsDisabled ? undefined : keyValues[event.key];
-      if (nextValue !== undefined && Number.isFinite(nextValue)) {
+      onKeyDown?.(event);
+
+      const inc =
+        event.key === "ArrowUp" ? 1 : event.key === "ArrowDown" ? -1 : 0;
+      if (inc && !controlsDisabled && !event.defaultPrevented) {
+        const nextValue = checkBoundary(displayValue + inc);
+
         event.preventDefault();
         if (value === undefined) {
           setUncontrolledValue(nextValue);
         }
         onChange?.(nextValue);
       }
-      onKeyDown?.(event);
     },
-    [
-      checkBoundary,
-      controlsDisabled,
-      displayValue,
-      onChange,
-      onKeyDown,
-      resolvedMax,
-      resolvedMin,
-      value,
-    ],
+    [checkBoundary, controlsDisabled, displayValue, onChange, onKeyDown, value],
   );
 
   const prefix = useMemo(

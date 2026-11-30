@@ -92,25 +92,15 @@ class NumberInput extends Marko.Component<Input, State> {
     }
 
     handleKeydown(event: TextboxEvent) {
-        const { key } = event.originalEvent as KeyboardEvent;
-        const keyValues: Partial<Record<string, number>> = {
-            ArrowUp: this.checkBoundary(this.state.value, 1),
-            ArrowDown: this.checkBoundary(this.state.value, -1),
-            Home: this.state.min,
-            End: this.state.max,
-        };
-        const value = this.input.readonly ? undefined : keyValues[key];
-        if (value !== undefined && Number.isFinite(value)) {
-            event.originalEvent.preventDefault();
-            this.state.value = value;
-            this.textbox.value = value.toString();
-            this.emit("input-change", {
-                originalEvent: event.originalEvent,
-                value,
-            });
-            this.emit("change", { originalEvent: event.originalEvent, value });
-        }
         this.emit("keydown", event);
+
+        const { key, defaultPrevented } = event.originalEvent as KeyboardEvent;
+        const inc = key === "ArrowUp" ? 1 : key === "ArrowDown" ? -1 : 0;
+        if (inc && !this.input.readonly && !defaultPrevented) {
+            event.originalEvent.preventDefault();
+            this.textbox.value = (this.state.value + inc).toString();
+            this.updateInputValue(event);
+        }
     }
 
     handleAnimation(action: string) {

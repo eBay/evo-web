@@ -95,19 +95,17 @@ const EbayNumberInput: FC<EbayNumberInputProps> = (props) => {
     };
 
     const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>, eventProps: { value: string }) => {
-        const keyValues: Partial<Record<string, number>> = {
-            ArrowUp: checkBoundary(inputValue, 1),
-            ArrowDown: checkBoundary(inputValue, -1),
-            Home: min,
-            End: max,
-        };
-        const newValue = rest.readOnly ? undefined : keyValues[e.key];
-        if (newValue !== undefined && Number.isFinite(newValue)) {
+        onKeyDown(e, { value: Number(eventProps.value) });
+
+        const inc = e.key === "ArrowUp" ? 1 : e.key === "ArrowDown" ? -1 : 0;
+        if (inc && !rest.readOnly && !e.defaultPrevented) {
+            const newValue = checkBoundary(inputValue, inc);
+
             e.preventDefault();
+            e.currentTarget.value = String(newValue);
             setInputValue(newValue);
             onInputChange(e as unknown as React.ChangeEvent<HTMLInputElement>, { value: newValue });
         }
-        onKeyDown(e, { value: Number(eventProps.value) });
     };
 
     const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>, eventProps: { value: string }) => {

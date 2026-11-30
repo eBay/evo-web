@@ -111,36 +111,31 @@ describe("evo-number-input", () => {
     );
     const input = screen.getByRole("spinbutton", { name: "Item quantity" });
     await user.click(input);
-    (input.element() as HTMLInputElement).setSelectionRange(1, 1);
 
-    await user.keyboard(".");
+    await user.keyboard("{ArrowRight}.5");
 
-    await expect.element(input).toHaveValue("1");
+    await expect.element(input).toHaveValue("15");
   });
 
-  it("steps with the arrow keys and jumps to the bounds with Home and End", async () => {
+  it("steps with the arrow keys unless keydown is canceled", async () => {
     const onChange = vi.fn();
     const screen = await render(
       <EvoNumberInput
         a11yText="Item quantity"
-        min={1}
-        max={5}
         defaultValue={2}
         onChange={onChange}
+        onKeyDown={(event) => event.shiftKey && event.preventDefault()}
       />,
     );
     const input = screen.getByRole("spinbutton", { name: "Item quantity" });
     await user.click(input);
 
-    await user.keyboard("{ArrowUp}");
+    await user.keyboard("{ArrowUp}{ArrowUp}{ArrowDown}");
     await expect.element(input).toHaveAttribute("aria-valuenow", "3");
-    await user.keyboard("{ArrowDown}{ArrowDown}");
-    await expect.element(input).toHaveValue("1");
-    await user.keyboard("{End}");
-    await expect.element(input).toHaveValue("5");
-    await user.keyboard("{Home}");
-    await expect.element(input).toHaveValue("1");
-    expect(onChange).toHaveBeenLastCalledWith(1);
+    expect(onChange).toHaveBeenLastCalledWith(3);
+
+    await user.keyboard("{Shift>}{ArrowDown}{/Shift}{ArrowUp}");
+    await expect.element(input).toHaveValue("4");
   });
 
   it("updates an uncontrolled value and calls onChange after incrementing", async () => {

@@ -11,18 +11,14 @@ export default class {
       const trash = widgetEl.querySelector("button.number-input__delete");
 
       function updateValue(inc = 0) {
-        const value = parseInt(input.value, 10) || 0;
-        let newValue = value;
-        if ((value > 0 && inc < 0) || inc > 0) {
-          newValue = value + inc;
-        }
+        const min = Number(input.getAttribute("aria-valuemin"));
+        const max = Number(input.getAttribute("aria-valuemax") ?? Infinity);
+        const value = (parseInt(input.value, 10) || 0) + inc;
+        const newValue = Math.min(Math.max(value, min), max);
         input.value = newValue;
         input.setAttribute("aria-valuenow", newValue);
-        if (newValue === 0) {
-          decrement.setAttribute("disabled", "true");
-        } else {
-          decrement.removeAttribute("disabled");
-        }
+        decrement.disabled = newValue === min;
+        increment.disabled = newValue === max;
         if (trash && newValue === 1) {
           widgetEl.classList.add("number-input--show-delete");
         } else {
