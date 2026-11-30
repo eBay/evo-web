@@ -55,6 +55,7 @@
 .signal {
     @include typography.small;
 
+    align-items: center;
     background-color: var(--signal-default-background);
     border: 1px solid var(--signal-default-border);
     border-radius: var(--radius-medium);
@@ -86,8 +87,6 @@
 
 .signal > svg.icon {
     flex-shrink: 0;
-    margin-block-start: var(--spacing-25);
-    margin-block-start: calc((1lh - 12px) / 2);
 }
 
 .signal--truncated {
@@ -98,6 +97,8 @@
 }
 
 .signal--truncated > svg.icon {
+    margin-block-start: var(--spacing-25);
+    margin-block-start: calc((1lh - 12px) / 2);
     margin-inline-end: var(--spacing-50);
     vertical-align: top;
 }
