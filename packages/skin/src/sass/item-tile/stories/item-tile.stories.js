@@ -156,3 +156,168 @@ export const listView = () => `
     </div>
 </div>
 `;
+
+export const galleryViewLongWord = () => `
+<div style="display: flex; gap: 16px; width: 400px">
+    <div style="flex: 1">
+        <div class="item-tile">
+            <div class="item-tile__header">
+                <div class="file-preview-card">
+                    <div class="file-preview-card__body">
+                        <a href="https://ebay.com">
+                            <img
+                                class="file-preview-card__asset"
+                                src="https://ir.ebaystatic.com/cr/v/c01/skin/docs/tb-real-square-pic.jpg"
+                                alt="Puma..."
+                            />
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="item-tile__body">
+                <div class="item-tile__section-secondary">
+                    <a href="https://ebay.com?random=1" class="item-tile__title">
+                        SupercalifragilisticexpialidociousSupercalifragilisticexpialidociousSupercalifragilisticexpialidocious
+                    </a>
+                    <div class="item-tile__subtitle">
+                        Brand new
+                    </div>
+                </div>
+                <div class="item-tile__section-tertiary">
+                    <p>$29.99</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div style="flex: 1">
+        <div class="item-tile">
+            <div class="item-tile__header">
+                <div class="file-preview-card">
+                    <div class="file-preview-card__body">
+                        <a href="https://ebay.com">
+                            <img
+                                class="file-preview-card__asset"
+                                src="https://ir.ebaystatic.com/cr/v/c01/skin/docs/tb-real-square-pic.jpg"
+                                alt="Puma..."
+                            />
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="item-tile__body">
+                <div class="item-tile__section-secondary">
+                    <a href="https://ebay.com?random=1" class="item-tile__title">
+                        PUMA Men's Astro Kicks Sneakers
+                    </a>
+                    <div class="item-tile__subtitle">
+                        Brand new
+                    </div>
+                </div>
+                <div class="item-tile__section-tertiary">
+                    <p>$29.99</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+`;
+
+export const galleryViewLongWordDetails = () => `
+<div style="display: flex; gap: 16px; width: 400px">
+    <div style="flex: 1">
+        <div class="item-tile">
+            <div class="item-tile__header">
+                <div class="file-preview-card">
+                    <div class="file-preview-card__body">
+                        <a href="https://ebay.com">
+                            <img
+                                class="file-preview-card__asset"
+                                src="https://ir.ebaystatic.com/cr/v/c01/skin/docs/tb-real-square-pic.jpg"
+                                alt="Puma..."
+                            />
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="item-tile__body">
+                <div class="item-tile__section-secondary">
+                    <a href="https://ebay.com?random=1" class="item-tile__title">
+                        PUMA Men's Astro Kicks Sneakers
+                    </a>
+                    <div class="item-tile__subtitle">
+                        SupercalifragilisticexpialidociousSupercalifragilisticexpialidociousSupercalifragilisticexpialidocious
+                    </div>
+                </div>
+                <div class="item-tile__section-tertiary">
+                    <p>SupercalifragilisticexpialidociousSupercalifragilisticexpialidociousSupercalifragilisticexpialidocious</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div style="flex: 1">
+        <div class="item-tile">
+            <div class="item-tile__header">
+                <div class="file-preview-card">
+                    <div class="file-preview-card__body">
+                        <a href="https://ebay.com">
+                            <img
+                                class="file-preview-card__asset"
+                                src="https://ir.ebaystatic.com/cr/v/c01/skin/docs/tb-real-square-pic.jpg"
+                                alt="Puma..."
+                            />
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="item-tile__body">
+                <div class="item-tile__section-secondary">
+                    <a href="https://ebay.com?random=1" class="item-tile__title">
+                        PUMA Men's Astro Kicks Sneakers
+                    </a>
+                    <div class="item-tile__subtitle">
+                        Brand new
+                    </div>
+                </div>
+                <div class="item-tile__section-tertiary">
+                    <p>$29.99</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+`;
+
+export const listViewLongWord = () => `
+<div style="display: flex; width: 400px">
+    <div style="flex: 1">
+        <div class="item-tile item-tile--list-view">
+            <div class="item-tile__header">
+                <div class="file-preview-card">
+                    <div class="file-preview-card__body">
+                        <a href="https://ebay.com">
+                            <img
+                                class="file-preview-card__asset"
+                                src="https://ir.ebaystatic.com/cr/v/c01/skin/docs/tb-real-square-pic.jpg"
+                                alt="Puma..."
+                            />
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="item-tile__body">
+                <div class="item-tile__section-secondary">
+                    <a href="https://ebay.com?random=1" class="item-tile__title">
+                        SupercalifragilisticexpialidociousSupercalifragilisticexpialidociousSupercalifragilisticexpialidocious
+                    </a>
+                    <div class="item-tile__subtitle">
+                        Brand new
+                    </div>
+                </div>
+                <div class="item-tile__section-tertiary">
+                    <p>$29.99</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+`;
