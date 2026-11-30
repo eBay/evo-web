@@ -543,5 +543,5 @@ Keep component entries concise. App owners read these files, not component autho
 - [ ] Story export names follow the semantic naming convention and avoid redundant `WithCustomX` constructions
 - [ ] Story content uses coherent, realistic examples instead of placeholder copy.
 - [ ] App migration skill has a linked `components/evo-{name}.md` file and no inline component details in `SKILL.md`
-- [ ] `npm run build -w packages/evo-react` passes
+- [ ] `pnpm --filter packages/evo-react run build` passes
 - [ ] Changeset added in `.changeset/` with `patch` bump for `@evo-web/react` (`@evo-web/react` is still experimental, so all additions use `patch`). Keep the description to one short line — e.g. `Add EvoFoo component.` — no bullet points or implementation details.

@@ -80,7 +80,9 @@
         "shaka-player": "5.0.2"
     },
     "devDependencies": {
+        "@ebay/skin": "workspace:^",
         "@marko/compiler": "^5.43.5",
+        "@marko/runtime-tags": "6.5.1",
         "marko": "^5.43.0"
     },
     "peerDependencies": {

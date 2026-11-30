@@ -75,6 +75,7 @@
         "react-remove-scroll": "^2.7.2"
     },
     "devDependencies": {
+        "@ebay/skin": "workspace:^",
         "@vitejs/plugin-react": "^5.1.3"
     },
     "peerDependencies": {

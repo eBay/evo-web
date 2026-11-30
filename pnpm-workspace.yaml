@@ -1,0 +1,13 @@
+packages:
+  - packages/*
+
+allowBuilds:
+  "@parcel/watcher": false
+  "@percy/core": false
+  "@percy/storybook": false
+  core-js-pure: false
+  esbuild: true
+  protobufjs: false
+
+patchedDependencies:
+  storybook@10.6.0: patches/storybook@10.6.0.patch
