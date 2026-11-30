@@ -12,14 +12,13 @@ exports[`cta-button > passes through additional html attributes 1`] = `
     class="cta-btn__cell"
   >
     <span />
-    <!--M#s0-4-0-->
     <svg
       aria-hidden="true"
       class="icon icon--24"
-      data-marko-key="@svg s0-4-0"
     >
+      <!--M#s0-4-0-1-->
       <defs
-        data-marko-key="@defs s0-4-0"
+        data-marko-key="@defs s0-4-0-1"
       >
         <symbol
           id="icon-arrow-right-24"
@@ -30,11 +29,11 @@ exports[`cta-button > passes through additional html attributes 1`] = `
           />
         </symbol>
       </defs>
+      <!--M/-->
       <use
         href="#icon-arrow-right-24"
       />
     </svg>
-    <!--M/-->
   </span>
 </a>
 `;
@@ -51,14 +50,13 @@ exports[`cta-button > passes through additional html attributes 2`] = `
     class="cta-btn__cell"
   >
     <span />
-    <!--M#s0-4-0-->
     <svg
       aria-hidden="true"
       class="icon icon--24"
-      data-marko-key="@svg s0-4-0"
     >
+      <!--M#s0-4-0-1-->
       <defs
-        data-marko-key="@defs s0-4-0"
+        data-marko-key="@defs s0-4-0-1"
       >
         <symbol
           id="icon-arrow-right-24"
@@ -69,11 +67,11 @@ exports[`cta-button > passes through additional html attributes 2`] = `
           />
         </symbol>
       </defs>
+      <!--M/-->
       <use
         href="#icon-arrow-right-24"
       />
     </svg>
-    <!--M/-->
   </span>
 </a>
 `;
@@ -100,14 +98,13 @@ exports[`cta-button > renders small cta button 1`] = `
     <span>
       CTA Text
     </span>
-    <!--M#s0-4-0-->
     <svg
       aria-hidden="true"
       class="icon icon--24"
-      data-marko-key="@svg s0-4-0"
     >
+      <!--M#s0-4-0-1-->
       <defs
-        data-marko-key="@defs s0-4-0"
+        data-marko-key="@defs s0-4-0-1"
       >
         <symbol
           id="icon-arrow-right-24"
@@ -118,11 +115,11 @@ exports[`cta-button > renders small cta button 1`] = `
           />
         </symbol>
       </defs>
+      <!--M/-->
       <use
         href="#icon-arrow-right-24"
       />
     </svg>
-    <!--M/-->
   </span>
 </a>
 `;
