@@ -265,6 +265,18 @@ span.filter-menu-button__radio svg.icon--checked {
 .filter-menu-button__item[aria-disabled="true"]:hover {
     background-color: inherit;
 }
+.filter-menu-button__item:has(:disabled) {
+    color: var(--color-foreground-disabled);
+}
+.filter-menu-button__item:has(:disabled) span > svg {
+    color: var(--color-foreground-disabled);
+}
+.filter-menu-button__item:has(:disabled):hover {
+    background-color: inherit;
+}
+.filter-menu-button__item:has(:disabled):after {
+    content: none;
+}
 .filter-menu-button__item {
     overflow: hidden;
     position: relative;
@@ -400,6 +412,18 @@ button.filter-menu-button__footer[aria-disabled="true"] span > svg {
 button.filter-menu-button__footer:disabled:hover,
 button.filter-menu-button__footer[aria-disabled="true"]:hover {
     background-color: inherit;
+}
+button.filter-menu-button__footer:has(:disabled) {
+    color: var(--color-foreground-disabled);
+}
+button.filter-menu-button__footer:has(:disabled) span > svg {
+    color: var(--color-foreground-disabled);
+}
+button.filter-menu-button__footer:has(:disabled):hover {
+    background-color: inherit;
+}
+button.filter-menu-button__footer:has(:disabled):after {
+    content: none;
 }
 
 .filter-menu-button__text {

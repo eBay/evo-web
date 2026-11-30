@@ -213,3 +213,30 @@ describe("EbayFilterMenuButton", () => {
         expect(screen.queryByText("Filter Applied")).not.toBeInTheDocument();
     });
 });
+
+describe.each(["radio", "checkbox"] as const)("%s form disclosure", (type) => {
+    it("retains expanded state without declaring a menu popup", async () => {
+        render(
+            <EbayFilterMenuButton text="Menu" variant="form" type={type}>
+                <EbayFilterMenuItem value="a">Option 1</EbayFilterMenuItem>
+            </EbayFilterMenuButton>,
+        );
+        const trigger = screen.getByText("Menu").closest("button");
+        expect(trigger).not.toHaveAttribute("aria-haspopup");
+        expect(trigger).toHaveAttribute("aria-expanded", "false");
+        await userEvent.click(trigger!);
+        expect(trigger).toHaveAttribute("aria-expanded", "true");
+        expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+        await userEvent.click(trigger!);
+        expect(trigger).toHaveAttribute("aria-expanded", "false");
+    });
+});
+
+it("declares a menu popup in menu mode", () => {
+    render(
+        <EbayFilterMenuButton text="Menu">
+            <EbayFilterMenuItem>Option 1</EbayFilterMenuItem>
+        </EbayFilterMenuButton>,
+    );
+    expect(screen.getByText("Menu").closest("button")).toHaveAttribute("aria-haspopup", "true");
+});

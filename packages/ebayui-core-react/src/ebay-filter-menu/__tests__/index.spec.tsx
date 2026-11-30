@@ -176,7 +176,7 @@ describe("EbayFilterMenu Component", () => {
                 <EbayFilterMenuFooterButton>Submit</EbayFilterMenuFooterButton>
             </EbayFilterMenu>,
         );
-        const menuItems = screen.getAllByRole("menuitemcheckbox");
+        const menuItems = screen.getAllByRole("checkbox");
         await userEvent.click(menuItems[0]); // Select the first item
         const footerButton = screen.getByText("Submit");
         await userEvent.click(footerButton);
@@ -197,7 +197,7 @@ describe("EbayFilterMenu Component", () => {
                 <EbayFilterMenuFooterButton>Submit</EbayFilterMenuFooterButton>
             </EbayFilterMenu>,
         );
-        const menuItems = screen.getAllByRole("menuitemradio");
+        const menuItems = screen.getAllByRole("radio");
         await userEvent.click(menuItems[0]); // Select the first item
         const footerButton = screen.getByText("Submit");
         await userEvent.click(footerButton);
@@ -217,5 +217,30 @@ describe("EbayFilterMenu Component", () => {
         const footerButton = screen.getByRole("button");
         await userEvent.click(footerButton);
         expect(handleFooterClick).toHaveBeenCalled();
+    });
+});
+
+describe.each(["radio", "checkbox"] as const)("%s form semantics", (type) => {
+    it("exposes labelled native controls and their states without menu roles", () => {
+        render(
+            <EbayFilterMenu variant="form" type={type}>
+                <EbayFilterMenuItem value="selected" checked>
+                    Selected
+                </EbayFilterMenuItem>
+                <EbayFilterMenuItem value="disabled" disabled>
+                    Disabled
+                </EbayFilterMenuItem>
+            </EbayFilterMenu>,
+        );
+        expect(screen.getByRole(type, { name: "Selected" })).toBeChecked();
+        expect(screen.getByRole(type, { name: "Disabled" })).toBeDisabled();
+        expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+        expect(screen.queryByRole(`menuitem${type}`)).not.toBeInTheDocument();
+        for (const control of screen.getAllByRole(type)) {
+            const label = control.closest("label");
+            expect(label).not.toHaveAttribute("role");
+            expect(label).not.toHaveAttribute("aria-checked");
+            expect(label).not.toHaveAttribute("aria-disabled");
+        }
     });
 });

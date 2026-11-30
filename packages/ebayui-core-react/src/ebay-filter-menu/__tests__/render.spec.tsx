@@ -24,6 +24,16 @@ describe("<EbayFilterMenu /> rendering", () => {
         expect(container).toMatchSnapshot();
     });
 
+    it.each(["checkbox", "radio"] as const)("renders WithDisabledItem story as a %s form correctly", (type) => {
+        const { container } = render(<WithDisabledItem type={type} />);
+        expect(container).toMatchSnapshot();
+    });
+
+    it("renders WithFooterButton story as a form correctly", () => {
+        const { container } = render(<WithFooterButton variant="form" />);
+        expect(container).toMatchSnapshot();
+    });
+
     it("shouldn't change 'checked' for disabled items", async () => {
         render(<WithDisabledItem />);
 

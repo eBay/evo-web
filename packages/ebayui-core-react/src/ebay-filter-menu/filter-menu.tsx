@@ -100,7 +100,7 @@ const EbayFilterMenu: FC<EbayFilterMenuProps> = ({
     const menuRef = useRef<HTMLDivElement>(null);
     const isForm = variant === "form";
     const isRadio = type === "radio";
-    const baseClass = classPrefix || "filter-menu";
+    const baseClass = classPrefix || (isForm ? "filter-menu-form" : "filter-menu");
     const footerButton = findComponent(children, EbayFilterMenuFooterButton);
     const items = filterByType(children, EbayFilterMenuItem);
     const menuId = useRandomId();

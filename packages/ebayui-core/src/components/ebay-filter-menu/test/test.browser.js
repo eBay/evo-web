@@ -435,3 +435,26 @@ describe("given the menu item is disabled", () => {
         });
     });
 });
+
+describe.each(["radio", "checkbox"])("%s form semantics", (type) => {
+    it("exposes labelled native controls and their states without menu roles", async () => {
+        component = await render(Standard, {
+            variant: "form",
+            type,
+            item: addRenderBodies([
+                { value: "selected", renderBody: "Selected", checked: true },
+                { value: "disabled", renderBody: "Disabled", disabled: true },
+            ]),
+        });
+        expect(component.getByRole(type, { name: "Selected" })).toBeChecked();
+        expect(component.getByRole(type, { name: "Disabled" })).toBeDisabled();
+        expect(component.queryByRole("menu")).toBeNull();
+        expect(component.queryByRole(`menuitem${type}`)).toBeNull();
+        for (const control of component.getAllByRole(type)) {
+            const label = control.closest("label");
+            expect(label).not.toHaveAttribute("role");
+            expect(label).not.toHaveAttribute("aria-checked");
+            expect(label).not.toHaveAttribute("aria-disabled");
+        }
+    });
+});

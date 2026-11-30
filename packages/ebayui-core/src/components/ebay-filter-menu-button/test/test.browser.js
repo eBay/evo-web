@@ -22,6 +22,10 @@ describe("given the filter menu is in the default state", () => {
         filterButton = component.getAllByRole("button")[0];
     });
 
+    it("declares a menu popup in menu mode", () => {
+        expect(filterButton).toHaveAttribute("aria-haspopup", "true");
+    });
+
     describe("when the button is clicked once", () => {
         beforeEach(async () => {
             await fireEvent.click(filterButton);
@@ -376,5 +380,20 @@ describe("given the menu item is disabled", () => {
             const selectEvents = component.emitted("change");
             expect(selectEvents).to.length(0);
         });
+    });
+});
+
+describe.each(["radio", "checkbox"])("%s form disclosure", (type) => {
+    it("retains expanded state without declaring a menu popup", async () => {
+        component = await render(Default, { variant: "form", type });
+        const trigger = component.getAllByRole("button")[0];
+        expect(trigger).not.toHaveAttribute("aria-haspopup");
+        expect(trigger).toHaveAttribute("aria-expanded", "false");
+        await fireEvent.click(trigger);
+        expect(trigger).toHaveAttribute("aria-expanded", "true");
+        expect(component.getAllByRole(type).length).toBeGreaterThan(0);
+        expect(component.queryByRole("menu")).toBeNull();
+        await fireEvent.click(trigger);
+        expect(trigger).toHaveAttribute("aria-expanded", "false");
     });
 });
