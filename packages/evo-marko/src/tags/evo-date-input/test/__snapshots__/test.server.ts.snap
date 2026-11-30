@@ -24,6 +24,7 @@ exports[`evo-date-input SSR > renders default 1`] = `
           data-size="MM/DD/YYYY"
         >
           <input
+            aria-describedby="GENERATED-1"
             autocomplete="off"
             class="date-textbox__input"
             form="MARKO-ID-0"
@@ -32,6 +33,12 @@ exports[`evo-date-input SSR > renders default 1`] = `
             placeholder="MM/DD/YYYY"
             value=""
           />
+          <span
+            hidden=""
+            id="GENERATED-1"
+          >
+            MM/DD/YYYY
+          </span>
         </span>
         <input
           type="hidden"
@@ -39,7 +46,7 @@ exports[`evo-date-input SSR > renders default 1`] = `
         />
       </span>
       <button
-        aria-controls="GENERATED-2"
+        aria-controls="GENERATED-3"
         aria-expanded="false"
         aria-label="Open calendar"
         class="icon-btn icon-btn--transparent"
@@ -50,7 +57,7 @@ exports[`evo-date-input SSR > renders default 1`] = `
           class="icon icon--24"
         >
           <symbol
-            id="GENERATED-1"
+            id="GENERATED-2"
             viewBox="0 0 24 24"
           >
             <path
@@ -69,7 +76,7 @@ exports[`evo-date-input SSR > renders default 1`] = `
   <div
     class="date-textbox__popover"
     hidden=""
-    id="GENERATED-2"
+    id="GENERATED-3"
     style="visibility:hidden"
   >
     <div
@@ -91,7 +98,7 @@ exports[`evo-date-input SSR > renders default 1`] = `
               class="icon icon--24"
             >
               <symbol
-                id="GENERATED-3"
+                id="GENERATED-4"
                 viewBox="0 0 24 24"
               >
                 <path
@@ -116,7 +123,7 @@ exports[`evo-date-input SSR > renders default 1`] = `
               class="icon icon--24"
             >
               <symbol
-                id="GENERATED-4"
+                id="GENERATED-5"
                 viewBox="0 0 24 24"
               >
                 <path
@@ -482,6 +489,7 @@ exports[`evo-date-input SSR > renders readonly with a disabled calendar trigger 
           data-size="MM/DD/YYYY"
         >
           <input
+            aria-describedby="GENERATED-1"
             autocomplete="off"
             class="date-textbox__input"
             form="MARKO-ID-0"
@@ -491,6 +499,12 @@ exports[`evo-date-input SSR > renders readonly with a disabled calendar trigger 
             readonly=""
             value=""
           />
+          <span
+            hidden=""
+            id="GENERATED-1"
+          >
+            MM/DD/YYYY
+          </span>
         </span>
         <input
           type="hidden"
@@ -498,7 +512,7 @@ exports[`evo-date-input SSR > renders readonly with a disabled calendar trigger 
         />
       </span>
       <button
-        aria-controls="GENERATED-2"
+        aria-controls="GENERATED-3"
         aria-expanded="false"
         aria-label="Open calendar"
         class="icon-btn icon-btn--transparent"
@@ -510,7 +524,7 @@ exports[`evo-date-input SSR > renders readonly with a disabled calendar trigger 
           class="icon icon--24"
         >
           <symbol
-            id="GENERATED-1"
+            id="GENERATED-2"
             viewBox="0 0 24 24"
           >
             <path
@@ -529,7 +543,7 @@ exports[`evo-date-input SSR > renders readonly with a disabled calendar trigger 
   <div
     class="date-textbox__popover"
     hidden=""
-    id="GENERATED-2"
+    id="GENERATED-3"
     style="visibility:hidden"
   >
     <div
@@ -551,7 +565,7 @@ exports[`evo-date-input SSR > renders readonly with a disabled calendar trigger 
               class="icon icon--24"
             >
               <symbol
-                id="GENERATED-3"
+                id="GENERATED-4"
                 viewBox="0 0 24 24"
               >
                 <path
@@ -576,7 +590,7 @@ exports[`evo-date-input SSR > renders readonly with a disabled calendar trigger 
               class="icon icon--24"
             >
               <symbol
-                id="GENERATED-4"
+                id="GENERATED-5"
                 viewBox="0 0 24 24"
               >
                 <path
@@ -942,6 +956,7 @@ exports[`evo-date-input SSR > renders with a value 1`] = `
           data-size="05/06/2024"
         >
           <input
+            aria-describedby="GENERATED-1"
             autocomplete="off"
             class="date-textbox__input"
             form="MARKO-ID-0"
@@ -950,6 +965,12 @@ exports[`evo-date-input SSR > renders with a value 1`] = `
             placeholder="MM/DD/YYYY"
             value="05/06/2024"
           />
+          <span
+            hidden=""
+            id="GENERATED-1"
+          >
+            MM/DD/YYYY
+          </span>
         </span>
         <input
           type="hidden"
@@ -957,7 +978,7 @@ exports[`evo-date-input SSR > renders with a value 1`] = `
         />
       </span>
       <button
-        aria-controls="GENERATED-2"
+        aria-controls="GENERATED-3"
         aria-expanded="false"
         aria-label="Open calendar"
         class="icon-btn icon-btn--transparent"
@@ -968,7 +989,7 @@ exports[`evo-date-input SSR > renders with a value 1`] = `
           class="icon icon--24"
         >
           <symbol
-            id="GENERATED-1"
+            id="GENERATED-2"
             viewBox="0 0 24 24"
           >
             <path
@@ -987,7 +1008,7 @@ exports[`evo-date-input SSR > renders with a value 1`] = `
   <div
     class="date-textbox__popover"
     hidden=""
-    id="GENERATED-2"
+    id="GENERATED-3"
     style="visibility:hidden"
   >
     <div
@@ -1009,7 +1030,7 @@ exports[`evo-date-input SSR > renders with a value 1`] = `
               class="icon icon--24"
             >
               <symbol
-                id="GENERATED-3"
+                id="GENERATED-4"
                 viewBox="0 0 24 24"
               >
                 <path
@@ -1034,7 +1055,7 @@ exports[`evo-date-input SSR > renders with a value 1`] = `
               class="icon icon--24"
             >
               <symbol
-                id="GENERATED-4"
+                id="GENERATED-5"
                 viewBox="0 0 24 24"
               >
                 <path

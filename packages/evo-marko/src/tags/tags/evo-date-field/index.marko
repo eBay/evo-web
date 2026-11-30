@@ -85,14 +85,12 @@ export interface Input {
 }>
 <const/commit(next: string) {
   const parsed = next.trim() ? parse(next, locale) : "";
-  if (parsed === null) {
-    draft = { key: value, text: next, invalid: true };
-    return false;
-  }
-  setValue(parsed);
-  return true;
+  setValue(parsed ?? "");
+  if (parsed === null) draft = { key: "", text: next, invalid: true };
+  return parsed !== null;
 }>
 <let/focused=false>
+<id/formatId>
 <const/rest=focused ? remainingFormat(text, locale) : undefined>
 
 // No element has this id, so the text inputs belong to no form, which only
@@ -104,6 +102,7 @@ export interface Input {
     id=id
     class="date-textbox__input"
     aria-label=ariaLabel
+    aria-describedby=formatId
     aria-invalid=(input.invalid || typed?.invalid) && "true"
     inputmode="numeric"
     autocomplete="off"
@@ -171,8 +170,8 @@ export interface Input {
     }
     onKeyDown(e, el) {
       const form = $hidden().form;
-      // Invalid text doesn't submit, as it blocks a native date input's form.
-      if (e.key === "Enter" && !e.isComposing && form && commit(el.value)) {
+      if (e.key === "Enter" && !e.isComposing && form) {
+        commit(el.value);
         submitImplicitly(form);
       }
     }
@@ -186,6 +185,7 @@ export interface Input {
       }
     }
   >
+  <span id=formatId hidden>${hint}</span>
   <if=rest>
     <span class="date-textbox__ghost" aria-hidden="true">
       <span>${text}</span>${rest}

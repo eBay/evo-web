@@ -118,6 +118,13 @@ describe("evo-date-input", () => {
     expect(document.activeElement).toBe(textbox);
   });
 
+  it("describes the format even once there's text", async () => {
+    const textbox = component.getByRole("textbox");
+    expect(textbox).toHaveAccessibleDescription("MM/DD/YYYY");
+    await userEvent.type(textbox, "12");
+    expect(textbox).toHaveAccessibleDescription("MM/DD/YYYY");
+  });
+
   it("shows the rest of the format while typing", async () => {
     const textbox = component.getByRole("textbox") as HTMLInputElement;
     const ghost = () =>
@@ -279,11 +286,28 @@ describe("evo-date-input", () => {
       expect(submitted).toHaveBeenCalledOnce();
     });
 
-    it("doesn't submit invalid text or past another field without a button", async () => {
+    it("submits an empty date instead of the old one when the text is invalid", async () => {
       await userEvent.fill(textbox, "99/99/9999");
       await userEvent.keyboard("{Enter}");
-      expect(submitted).not.toHaveBeenCalled();
+      expect(submitted).toHaveBeenLastCalledWith({ purchase: "" });
 
+      await userEvent.fill(textbox, "12/25/2024");
+      await userEvent.keyboard("{Enter}");
+      expect(submitted).toHaveBeenLastCalledWith({ purchase: "2024-12-25" });
+
+      const button = document.createElement("button");
+      button.textContent = "Submit";
+      form.append(button);
+      await userEvent.fill(textbox, "99/99/9999");
+      await userEvent.click(button);
+      expect(submitted).toHaveBeenCalledTimes(3);
+      expect(submitted).toHaveBeenLastCalledWith({ purchase: "" });
+      await expect.poll(() => textbox.ariaInvalid).toBe("true");
+      expect(textbox.value).toBe("99/99/9999");
+      expect(Object.fromEntries(new FormData(form))).toEqual({ purchase: "" });
+    });
+
+    it("doesn't submit on Enter past another field without a button", async () => {
       form.append(document.createElement("input"));
       await userEvent.fill(textbox, "12/25/2024");
       await userEvent.keyboard("{Enter}");

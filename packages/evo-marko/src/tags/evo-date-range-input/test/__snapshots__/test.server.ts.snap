@@ -26,6 +26,7 @@ exports[`evo-date-range-input SSR > renders default 1`] = `
           data-size="MM/DD/YYYY"
         >
           <input
+            aria-describedby="GENERATED-1"
             aria-label="Start"
             autocomplete="off"
             class="date-textbox__input"
@@ -35,6 +36,12 @@ exports[`evo-date-range-input SSR > renders default 1`] = `
             placeholder="MM/DD/YYYY"
             value=""
           />
+          <span
+            hidden=""
+            id="GENERATED-1"
+          >
+            MM/DD/YYYY
+          </span>
         </span>
         <input
           type="hidden"
@@ -51,6 +58,7 @@ exports[`evo-date-range-input SSR > renders default 1`] = `
           data-size="MM/DD/YYYY"
         >
           <input
+            aria-describedby="GENERATED-2"
             aria-label="End"
             autocomplete="off"
             class="date-textbox__input"
@@ -59,6 +67,12 @@ exports[`evo-date-range-input SSR > renders default 1`] = `
             placeholder="MM/DD/YYYY"
             value=""
           />
+          <span
+            hidden=""
+            id="GENERATED-2"
+          >
+            MM/DD/YYYY
+          </span>
         </span>
         <input
           type="hidden"
@@ -66,7 +80,7 @@ exports[`evo-date-range-input SSR > renders default 1`] = `
         />
       </span>
       <button
-        aria-controls="GENERATED-2"
+        aria-controls="GENERATED-4"
         aria-expanded="false"
         aria-label="Open calendar"
         class="icon-btn icon-btn--transparent"
@@ -77,7 +91,7 @@ exports[`evo-date-range-input SSR > renders default 1`] = `
           class="icon icon--24"
         >
           <symbol
-            id="GENERATED-1"
+            id="GENERATED-3"
             viewBox="0 0 24 24"
           >
             <path
@@ -96,7 +110,7 @@ exports[`evo-date-range-input SSR > renders default 1`] = `
   <div
     class="date-textbox__popover"
     hidden=""
-    id="GENERATED-2"
+    id="GENERATED-4"
     style="visibility:hidden"
   >
     <div
@@ -118,7 +132,7 @@ exports[`evo-date-range-input SSR > renders default 1`] = `
               class="icon icon--24"
             >
               <symbol
-                id="GENERATED-3"
+                id="GENERATED-5"
                 viewBox="0 0 24 24"
               >
                 <path
@@ -143,7 +157,7 @@ exports[`evo-date-range-input SSR > renders default 1`] = `
               class="icon icon--24"
             >
               <symbol
-                id="GENERATED-4"
+                id="GENERATED-6"
                 viewBox="0 0 24 24"
               >
                 <path

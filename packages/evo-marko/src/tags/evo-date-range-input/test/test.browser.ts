@@ -36,6 +36,8 @@ describe("evo-date-range-input", () => {
     expect(group).toContainElement(end);
     expect(start).toHaveAccessibleName("Start");
     expect(end).toHaveAccessibleName("End");
+    expect(start).toHaveAccessibleDescription("MM/DD/YYYY");
+    expect(end).toHaveAccessibleDescription("MM/DD/YYYY");
 
     await fireEvent.input(start, { target: { value: "12/08/2024" } });
     await fireEvent.change(start);
