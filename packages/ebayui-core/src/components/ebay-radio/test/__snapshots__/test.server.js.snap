@@ -26,14 +26,13 @@ exports[`passes through additional html attributes 2`] = `
     class="radio__icon"
     hidden=""
   >
-    <!--M#s0-5-0-->
     <svg
       aria-hidden="true"
       class="radio__unchecked"
-      data-marko-key="@svg s0-5-0"
     >
+      <!--M#s0-5-0-1-->
       <defs
-        data-marko-key="@defs s0-5-0"
+        data-marko-key="@defs s0-5-0-1"
       >
         <symbol
           id="icon-radio-unchecked-18"
@@ -46,19 +45,18 @@ exports[`passes through additional html attributes 2`] = `
           />
         </symbol>
       </defs>
+      <!--M/-->
       <use
         href="#icon-radio-unchecked-18"
       />
     </svg>
-    <!--M/-->
-    <!--M#s0-6-0-->
     <svg
       aria-hidden="true"
       class="radio__checked"
-      data-marko-key="@svg s0-6-0"
     >
+      <!--M#s0-6-0-1-->
       <defs
-        data-marko-key="@defs s0-6-0"
+        data-marko-key="@defs s0-6-0-1"
       >
         <symbol
           id="icon-radio-checked-18"
@@ -71,11 +69,11 @@ exports[`passes through additional html attributes 2`] = `
           />
         </symbol>
       </defs>
+      <!--M/-->
       <use
         href="#icon-radio-checked-18"
       />
     </svg>
-    <!--M/-->
   </span>
 </span>
 `;
@@ -101,14 +99,13 @@ exports[`renders default radio 2`] = `
     class="radio__icon"
     hidden=""
   >
-    <!--M#s0-5-0-->
     <svg
       aria-hidden="true"
       class="radio__unchecked"
-      data-marko-key="@svg s0-5-0"
     >
+      <!--M#s0-5-0-1-->
       <defs
-        data-marko-key="@defs s0-5-0"
+        data-marko-key="@defs s0-5-0-1"
       >
         <symbol
           id="icon-radio-unchecked-18"
@@ -121,19 +118,18 @@ exports[`renders default radio 2`] = `
           />
         </symbol>
       </defs>
+      <!--M/-->
       <use
         href="#icon-radio-unchecked-18"
       />
     </svg>
-    <!--M/-->
-    <!--M#s0-6-0-->
     <svg
       aria-hidden="true"
       class="radio__checked"
-      data-marko-key="@svg s0-6-0"
     >
+      <!--M#s0-6-0-1-->
       <defs
-        data-marko-key="@defs s0-6-0"
+        data-marko-key="@defs s0-6-0-1"
       >
         <symbol
           id="icon-radio-checked-18"
@@ -146,11 +142,11 @@ exports[`renders default radio 2`] = `
           />
         </symbol>
       </defs>
+      <!--M/-->
       <use
         href="#icon-radio-checked-18"
       />
     </svg>
-    <!--M/-->
   </span>
 </span>
 `;
@@ -160,14 +156,13 @@ exports[`renders default radio 3`] = `
   class="radio__icon"
   hidden=""
 >
-  <!--M#s0-5-0-->
   <svg
     aria-hidden="true"
     class="radio__unchecked"
-    data-marko-key="@svg s0-5-0"
   >
+    <!--M#s0-5-0-1-->
     <defs
-      data-marko-key="@defs s0-5-0"
+      data-marko-key="@defs s0-5-0-1"
     >
       <symbol
         id="icon-radio-unchecked-18"
@@ -180,19 +175,18 @@ exports[`renders default radio 3`] = `
         />
       </symbol>
     </defs>
+    <!--M/-->
     <use
       href="#icon-radio-unchecked-18"
     />
   </svg>
-  <!--M/-->
-  <!--M#s0-6-0-->
   <svg
     aria-hidden="true"
     class="radio__checked"
-    data-marko-key="@svg s0-6-0"
   >
+    <!--M#s0-6-0-1-->
     <defs
-      data-marko-key="@defs s0-6-0"
+      data-marko-key="@defs s0-6-0-1"
     >
       <symbol
         id="icon-radio-checked-18"
@@ -205,11 +199,11 @@ exports[`renders default radio 3`] = `
         />
       </symbol>
     </defs>
+    <!--M/-->
     <use
       href="#icon-radio-checked-18"
     />
   </svg>
-  <!--M/-->
 </span>
 `;
 

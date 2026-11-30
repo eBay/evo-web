@@ -4,6 +4,7 @@ import template from "../icons/ebay-add-24-icon/index.marko";
 import template2 from "../icons/ebay-arrow-left-24-icon/index.marko";
 import template3 from "../icons/ebay-arrow-right-24-icon/index.marko";
 import template4 from "../icons/ebay-ai-spectrum-16-colored-icon/index.marko";
+import template5 from "../icons/ebay-cart-24-icon/index.marko";
 
 afterEach(cleanup);
 
@@ -13,6 +14,7 @@ let component;
 function checkIfHidden() {
     const svg = document.body.firstChild;
 
+    expect(svg.tagName).to.equal("svg");
     expect(svg.style.position).to.equal(
         "absolute",
         "position should be absolute",
@@ -22,23 +24,10 @@ function checkIfHidden() {
 }
 
 function checkIcon(iconId) {
-    const svg = document.body.firstChild;
-    expect(svg.tagName).to.equal("svg");
-
-    let iconAdd;
-    svg.childNodes.forEach((child) => {
-        expect(child.tagName).to.match(/symbol|defs/);
-        if (child.id === iconId) {
-            if (iconAdd) {
-                throw new Error(`Found multiple ${iconId}, expect only 1.`);
-            } else {
-                iconAdd = child;
-            }
-        }
-    });
-    if (!iconAdd) {
-        throw new Error(`${iconId} is not being added into SVG symbols`);
-    }
+    const matches = document.querySelectorAll(`#${iconId}`);
+    expect(matches, `${iconId} should be defined once`).toHaveLength(1);
+    expect(matches[0]).toBeInstanceOf(SVGSymbolElement);
+    expect(matches[0].parentNode).to.equal(document.body.firstChild);
 }
 
 describe("rendering an icon in the browser", () => {
@@ -48,17 +37,23 @@ describe("rendering an icon in the browser", () => {
 
     it("should create root SVG", () => {
         checkIfHidden();
-        expect(() => checkIcon("icon-add-24")).to.not.throw(Error);
+        checkIcon("icon-add-24");
     });
 
     it("should not have defs tag", () => {
-        const icon = component.getByLabelText("icon");
+        expect(
+            component.getByLabelText("icon").querySelector("defs"),
+        ).toBeNull();
+    });
 
-        icon.childNodes.forEach((child) => {
-            expect(child.tagName).to.not.equal("DEFS");
-        });
-        const defs = document.body.firstChild.firstChild;
-        expect(defs.childNodes.length).to.equal(0);
+    it("should rerender after its symbol moves", async () => {
+        await component.rerender({ a11yText: "updated", class: "updated" });
+
+        const icon = component.getByLabelText("updated");
+        expect(icon.classList.contains("updated")).to.equal(true);
+        expect(icon.querySelectorAll("use")).toHaveLength(1);
+        expect(icon.querySelector("defs")).toBeNull();
+        checkIcon("icon-add-24");
     });
 });
 
@@ -71,19 +66,11 @@ describe("rendering multiple icons in the browser", () => {
         component = await render(template, { a11yText: "another icon" });
     });
 
-    it("should create root SVG", () => {
+    it("should define each symbol once in the root SVG", () => {
         checkIfHidden();
-        const svg = document.body.firstChild;
-        expect(svg.tagName).to.equal("svg");
-
-        expect(() => checkIcon("icon-add-24")).to.not.throw(Error);
-        expect(() => checkIcon("icon-arrow-right-24")).to.not.throw(Error);
-        expect(() => checkIcon("icon-arrow-left-24")).to.not.throw(Error);
-        // Should have at least 3 icon symbols
-        expect(svg.childNodes.length).to.be.greaterThan(3);
-
-        const defs = document.body.firstChild.firstChild;
-        expect(defs.childNodes.length).to.equal(0);
+        checkIcon("icon-add-24");
+        checkIcon("icon-arrow-right-24");
+        checkIcon("icon-arrow-left-24");
     });
 });
 
@@ -92,12 +79,27 @@ describe("rendering icons with defs in the browser", () => {
         await render(template4, { a11yText: "icon" });
     });
 
-    it("should create root SVG", () => {
+    it("should parse the symbol's gradient as SVG", () => {
         checkIfHidden();
-        const svg = document.body.firstChild;
-        expect(svg.tagName).to.equal("svg");
+        checkIcon("icon-ai-spectrum-16-colored");
+        expect(
+            document.getElementById("ref-ai-spectrum-16-colored"),
+        ).toBeInstanceOf(SVGLinearGradientElement);
+    });
+});
 
-        const defs = document.body.firstChild.firstChild;
-        expect(defs.tagName).to.equal("defs");
+describe("removing the first icon to render a symbol", () => {
+    beforeEach(async () => {
+        await render(template5, { a11yText: "first" });
+        cleanup();
+        component = await render(template5, { a11yText: "second" });
+    });
+
+    it("should keep the symbol for other icons", () => {
+        checkIcon("icon-cart-24");
+        expect(
+            component.getByLabelText("second").querySelector("use").getBBox()
+                .width,
+        ).toBeGreaterThan(0);
     });
 });
