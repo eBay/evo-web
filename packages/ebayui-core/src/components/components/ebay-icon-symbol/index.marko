@@ -1,0 +1,9 @@
+export interface Input {
+    symbol: () => string;
+}
+static function noop() {}
+$ (input as any).toJSON = noop;
+
+<defs key="defs">
+    <if(typeof window === "undefined")>$!{input.symbol()}</if>
+</defs>

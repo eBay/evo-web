@@ -1,20 +1,28 @@
 import { processHtmlAttributes } from "../../common/html-attributes";
+import type { WithNormalizedProps } from "../../global";
+static interface IconInput extends Omit<Marko.Input<"svg">, `on${string}`> {
+    _themes?: () => string;
+    _type: string;
+    _name: string;
+    _size?: string;
+    "a11y-variant"?: "label";
+    "a11y-text"?: Marko.HTMLAttributes["aria-label"];
+    "no-skin-classes"?: boolean;
+}
+export interface Input extends WithNormalizedProps<IconInput> {}
 static var isBrowser = typeof window !== "undefined";
 static var browserLookup: Record<string, unknown> = {};
-static function noop() {}
 $ const {
     _name,
     _size,
     _type,
     _themes,
-    _def,
     a11yText,
     a11yVariant,
     class: inputClass,
     noSkinClasses,
     ...htmlInput
 } = input;
-$ (input as any).toJSON = noop;
 static function getIconClass(type: string, name: string, size?: string) {
     if (size) {
         return `icon icon--${size}`;
@@ -37,24 +45,18 @@ $ var prefixSvg = _type === "icon" ? "icon-" : "";
     ...a11yAttributes
     ...processHtmlAttributes(htmlInput)
     class=[inputClass, !noSkinClasses && getIconClass(_type, _name, _size)]
-    key="svg"
     aria-labelledby=a11yText && !noTitle && component.elId("text")
     aria-label=noTitle && a11yText
 >
-    <!-- Here we check if we should render the inline svg symbol. -->
+    <!-- Only the first icon of each name renders its symbol, in the one part of an icon that hydrates. -->
     <!-- Server side we store a flag in `out.global` to check if the symbol was rendered. -->
-    <!-- Client side we check the `browserLookup` object to see if the symbol is already present in root svg. -->
-    $ var themes = _themes;
+    <!-- Client side we check the `browserLookup` object instead. -->
+    <!-- Deprecated: some apps read this `$global` key to skip rendering the icon tag. -->
     $ var lookupName = "rendered_ebay_icon_" + _name;
-    $ var renderDefs = !lookup[lookupName];
+    $ var renderSymbol = !lookup[lookupName];
     $ lookup[lookupName] = true;
-    <if(renderDefs && themes)>
-        <defs key="defs">
-            <if(!isBrowser)>
-                $!{themes()}
-                <if(_def)>$!{_def().server}</if>
-            </if>
-        </defs>
+    <if(renderSymbol && _themes)>
+        <ebay-icon-symbol symbol=_themes/>
     </if>
     <if(a11yText && !noTitle)>
         <title id:scoped="text">${a11yText}</title>
