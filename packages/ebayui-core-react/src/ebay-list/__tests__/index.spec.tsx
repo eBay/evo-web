@@ -87,7 +87,9 @@ describe("<EbayList />", () => {
         expect(screen.getByText("Item 2")).toBeInTheDocument();
         expect(screen.getByText("Item 3")).toBeInTheDocument();
         expect(screen.getByText("Item 4")).toBeInTheDocument();
-        expect(screen.getAllByRole("separator")).toHaveLength(2);
+        const separators = screen.getAllByRole("separator");
+        expect(separators).toHaveLength(2);
+        separators.forEach((separator) => expect(separator.parentElement?.tagName).toBe("LI"));
     });
 
     it("should render with trailing content", () => {
