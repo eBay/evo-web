@@ -17,7 +17,7 @@ Typed dates in `evo-date-input` and `evo-date-range-input` must follow the compo
 | **Locale**         | ❌ Browser or OS | ✅ Ours              | ✅ Ours              | ✅ Ours         |
 | **Format hint**    | ✅ Stays         | ❌ Disappears        | ✅ Stays             | ✅ Stays        |
 | **Typing help**    | ✅ Built in      | ❌ None              | ✅ Separators        | ✅ Next part    |
-| **Copy and paste** | ❔ Not tested    | ✅ Whole date        | ✅ Whole date        | ❌ One part     |
+| **Copy and paste** | ❌ Neither       | ✅ Whole date        | ✅ Whole date        | ❌ One part     |
 | **ISO form value** | ✅ Built in      | ⚠️ Hidden input      | ⚠️ Hidden input      | ⚠️ Hidden input |
 | **Screen readers** | Spinbuttons      | Textbox, placeholder | Textbox, description | Spinbuttons     |
 | **Custom code**    | ✅ Least         | ✅ Little            | ⚠️ Some              | ❌ Most         |
