@@ -254,6 +254,7 @@ describe("evo-date-input", () => {
         locale: "en-US",
         name: "purchase",
         value: "2024-12-08",
+        onInvalidDate,
       });
       form = document.createElement("form");
       form.addEventListener("submit", (e) => {
@@ -305,6 +306,24 @@ describe("evo-date-input", () => {
       await expect.poll(() => textbox.ariaInvalid).toBe("true");
       expect(textbox.value).toBe("99/99/9999");
       expect(Object.fromEntries(new FormData(form))).toEqual({ purchase: "" });
+    });
+
+    it("reports an invalid date once, before Enter submits it", async () => {
+      await userEvent.fill(textbox, "99/99/9999");
+      await userEvent.keyboard("{Enter}");
+      expect(submitted).toHaveBeenCalledOnce();
+      expect(onInvalidDate.mock.invocationCallOrder[0]).toBeLessThan(
+        submitted.mock.invocationCallOrder[0],
+      );
+
+      await userEvent.keyboard("{Enter}");
+      await userEvent.tab();
+      expect(submitted).toHaveBeenCalledTimes(2);
+      expect(onInvalidDate).toHaveBeenCalledOnce();
+
+      await userEvent.fill(textbox, "88/88/8888");
+      await userEvent.tab();
+      expect(onInvalidDate).toHaveBeenCalledTimes(2);
     });
 
     it("doesn't submit on Enter past another field without a button", async () => {

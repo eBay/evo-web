@@ -89,6 +89,16 @@ export interface Input {
   if (parsed === null) draft = { key: "", text: next, invalid: true };
   return parsed !== null;
 }>
+// Browsers fire change before submitting on Enter, but only after keydown, so
+// Enter checks the text itself. Change then skips text that's already checked.
+<const/last={ checked: false }>
+<const/check(e: Event, el: HTMLInputElement) {
+  if (last.checked) return;
+  last.checked = true;
+  if (!commit(el.value)) {
+    onInvalidDate && onInvalidDate(e, el, el.value, index);
+  }
+}>
 <let/focused=false>
 <id/formatId>
 <const/rest=focused ? remainingFormat(text, locale) : undefined>
@@ -112,17 +122,14 @@ export interface Input {
     readonly=readonly
     value=text
     valueChange(next) {
+      last.checked = false;
       if (next) {
         draft = { key: value, text: next, invalid: false };
       } else {
         commit("");
       }
     }
-    onChange(e, el) {
-      if (!commit(el.value)) {
-        onInvalidDate && onInvalidDate(e, el, el.value, index);
-      }
-    }
+    onChange=check
     onBeforeInput(e, el) {
       const { value: current, selectionStart, selectionEnd } = el;
       const data = e.data ?? "";
@@ -171,7 +178,7 @@ export interface Input {
     onKeyDown(e, el) {
       const form = $hidden().form;
       if (e.key === "Enter" && !e.isComposing && form) {
-        commit(el.value);
+        check(e, el);
         submitImplicitly(form);
       }
     }
