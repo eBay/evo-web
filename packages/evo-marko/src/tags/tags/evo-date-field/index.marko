@@ -141,10 +141,13 @@ export interface Input {
       ) {
         if (/^\d$/.test(data)) {
           const insert = typeDigit(current, data, locale);
-          if (insert !== data) {
+          // Unlike setting the value, this keeps the edit on the undo stack. It's
+          // deprecated, so the browser's own edit is only canceled if it works.
+          if (
+            insert !== data &&
+            document.execCommand("insertText", false, insert)
+          ) {
             e.preventDefault();
-            // Unlike setting the value, this keeps the edit on the undo stack.
-            document.execCommand("insertText", false, insert);
           }
         } else if (
           /^[^\p{L}\d]$/u.test(data) &&
@@ -163,9 +166,10 @@ export interface Input {
           e.inputType === "deleteContentForward",
         );
         if (edit) {
-          e.preventDefault();
           el.setSelectionRange(edit.start, edit.end);
-          if (edit.start !== edit.end) document.execCommand("delete");
+          if (edit.start === edit.end || document.execCommand("delete")) {
+            e.preventDefault();
+          }
         }
       }
     }

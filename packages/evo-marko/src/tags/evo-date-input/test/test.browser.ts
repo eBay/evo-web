@@ -140,6 +140,18 @@ describe("evo-date-input", () => {
     await expect.poll(ghost).toBeUndefined();
   });
 
+  it("still takes typing if the browser drops execCommand", async () => {
+    const textbox = component.getByRole("textbox") as HTMLInputElement;
+    const execCommand = vi
+      .spyOn(document, "execCommand")
+      .mockReturnValue(false);
+    await userEvent.type(textbox, "12/25/2024");
+    await userEvent.keyboard("{Backspace}4");
+    expect(execCommand).toHaveBeenCalled();
+    execCommand.mockRestore();
+    expect(textbox.value).toBe("12/25/2024");
+  });
+
   it("flags a day that does not exist in the month", async () => {
     const textbox = component.getByRole("textbox") as HTMLInputElement;
     await fireEvent.input(textbox, { target: { value: "02/30/2024" } });
