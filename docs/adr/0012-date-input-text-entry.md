@@ -38,20 +38,18 @@ This fills those gaps with automatic separators and a lasting visual hint. It's 
 
 ### 4. Segmented field
 
-[#1136](https://github.com/eBay/evo-web/pull/1136) instead rebuilds the native spinbuttons in our locale, as React Aria does, with custom focus, arrow keys and deletion. VoiceOver read empty parts as "-9.1%" until we removed their min and max values. It now reads "0".
+[#1136](https://github.com/eBay/evo-web/pull/1136) instead rebuilds the native spinbuttons in our locale, as React Aria does, with custom focus, arrow keys and deletion.
 
 ## Decision
 
 Use the enhanced textbox. It follows our locale and helps more than a plain textbox, with less custom code than the segmented field. It's also the most future-proof of the options that follow our locale: we benefit from browser improvements without any work, and if our typing help stops working, it's still a textbox.
 
-- **Typing:** We customize deletion around separators so parts don't merge. We left out Up/Down stepping because of its edge cases.
+- **Typing:** Marko's built-in input masking adds separators and keeps deletions from merging parts. We left out Up/Down stepping because of its edge cases.
 - **Ranges:** Two textboxes look like one field.
 - **Forms:** Only the hidden ISO inputs belong to the form. The field forwards Enter and resets, since forms can't be nested. As in any textbox, `change` fires before Enter submits, and invalid text doesn't block the form. It stays visible but clears the value, so an old date is never submitted.
 - **Screen readers:** The format is each textbox's description, as the visual hint is hidden.
 
 ## Consequences
 
-- Screen readers say the format once in Chromium. Other browsers are untested.
-- Apps must handle the empty value that an invalid date submits.
-- We maintain the typing help and form forwarding. Separators rely on the deprecated `document.execCommand` to keep undo working. Without it, users type them.
-- Automatic separators break ISO dates typed by hand, but pasted ones work.
+- Unlike a plain textbox, undo and redo are unreliable after a separator is added, because masking sets the input's value.
+- Unlike the native and segmented fields, users can't move or step by part with the arrow keys.
