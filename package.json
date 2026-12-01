@@ -7,7 +7,7 @@
   "author": "",
   "main": "index.js",
   "scripts": {
-    "build": "pnpm run lint && pnpm --filter ./packages/skin run build && pnpm run test:site && concurrently --kill-others-on-fail \"mtc\" \"pnpm --filter ./packages/ebayui-core run build\" \"pnpm --filter ./packages/evo-marko run build\" \"pnpm --filter ./packages/ebayui-core-react run build\" \"pnpm --filter ./packages/evo-react run build\" \"pnpm --filter ./packages/evo-storybook-addon-theme run build\"",
+    "build": "pnpm run lint && pnpm --recursive run build && pnpm run test:site && mtc",
     "build:ci": "CI=true && npm run build",
     "build:icons": "pnpm --filter ./packages/skin run build:icons && pnpm --filter ./packages/ebayui-core run importSVG && pnpm --filter ./packages/evo-marko run importSVG && pnpm --filter ./packages/ebayui-core-react run update-icons && pnpm --filter ./packages/evo-react run update-icons",
     "change": "changeset add",
