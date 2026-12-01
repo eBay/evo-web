@@ -4,7 +4,7 @@
 
 ## Status
 
-Proposed
+Accepted
 
 ## Context
 
@@ -42,16 +42,16 @@ This fills those gaps with automatic separators and a lasting visual hint. It's 
 
 ## Decision
 
-Use the enhanced textbox. It follows our locale and helps more than a plain textbox, with less custom code than the segmented field. It's also more future-proof: text inputs improve with browsers and assistive technology, and we can remove our typing help if the platform adds its own.
+Use the enhanced textbox. It follows our locale and helps more than a plain textbox, with less custom code than the segmented field. It's also the most future-proof of the options that follow our locale: we benefit from browser improvements without any work, and if our typing help stops working, it's still a textbox.
 
 - **Typing:** We customize deletion around separators so parts don't merge. We left out Up/Down stepping because of its edge cases.
 - **Ranges:** Two textboxes look like one field.
-- **Forms:** Only the hidden ISO inputs belong to the form. The field forwards Enter and resets, since forms can't be nested. Invalid text stays visible but clears the value, so an old date is never submitted.
+- **Forms:** Only the hidden ISO inputs belong to the form. The field forwards Enter and resets, since forms can't be nested. As in any textbox, `change` fires before Enter submits, and invalid text doesn't block the form. It stays visible but clears the value, so an old date is never submitted.
 - **Screen readers:** The format is each textbox's description, as the visual hint is hidden.
 
 ## Consequences
 
-- Screen reader testing is still needed.
+- Screen readers say the format once in Chromium. Other browsers are untested.
 - Apps must handle the empty value that an invalid date submits.
-- We maintain the typing help and form forwarding. Undo relies on the deprecated `document.execCommand`.
+- We maintain the typing help and form forwarding. Separators rely on the deprecated `document.execCommand` to keep undo working. Without it, users type them.
 - Automatic separators break ISO dates typed by hand, but pasted ones work.
