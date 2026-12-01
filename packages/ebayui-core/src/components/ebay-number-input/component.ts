@@ -91,6 +91,18 @@ class NumberInput extends Marko.Component<Input, State> {
         this.emit("change", { originalEvent: event.originalEvent, value });
     }
 
+    handleKeydown(event: TextboxEvent) {
+        this.emit("keydown", event);
+
+        const { key, defaultPrevented } = event.originalEvent as KeyboardEvent;
+        const inc = key === "ArrowUp" ? 1 : key === "ArrowDown" ? -1 : 0;
+        if (inc && !this.input.readonly && !defaultPrevented) {
+            event.originalEvent.preventDefault();
+            this.textbox.value = (this.state.value + inc).toString();
+            this.updateInputValue(event);
+        }
+    }
+
     handleAnimation(action: string) {
         // Normally we dont want to use dom manipulation for removing or adding classes,
         // but for this animation to work we need to trigger a reflow.
