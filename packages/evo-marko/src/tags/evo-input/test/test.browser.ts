@@ -76,3 +76,15 @@ describe.skip("when the component has a postfix button", () => {
     expect(component.emitted("button-click")).has.length(1);
   });
 });
+
+describe("given an input with its own description and postfix text", () => {
+  it("then it is described by both", async () => {
+    component = await render(template, {
+      "aria-describedby": "help",
+      postfixText: { id: "ignored" },
+    });
+    expect(
+      component.getByRole("textbox").getAttribute("aria-describedby"),
+    ).toMatch(/^help \S+$/);
+  });
+});

@@ -89,7 +89,7 @@ export interface Input extends Omit<Marko.HTML.Span, "value"> {
 
 <const/close() {
   open = false;
-  $trigger().focus();
+  trigger().$root().focus();
 }>
 
 <evo-expander/expander
@@ -114,60 +114,51 @@ export interface Input extends Omit<Marko.HTML.Span, "value"> {
     }
   }
 >
-  <evo-floating-label
+  <evo-textbox
     floatingLabel=floatingLabel
-    alwaysUp
+    floatingLabelStatic
     htmlFor=fieldId
     disabled=disabled
+    readonly=readonly
     invalid=invalid
+    onMouseDown(e) {
+      if ((e.target as Element).closest("input, button")) return;
+      e.preventDefault();
+      const el = field();
+      el.focus();
+      el.setSelectionRange(el.value.length, el.value.length);
+    }
   >
-    <span
-      class=[
-        "textbox",
-        disabled && "textbox--disabled",
-        invalid && "textbox--invalid",
-        readonly && "textbox--readonly",
-      ]
-      onMouseDown(e) {
-        if ((e.target as Element).closest("input, button")) return;
-        e.preventDefault();
-        const el = field();
-        el.focus();
-        el.setSelectionRange(el.value.length, el.value.length);
+    <span class="textbox__control date-textbox__value">
+      <evo-date-field/field
+        id=fieldId
+        index=0
+        value=value ?? ""
+        valueChange(next) {
+          value = next;
+        }
+        locale=locale
+        name=name
+        disabled=disabled
+        readonly=readonly
+        invalid=invalid
+        onInvalidDate=onInvalidDate
+      />
+    </span>
+    <evo-icon-button/trigger
+      transparent
+      a11yText=a11yOpenPopoverText
+      aria-expanded=open ? "true" : "false"
+      aria-controls=popoverId
+      disabled=disabled || readonly
+      onClick() {
+        if (!open && value) visibleMonth = value.slice(0, 7) as MonthISO;
+        open = !open;
       }
     >
-      <span class="textbox__control date-textbox__value">
-        <evo-date-field/field
-          id=fieldId
-          index=0
-          value=value ?? ""
-          valueChange(next) {
-            value = next;
-          }
-          locale=locale
-          name=name
-          disabled=disabled
-          readonly=readonly
-          invalid=invalid
-          onInvalidDate=onInvalidDate
-        />
-      </span>
-      <button/$trigger
-        class="icon-btn icon-btn--transparent"
-        type="button"
-        aria-label=a11yOpenPopoverText
-        aria-expanded=open ? "true" : "false"
-        aria-controls=popoverId
-        disabled=disabled || readonly
-        onClick() {
-          if (!open && value) visibleMonth = value.slice(0, 7) as MonthISO;
-          open = !open;
-        }
-      >
-        <evo-icon-calendar-24/>
-      </button>
-    </span>
-  </evo-floating-label>
+      <evo-icon-calendar-24/>
+    </evo-icon-button>
+  </evo-textbox>
   <div/$popover
     id=popoverId
     hidden=!open

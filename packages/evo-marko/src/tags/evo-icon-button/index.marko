@@ -41,7 +41,7 @@ export interface Input
 <const/tagType=input.href ? "a" : "button">
 <const/baseClassName=input.href ? "icon-link" : "icon-btn">
 
-<${tagType}
+<${tagType}/$root
   ...htmlInput
   aria-label=a11yText
   onKeyDown(e: KeyboardEvent, el: HTMLButtonElement) {
@@ -65,3 +65,7 @@ export interface Input
     <evo-badge ...badge type="icon" aria-hidden="true" a11yText=null/>
   </if>
 </>
+
+<return=() => ({
+  $root: $root as unknown as () => HTMLButtonElement | HTMLAnchorElement,
+})>

@@ -122,7 +122,7 @@ export interface Input extends Omit<Marko.HTML.Span, "value"> {
 
 <const/close() {
   open = false;
-  $trigger().focus();
+  trigger().$root().focus();
 }>
 
 <evo-expander/expander
@@ -147,83 +147,74 @@ export interface Input extends Omit<Marko.HTML.Span, "value"> {
     }
   }
 >
-  <evo-floating-label
+  <evo-textbox
     floatingLabel=floatingLabel
-    alwaysUp
+    floatingLabelStatic
     htmlFor=fieldId
     disabled=disabled
+    readonly=readonly
     invalid=invalid
+    role="group"
+    aria-label=floatingLabel
+    onMouseDown(e) {
+      if ((e.target as Element).closest("input, button")) return;
+      e.preventDefault();
+      const [field] = [startField(), endField()].sort(
+        (a, b) => distanceTo(a, e.clientX) - distanceTo(b, e.clientX),
+      );
+      field.focus();
+      field.setSelectionRange(field.value.length, field.value.length);
+    }
   >
-    <span
-      class=[
-        "textbox",
-        disabled && "textbox--disabled",
-        invalid && "textbox--invalid",
-        readonly && "textbox--readonly",
-      ]
-      role="group"
-      aria-label=floatingLabel
-      onMouseDown(e) {
-        if ((e.target as Element).closest("input, button")) return;
-        e.preventDefault();
-        const [field] = [startField(), endField()].sort(
-          (a, b) => distanceTo(a, e.clientX) - distanceTo(b, e.clientX),
-        );
-        field.focus();
-        field.setSelectionRange(field.value.length, field.value.length);
+    <span class="textbox__control date-textbox__value">
+      <evo-date-field/startField
+        id=fieldId
+        index=0
+        aria-label=a11yStartText
+        value=value?.from ?? ""
+        valueChange(from) {
+          value = { from, to: value?.to };
+        }
+        locale=locale
+        name=startName
+        disabled=disabled
+        readonly=readonly
+        invalid=invalid
+        onFilled() {
+          endField().focus();
+        }
+        onInvalidDate=onInvalidDate
+      />
+      <span class="date-textbox__separator" aria-hidden="true">${" — "}</span>
+      <evo-date-field/endField
+        index=1
+        aria-label=a11yEndText
+        value=value?.to ?? ""
+        valueChange(to) {
+          value = { from: value?.from, to };
+        }
+        locale=locale
+        name=endName
+        disabled=disabled
+        readonly=readonly
+        invalid=invalid
+        onInvalidDate=onInvalidDate
+      />
+    </span>
+    <evo-icon-button/trigger
+      transparent
+      a11yText=a11yOpenPopoverText
+      aria-expanded=open ? "true" : "false"
+      aria-controls=popoverId
+      disabled=disabled || readonly
+      onClick() {
+        if (!open) visibleMonth = monthOf(value) ?? visibleMonth;
+        open = !open;
       }
     >
-      <span class="textbox__control date-textbox__value">
-        <evo-date-field/startField
-          id=fieldId
-          index=0
-          aria-label=a11yStartText
-          value=value?.from ?? ""
-          valueChange(from) {
-            value = { from, to: value?.to };
-          }
-          locale=locale
-          name=startName
-          disabled=disabled
-          readonly=readonly
-          invalid=invalid
-          onFilled() {
-            endField().focus();
-          }
-          onInvalidDate=onInvalidDate
-        />
-        <span class="date-textbox__separator" aria-hidden="true">${" — "}</span>
-        <evo-date-field/endField
-          index=1
-          aria-label=a11yEndText
-          value=value?.to ?? ""
-          valueChange(to) {
-            value = { from: value?.from, to };
-          }
-          locale=locale
-          name=endName
-          disabled=disabled
-          readonly=readonly
-          invalid=invalid
-          onInvalidDate=onInvalidDate
-        />
-      </span>
-      <button/$trigger
-        class="icon-btn icon-btn--transparent"
-        type="button"
-        aria-label=a11yOpenPopoverText
-        aria-expanded=open ? "true" : "false"
-        aria-controls=popoverId
-        disabled=disabled || readonly
-        onClick() {
-          if (!open) visibleMonth = monthOf(value) ?? visibleMonth;
-          open = !open;
-        }
-      >
-        <evo-icon-calendar-24/>
-      </button>
-    </span>
-  </evo-floating-label>
+      <evo-icon-calendar-24/>
+    </evo-icon-button>
+  </evo-textbox>
   <div/$popover
     id=popoverId
     hidden=!open

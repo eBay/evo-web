@@ -41,71 +41,65 @@ export interface Input extends Marko.HTML.Input {
 <let/focused=false>
 <let/value:=input.value>
 
-<evo-floating-label|{ showPlaceholder }|
+<evo-textbox|{ showPlaceholder }|
+  class=inputClass
+  style=style
   floatingLabel=floatingLabel
-  size=inputSize
-  alwaysUp=floatingLabelStatic
+  inputSize=inputSize
+  floatingLabelStatic=floatingLabelStatic
   htmlFor=inputId
   disabled=disabled
+  readonly=readonly
   invalid=invalid
   fluid=fluid
   value=value
   focused=focused
 >
-  <${fluid ? "div" : "span"}
-    style=style
-    class=[
-      "textbox" /** start remove after `:has` support */,
-      disabled && "textbox--disabled",
-      invalid && "textbox--invalid",
-      readonly && "textbox--readonly" /** end remove after `:has` support */,
-      inputSize === "large" && "textbox--large",
-      fluid && "textbox--fluid",
-      inputClass,
-    ]
+  <if=prefixIcon>
+    <${prefixIcon}/>
+  </if>
+  <if=prefixText><span ...prefixText id=prefixId/></if>
+  <input/$control
+    ...htmlInput
+    aria-describedby=(
+      [
+        input["aria-describedby"],
+        prefixText && prefixId,
+        postfixText && postfixId,
+      ]
+        .filter(Boolean)
+        .join(" ") || undefined
+    )
+    onBlur(e, target) {
+      focused = false;
+      onBlur && onBlur(e, target);
+    }
+    onFocus(e, target) {
+      focused = true;
+      (onFocus || null)?.(e, target);
+    }
+    id=inputId
+    class="textbox__control"
+    placeholder=showPlaceholder && placeholder
+    value:=value
+    disabled=disabled
+    aria-invalid=invalid && "true"
+    readonly=readonly
   >
-    <if=prefixIcon>
-      <${prefixIcon}/>
-    </if>
-    <if=prefixText><span ...prefixText id=prefixId/></if>
-    <input/$control
-      ...htmlInput
-      aria-describedby=(
-        [prefixText && prefixId, postfixText && postfixId]
-          .filter(Boolean)
-          .join(" ") || undefined
-      )
-      onBlur(e, target) {
-        focused = false;
-        onBlur && onBlur(e, target);
-      }
-      onFocus(e, target) {
-        focused = true;
-        (onFocus || null)?.(e, target);
-      }
-      id=inputId
-      class="textbox__control"
-      placeholder=showPlaceholder && placeholder
-      value:=value
+  <if=postfixText><span ...postfixText id=postfixId/></if>
+  <if=postfixIcon>
+    <const/{ a11yText, ...postfixIconInput }=postfixIcon>
+    <${a11yText && "button"}/$postfixButton
       disabled=disabled
-      aria-invalid=invalid && "true"
-      readonly=readonly
+      ...postfixIconInput
+      aria-label=a11yText
+      class=["icon-btn", "icon-btn--transparent", postfixIcon.class]
+      type="button"
     >
-    <if=postfixText><span ...postfixText id=postfixId/></if>
-    <if=postfixIcon>
-      <const/{ a11yText, ...postfixIconInput }=postfixIcon>
-      <${a11yText && "button"}/$postfixButton
-        disabled=disabled
-        ...postfixIconInput
-        aria-label=a11yText
-        class=["icon-btn", "icon-btn--transparent", postfixIcon.class]
-        type="button"
-      >
-        <${postfixIcon}/>
-      </>
-    </if>
-  </>
-</evo-floating-label>
+      <${postfixIcon}/>
+    </>
+  </if>
+</evo-textbox>
 
 <return=() => ({
   $control,
