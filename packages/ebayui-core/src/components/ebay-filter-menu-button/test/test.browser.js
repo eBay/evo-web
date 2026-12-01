@@ -397,3 +397,49 @@ describe.each(["radio", "checkbox"])("%s form disclosure", (type) => {
         expect(trigger).toHaveAttribute("aria-expanded", "false");
     });
 });
+
+describe.each(["radio", "checkbox"])("%s native form submission", (type) => {
+    it("submits selected values under the shared name and excludes disabled items", async () => {
+        component = await render(Default, {
+            variant: "form",
+            type,
+            formName: "filters",
+            item: addRenderBodies([
+                {
+                    name: "filter",
+                    value: "one",
+                    renderBody: "One",
+                    checked: true,
+                },
+                { name: "filter", value: "two", renderBody: "Two" },
+                {
+                    name: "filter",
+                    value: "disabled",
+                    renderBody: "Disabled",
+                    checked: type === "checkbox",
+                    disabled: true,
+                },
+            ]),
+        });
+        await fireEvent.click(component.getAllByRole("button")[0]);
+        const control = component.getByRole(type, { name: "Two" });
+        const form = control.form;
+        expect(form.name).toBe("filters");
+        expect(new FormData(form).getAll("filter")).toEqual(["one"]);
+        await fireEvent.click(component.getByText("Two"));
+        expect(new FormData(form).getAll("filter")).toEqual(
+            type === "radio" ? ["two"] : ["one", "two"],
+        );
+        for (const input of form.querySelectorAll("input")) {
+            expect(input.name).toBe("filter");
+        }
+    });
+
+    it("generates a shared name when omitted", async () => {
+        component = await render(Default, { variant: "form", type });
+        await fireEvent.click(component.getAllByRole("button")[0]);
+        const controls = component.getAllByRole(type);
+        expect(controls[0].name).toBeTruthy();
+        expect(new Set(controls.map((control) => control.name)).size).toBe(1);
+    });
+});

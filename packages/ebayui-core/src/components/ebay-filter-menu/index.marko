@@ -22,6 +22,7 @@ $ const {
 $ var isRadio = type === "radio";
 $ var prefixName = isRadio ? "radio" : "checkbox";
 $ var isForm = variant === "form";
+$ var defaultControlName = component.elId(`${prefixName}-filter`);
 $ var baseClass = classPrefix || (isForm ? "filter-menu-form" : "filter-menu");
 <span
     ...processHtmlAttributes(htmlInput)
@@ -66,6 +67,7 @@ $ var baseClass = classPrefix || (isForm ? "filter-menu-form" : "filter-menu");
                 $ const {
                     class: itemClass,
                     disabled,
+                    name: itemName,
                     renderBody,
                     value,
                     ...htmlItem
@@ -88,16 +90,21 @@ $ var baseClass = classPrefix || (isForm ? "filter-menu-form" : "filter-menu");
                         <if(isRadio)>
                             <ebay-radio
                                 id:scoped=`${prefixName}-${i}`
+                                name=itemName || defaultControlName
+                                value=value
                                 checked=isChecked
                                 disabled=disabled
-                                on-change("handleRadioClick", i)
+                                on-change("handleControlChange", i)
                             />
                         </if>
                         <else>
                             <ebay-checkbox
                                 id:scoped=`${prefixName}-${i}`
+                                name=itemName || defaultControlName
+                                value=value
                                 checked=isChecked
                                 disabled=disabled
+                                on-change("handleControlChange", i)
                             />
                         </else>
                     </if>

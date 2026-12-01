@@ -458,3 +458,108 @@ describe.each(["radio", "checkbox"])("%s form semantics", (type) => {
         }
     });
 });
+
+describe.each(["radio", "checkbox"])("%s native form submission", (type) => {
+    it("submits selected values under the shared name and excludes disabled items", async () => {
+        component = await render(Standard, {
+            variant: "form",
+            type,
+            formName: "filters",
+            item: addRenderBodies([
+                {
+                    name: "filter",
+                    value: "one",
+                    renderBody: "One",
+                    checked: true,
+                },
+                { name: "filter", value: "two", renderBody: "Two" },
+                {
+                    name: "filter",
+                    value: "disabled",
+                    renderBody: "Disabled",
+                    checked: type === "checkbox",
+                    disabled: true,
+                },
+            ]),
+        });
+        const control = component.getByRole(type, { name: "Two" });
+        const form = control.form;
+        expect(form.name).toBe("filters");
+        expect(new FormData(form).getAll("filter")).toEqual(["one"]);
+        await fireEvent.click(component.getByText("Two"));
+        expect(new FormData(form).getAll("filter")).toEqual(
+            type === "radio" ? ["two"] : ["one", "two"],
+        );
+        for (const input of form.querySelectorAll("input")) {
+            expect(input.name).toBe("filter");
+        }
+    });
+
+    it("generates a shared name when omitted", async () => {
+        component = await render(Standard, { variant: "form", type });
+        const controls = component.getAllByRole(type);
+        expect(controls[0].name).toBeTruthy();
+        expect(new Set(controls.map((control) => control.name)).size).toBe(1);
+    });
+});
+
+describe.each(["radio", "checkbox"])("%s form state", (type) => {
+    let form;
+
+    beforeEach(async () => {
+        component = await render(Standard, {
+            variant: "form",
+            type,
+            footerText: "Apply",
+            item: addRenderBodies([
+                { value: "one", renderBody: "One" },
+                { value: "two", renderBody: "Two" },
+            ]),
+        });
+        form = component.container.querySelector("form");
+        form.addEventListener("submit", (e) => e.preventDefault());
+    });
+
+    const checkedValues = () =>
+        [...form.querySelectorAll("input:checked")].map((input) => input.value);
+
+    it("emits one change event when the native input is clicked", async () => {
+        await fireEvent.click(component.getByRole(type, { name: "Two" }));
+
+        const changeEvents = component.emitted("change");
+        expect(changeEvents).to.length(1);
+        expect(changeEvents[0][0])
+            .has.property("checked")
+            .to.deep.equal(["two"]);
+    });
+
+    it("emits one change event when the label text is clicked", async () => {
+        await fireEvent.click(component.getByText("Two"));
+
+        expect(component.emitted("change")).to.length(1);
+        expect(checkedValues()).to.deep.equal(["two"]);
+    });
+
+    it("reports the clicked controls in the form-submit event", async () => {
+        await fireEvent.click(component.getByRole(type, { name: "One" }));
+        await fireEvent.click(component.getByRole(type, { name: "Two" }));
+        await fireEvent.click(component.getByText("Apply"));
+
+        const [[submitEvent]] = component.emitted("form-submit");
+        expect(submitEvent)
+            .has.property("checked")
+            .to.deep.equal(checkedValues());
+        expect(checkedValues()).to.deep.equal(
+            type === "radio" ? ["two"] : ["one", "two"],
+        );
+    });
+
+    it("keeps earlier native clicks after a later re-render", async () => {
+        await fireEvent.click(component.getByRole(type, { name: "Two" }));
+        await fireEvent.click(component.getByText("One"));
+
+        expect(checkedValues()).to.deep.equal(
+            type === "radio" ? ["one"] : ["one", "two"],
+        );
+    });
+});

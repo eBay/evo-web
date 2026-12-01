@@ -105,7 +105,7 @@ exports[`<EbayFilterMenu /> rendering > renders WithDisabledItem story as a chec
       >
         <label
           class="filter-menu-form__item"
-          for="'checkbox-abc123"
+          for="checkbox-abc123"
         >
           <span
             class="checkbox"
@@ -113,8 +113,10 @@ exports[`<EbayFilterMenu /> rendering > renders WithDisabledItem story as a chec
           >
             <input
               class="checkbox__control"
-              id="'checkbox-abc123"
+              id="checkbox-abc123"
+              name="abc123"
               type="checkbox"
+              value="item 1"
             />
             <span
               class="checkbox__icon"
@@ -150,7 +152,7 @@ exports[`<EbayFilterMenu /> rendering > renders WithDisabledItem story as a chec
         </label>
         <label
           class="filter-menu-form__item"
-          for="'checkbox-abc123"
+          for="checkbox-abc123"
         >
           <span
             class="checkbox"
@@ -158,8 +160,10 @@ exports[`<EbayFilterMenu /> rendering > renders WithDisabledItem story as a chec
           >
             <input
               class="checkbox__control"
-              id="'checkbox-abc123"
+              id="checkbox-abc123"
+              name="abc123"
               type="checkbox"
+              value="item 2"
             />
             <span
               class="checkbox__icon"
@@ -195,7 +199,7 @@ exports[`<EbayFilterMenu /> rendering > renders WithDisabledItem story as a chec
         </label>
         <label
           class="filter-menu-form__item"
-          for="'checkbox-abc123"
+          for="checkbox-abc123"
         >
           <span
             class="checkbox"
@@ -204,8 +208,10 @@ exports[`<EbayFilterMenu /> rendering > renders WithDisabledItem story as a chec
             <input
               class="checkbox__control"
               disabled=""
-              id="'checkbox-abc123"
+              id="checkbox-abc123"
+              name="abc123"
               type="checkbox"
+              value="item 3"
             />
             <span
               class="checkbox__icon"
@@ -257,7 +263,7 @@ exports[`<EbayFilterMenu /> rendering > renders WithDisabledItem story as a radi
       >
         <label
           class="filter-menu-form__item"
-          for="'radio-abc123"
+          for="radio-abc123"
         >
           <span
             class="radio"
@@ -265,8 +271,10 @@ exports[`<EbayFilterMenu /> rendering > renders WithDisabledItem story as a radi
           >
             <input
               class="radio__control"
-              id="'radio-abc123"
+              id="radio-abc123"
+              name="abc123"
               type="radio"
+              value="item 1"
             />
             <span
               class="radio__icon"
@@ -302,7 +310,7 @@ exports[`<EbayFilterMenu /> rendering > renders WithDisabledItem story as a radi
         </label>
         <label
           class="filter-menu-form__item"
-          for="'radio-abc123"
+          for="radio-abc123"
         >
           <span
             class="radio"
@@ -310,8 +318,10 @@ exports[`<EbayFilterMenu /> rendering > renders WithDisabledItem story as a radi
           >
             <input
               class="radio__control"
-              id="'radio-abc123"
+              id="radio-abc123"
+              name="abc123"
               type="radio"
+              value="item 2"
             />
             <span
               class="radio__icon"
@@ -347,7 +357,7 @@ exports[`<EbayFilterMenu /> rendering > renders WithDisabledItem story as a radi
         </label>
         <label
           class="filter-menu-form__item"
-          for="'radio-abc123"
+          for="radio-abc123"
         >
           <span
             class="radio"
@@ -356,8 +366,10 @@ exports[`<EbayFilterMenu /> rendering > renders WithDisabledItem story as a radi
             <input
               class="radio__control"
               disabled=""
-              id="'radio-abc123"
+              id="radio-abc123"
+              name="abc123"
               type="radio"
+              value="item 3"
             />
             <span
               class="radio__icon"
@@ -409,7 +421,7 @@ exports[`<EbayFilterMenu /> rendering > renders WithFooterButton story as a form
       >
         <label
           class="filter-menu-form__item"
-          for="'checkbox-abc123"
+          for="checkbox-abc123"
         >
           <span
             class="checkbox"
@@ -417,8 +429,10 @@ exports[`<EbayFilterMenu /> rendering > renders WithFooterButton story as a form
           >
             <input
               class="checkbox__control"
-              id="'checkbox-abc123"
+              id="checkbox-abc123"
+              name="abc123"
               type="checkbox"
+              value="item 1"
             />
             <span
               class="checkbox__icon"
@@ -454,7 +468,7 @@ exports[`<EbayFilterMenu /> rendering > renders WithFooterButton story as a form
         </label>
         <label
           class="filter-menu-form__item"
-          for="'checkbox-abc123"
+          for="checkbox-abc123"
         >
           <span
             class="checkbox"
@@ -462,8 +476,10 @@ exports[`<EbayFilterMenu /> rendering > renders WithFooterButton story as a form
           >
             <input
               class="checkbox__control"
-              id="'checkbox-abc123"
+              id="checkbox-abc123"
+              name="abc123"
               type="checkbox"
+              value="item 2"
             />
             <span
               class="checkbox__icon"
@@ -499,7 +515,7 @@ exports[`<EbayFilterMenu /> rendering > renders WithFooterButton story as a form
         </label>
         <label
           class="filter-menu-form__item"
-          for="'checkbox-abc123"
+          for="checkbox-abc123"
         >
           <span
             class="checkbox"
@@ -507,8 +523,10 @@ exports[`<EbayFilterMenu /> rendering > renders WithFooterButton story as a form
           >
             <input
               class="checkbox__control"
-              id="'checkbox-abc123"
+              id="checkbox-abc123"
+              name="abc123"
               type="checkbox"
+              value="item 3"
             />
             <span
               class="checkbox__icon"

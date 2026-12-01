@@ -262,6 +262,7 @@ const EbayFilterMenu: FC<EbayFilterMenuProps> = ({
                             __classPrefix: baseClass,
                             __type: type,
                             __variant: variant,
+                            __name: menuId,
                             checked: isItemChecked(item, index),
                             onClick: (event, { checked, value }) => {
                                 if (item.props.disabled) {
@@ -280,8 +281,8 @@ const EbayFilterMenu: FC<EbayFilterMenuProps> = ({
                                 }
 
                                 item.props.onKeyDown?.(event);
-                                // For "Space" key, the onClick event is triggered on checkboxes, so we ignore on forms
-                                if (event.key === "Enter" || (event.key === " " && !isForm)) {
+                                // Native controls toggle on Space and Enter submits the form, so forms ignore both
+                                if (!isForm && (event.key === "Enter" || event.key === " ")) {
                                     const currentChecked = isItemChecked(item, index);
                                     handleItemClick(event, {
                                         checked: !currentChecked,

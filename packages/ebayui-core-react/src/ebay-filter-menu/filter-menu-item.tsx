@@ -12,6 +12,7 @@ import { EbayIconCheckboxUnchecked18 } from "../ebay-icon/icons/ebay-icon-checkb
 export type EbayFilterMenuItemProps = Omit<ComponentProps<"label"> & ComponentProps<"div">, "children" | "onClick"> & {
     checked?: boolean;
     value?: string;
+    name?: string;
     disabled?: boolean;
     children: ReactNode;
     onClick?: FilterMenuItemClick;
@@ -26,11 +27,14 @@ export type EbayFilterMenuItemProps = Omit<ComponentProps<"label"> & ComponentPr
     __type?: Type;
     /** @deprecated */
     __variant?: Variant;
+    /** @deprecated */
+    __name?: string;
 };
 
 const EbayFilterMenuItem: FC<EbayFilterMenuItemProps> = ({
     checked,
     value,
+    name,
     disabled,
     children,
     className,
@@ -38,6 +42,7 @@ const EbayFilterMenuItem: FC<EbayFilterMenuItemProps> = ({
     __type: type,
     __variant: variant,
     __classPrefix,
+    __name,
     ...rest
 }) => {
     const isForm = variant === "form";
@@ -69,7 +74,13 @@ const EbayFilterMenuItem: FC<EbayFilterMenuItemProps> = ({
             aria-disabled={isForm ? undefined : disabled}
         >
             {isForm ? (
-                <FieldComponent id={inputId} checked={checked} disabled={disabled} />
+                <FieldComponent
+                    id={inputId}
+                    name={name || __name}
+                    value={value}
+                    checked={checked}
+                    disabled={disabled}
+                />
             ) : (
                 <span className={fieldClassName}>{checked ? <FieldIconChecked /> : <FieldIconUnchecked />}</span>
             )}

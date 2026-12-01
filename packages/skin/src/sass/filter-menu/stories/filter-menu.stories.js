@@ -324,7 +324,7 @@ export const formVersion = () => `
             <legend class="clipped">Color</legend>
             <label for="filter-menu-form-checkbox-item-1" class="filter-menu-form__item">
                 <span class="checkbox">
-                    <input class="checkbox__control" type="checkbox" name="filter-menu-form-checkbox-item-1" id="filter-menu-form-checkbox-item-1" />
+                    <input class="checkbox__control" type="checkbox" name="filter-menu-form-checkbox" value="item-1" id="filter-menu-form-checkbox-item-1" />
                     <span class="checkbox__icon" hidden>
                         <svg class="checkbox__unchecked" height="18" width="18" aria-hidden="true">
                             <use href="#icon-checkbox-unchecked-18"></use>
@@ -338,7 +338,7 @@ export const formVersion = () => `
             </label>
             <label for="filter-menu-form-checkbox-item-2" class="filter-menu-form__item">
                 <span class="checkbox">
-                    <input class="checkbox__control" type="checkbox" name="filter-menu-form-checkbox-item-2" id="filter-menu-form-checkbox-item-2" />
+                    <input class="checkbox__control" type="checkbox" name="filter-menu-form-checkbox" value="item-2" id="filter-menu-form-checkbox-item-2" />
                     <span class="checkbox__icon" hidden>
                         <svg class="checkbox__unchecked" height="18" width="18" aria-hidden="true">
                             <use href="#icon-checkbox-unchecked-18"></use>
@@ -352,7 +352,7 @@ export const formVersion = () => `
             </label>
             <label for="filter-menu-form-checkbox-item-3" class="filter-menu-form__item">
                 <span class="checkbox">
-                    <input class="checkbox__control" type="checkbox" name="filter-menu-form-checkbox-item-3" id="filter-menu-form-checkbox-item-3" />
+                    <input class="checkbox__control" type="checkbox" name="filter-menu-form-checkbox" value="item-3" id="filter-menu-form-checkbox-item-3" />
                     <span class="checkbox__icon" hidden>
                         <svg class="checkbox__unchecked" height="18" width="18" aria-hidden="true">
                             <use href="#icon-checkbox-unchecked-18"></use>
@@ -395,7 +395,7 @@ export const RTL = () => `
                 <legend class="clipped">Items</legend>
                 <label for="filter-menu-form-rtl-item-1" class="filter-menu-form__item">
                     <span class="checkbox">
-                        <input class="checkbox__control" type="checkbox" name="filter-menu-form-rtl-item-1" id="filter-menu-form-rtl-item-1" />
+                        <input class="checkbox__control" type="checkbox" name="filter-menu-form-checkbox" value="item-1" id="filter-menu-form-rtl-item-1" />
                         <span class="checkbox__icon" hidden>
                             <svg class="checkbox__unchecked" height="18" width="18" aria-hidden="true">
                                 <use href="#icon-checkbox-unchecked-18"></use>
@@ -409,7 +409,7 @@ export const RTL = () => `
                 </label>
                 <label for="filter-menu-form-rtl-item-2" class="filter-menu-form__item">
                     <span class="checkbox">
-                        <input class="checkbox__control" type="checkbox" name="filter-menu-form-rtl-item-2" id="filter-menu-form-rtl-item-2" />
+                        <input class="checkbox__control" type="checkbox" name="filter-menu-form-checkbox" value="item-2" id="filter-menu-form-rtl-item-2" />
                         <span class="checkbox__icon" hidden>
                             <svg class="checkbox__unchecked" height="18" width="18" aria-hidden="true">
                                 <use href="#icon-checkbox-unchecked-18"></use>
@@ -423,7 +423,7 @@ export const RTL = () => `
                 </label>
                 <label for="filter-menu-form-rtl-item-3" class="filter-menu-form__item">
                     <span class="checkbox">
-                        <input class="checkbox__control" type="checkbox" name="filter-menu-form-rtl-item-3" id="filter-menu-form-rtl-item-3" />
+                        <input class="checkbox__control" type="checkbox" name="filter-menu-form-checkbox" value="item-3" id="filter-menu-form-rtl-item-3" />
                         <span class="checkbox__icon" hidden>
                             <svg class="checkbox__unchecked" height="18" width="18" aria-hidden="true">
                                 <use href="#icon-checkbox-unchecked-18"></use>

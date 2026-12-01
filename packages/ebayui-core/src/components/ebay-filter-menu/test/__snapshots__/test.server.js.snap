@@ -21,7 +21,9 @@ exports[`filter-menu > checkbox form variant > renders with a disabled item and 
             [36m<input[39m
               [33mclass[39m=[32m"checkbox__control"[39m
               [33mid[39m=[32m"s0-checkbox-0"[39m
+              [33mname[39m=[32m"s0-checkbox-filter"[39m
               [33mtype[39m=[32m"checkbox"[39m
+              [33mvalue[39m=[32m"item 1"[39m
             [36m/>[39m
             [36m<span[39m
               [33mclass[39m=[32m"checkbox__icon"[39m
@@ -81,7 +83,9 @@ exports[`filter-menu > checkbox form variant > renders with a disabled item and 
             [36m<input[39m
               [33mclass[39m=[32m"checkbox__control"[39m
               [33mid[39m=[32m"s0-checkbox-1"[39m
+              [33mname[39m=[32m"s0-checkbox-filter"[39m
               [33mtype[39m=[32m"checkbox"[39m
+              [33mvalue[39m=[32m"item 2"[39m
             [36m/>[39m
             [36m<span[39m
               [33mclass[39m=[32m"checkbox__icon"[39m
@@ -122,7 +126,9 @@ exports[`filter-menu > checkbox form variant > renders with a disabled item and 
               [33mclass[39m=[32m"checkbox__control"[39m
               [33mdisabled[39m=[32m""[39m
               [33mid[39m=[32m"s0-checkbox-2"[39m
+              [33mname[39m=[32m"s0-checkbox-filter"[39m
               [33mtype[39m=[32m"checkbox"[39m
+              [33mvalue[39m=[32m"item 3"[39m
             [36m/>[39m
             [36m<span[39m
               [33mclass[39m=[32m"checkbox__icon"[39m
@@ -489,7 +495,9 @@ exports[`filter-menu > radio form variant > renders with a disabled item and foo
             [36m<input[39m
               [33mclass[39m=[32m"radio__control"[39m
               [33mid[39m=[32m"s0-radio-0"[39m
+              [33mname[39m=[32m"s0-radio-filter"[39m
               [33mtype[39m=[32m"radio"[39m
+              [33mvalue[39m=[32m"item 1"[39m
             [36m/>[39m
             [36m<span[39m
               [33mclass[39m=[32m"radio__icon"[39m
@@ -553,7 +561,9 @@ exports[`filter-menu > radio form variant > renders with a disabled item and foo
             [36m<input[39m
               [33mclass[39m=[32m"radio__control"[39m
               [33mid[39m=[32m"s0-radio-1"[39m
+              [33mname[39m=[32m"s0-radio-filter"[39m
               [33mtype[39m=[32m"radio"[39m
+              [33mvalue[39m=[32m"item 2"[39m
             [36m/>[39m
             [36m<span[39m
               [33mclass[39m=[32m"radio__icon"[39m
@@ -594,7 +604,9 @@ exports[`filter-menu > radio form variant > renders with a disabled item and foo
               [33mclass[39m=[32m"radio__control"[39m
               [33mdisabled[39m=[32m""[39m
               [33mid[39m=[32m"s0-radio-2"[39m
+              [33mname[39m=[32m"s0-radio-filter"[39m
               [33mtype[39m=[32m"radio"[39m
+              [33mvalue[39m=[32m"item 3"[39m
             [36m/>[39m
             [36m<span[39m
               [33mclass[39m=[32m"radio__icon"[39m
