@@ -74,10 +74,12 @@ describe("evo-date-range-input", () => {
     form.remove();
   });
 
-  it("moves to the end date once the start date is filled in", async () => {
+  it("stays on the start date once it's filled in", async () => {
     component = await render(Default, { locale: "en-US" });
     const [start, end] = component.getAllByRole("textbox");
     await userEvent.type(start, "12082024");
+    expect(document.activeElement).toBe(start);
+    await userEvent.tab();
     expect(document.activeElement).toBe(end);
     await userEvent.keyboard("12152024");
     expect((start as HTMLInputElement).value).toBe("12/08/2024");
@@ -102,14 +104,6 @@ describe("evo-date-range-input", () => {
     box.closest(".date-textbox")!.setAttribute("dir", "rtl");
     expect(await pressBeside(end, start)).toBe(end);
     expect(await pressBeside(start, end)).toBe(start);
-  });
-
-  it("stays on the start date when an edit there isn't typing", async () => {
-    component = await render(Default, { locale: "en-US" });
-    const [start] = component.getAllByRole("textbox");
-    await userEvent.click(start);
-    await fireEvent.input(start, { target: { value: "12/08/2024" } });
-    expect(document.activeElement).toBe(start);
   });
 
   it("commits each field to its side of the range", async () => {

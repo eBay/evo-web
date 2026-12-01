@@ -1,7 +1,6 @@
 import { type DayISO } from "../../../common/dates/date-utils";
 import {
   format,
-  isFilled,
   mask,
   parse,
   placeholder,
@@ -41,7 +40,6 @@ export interface Input {
   disabled?: boolean;
   readonly?: boolean;
   invalid?: boolean;
-  onFilled?: () => void;
   onInvalidDate?: (
     event: Event,
     target: HTMLElement,
@@ -58,7 +56,6 @@ export interface Input {
   "aria-label": ariaLabel,
   disabled,
   readonly,
-  onFilled,
   onInvalidDate,
 }=input>
 <let/value:=input.value>
@@ -140,15 +137,6 @@ export interface Input {
       if (e.key === "Enter" && !e.isComposing && form) {
         check(e, el);
         submitImplicitly(form);
-      }
-    }
-    onInput(e, el) {
-      if (
-        (e as InputEvent).inputType === "insertText" &&
-        el.selectionEnd === el.value.length &&
-        isFilled(el.value, locale)
-      ) {
-        onFilled && onFilled();
       }
     }
   >

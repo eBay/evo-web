@@ -180,9 +180,6 @@ export interface Input extends Omit<Marko.HTML.Span, "value"> {
         disabled=disabled
         readonly=readonly
         invalid=invalid
-        onFilled() {
-          endField().focus();
-        }
         onInvalidDate=onInvalidDate
       />
       <span class="date-textbox__separator" aria-hidden="true">${" — "}</span>

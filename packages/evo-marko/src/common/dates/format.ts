@@ -121,15 +121,6 @@ function typeDigit(text: string, digit: string, locale?: string) {
     : insert;
 }
 
-export function isFilled(text: string, locale?: string) {
-  const runs: string[] = text.match(/\d+/g) ?? [];
-  return (
-    runs.length === 3 &&
-    /\d$/.test(text) &&
-    isDone(runs[2], layout(locale).fields[2])
-  );
-}
-
 // A separator typed here would repeat the one typeDigit already inserted.
 function endsWithSeparator(text: string, locale?: string) {
   const runs = text.match(/\d+/g)?.length ?? 0;
