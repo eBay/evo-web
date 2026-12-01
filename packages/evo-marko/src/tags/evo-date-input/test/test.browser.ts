@@ -91,7 +91,7 @@ describe("evo-date-input", () => {
     expect(textbox.value).toBe("11/");
   });
 
-  it("skips over separators inside the date with Backspace and Delete", async () => {
+  it("never deletes the separator between two parts", async () => {
     const textbox = component.getByRole("textbox") as HTMLInputElement;
     await userEvent.type(textbox, "12/08/2024");
     textbox.setSelectionRange(3, 3);
@@ -104,9 +104,7 @@ describe("evo-date-input", () => {
     textbox.setSelectionRange(4, 4);
     await userEvent.keyboard("{Delete}");
     expect(textbox.value).toBe("1/08/2024");
-    expect(textbox.selectionStart).toBe(5);
-    await userEvent.keyboard("{Delete}");
-    expect(textbox.value).toBe("1/08/024");
+    expect(textbox.selectionStart).toBe(4);
   });
 
   it("focuses the date when the box around it is pressed", async () => {
@@ -138,18 +136,6 @@ describe("evo-date-input", () => {
     await userEvent.type(textbox, "12");
     await userEvent.tab();
     await expect.poll(ghost).toBeUndefined();
-  });
-
-  it("still takes typing if the browser drops execCommand", async () => {
-    const textbox = component.getByRole("textbox") as HTMLInputElement;
-    const execCommand = vi
-      .spyOn(document, "execCommand")
-      .mockReturnValue(false);
-    await userEvent.type(textbox, "12/25/2024");
-    await userEvent.keyboard("{Backspace}4");
-    expect(execCommand).toHaveBeenCalled();
-    execCommand.mockRestore();
-    expect(textbox.value).toBe("12/25/2024");
   });
 
   it("flags a day that does not exist in the month", async () => {

@@ -104,7 +104,7 @@ export function placeholder(locale?: string) {
 
 // The digit plus any separator it brings: before it if the last part was
 // done, after it if it completes a part that another follows.
-export function typeDigit(text: string, digit: string, locale?: string) {
+function typeDigit(text: string, digit: string, locale?: string) {
   const { fields, literals } = layout(locale);
   const runs: string[] = text.match(/\d+/g) ?? [];
   const endsInDigit = /\d$/.test(text);
@@ -131,25 +131,34 @@ export function isFilled(text: string, locale?: string) {
 }
 
 // A separator typed here would repeat the one typeDigit already inserted.
-export function endsWithSeparator(text: string, locale?: string) {
+function endsWithSeparator(text: string, locale?: string) {
   const runs = text.match(/\d+/g)?.length ?? 0;
   return runs > 0 && runs < 3 && text.endsWith(layout(locale).literals[runs]);
 }
 
-// At the end a separator is deleted with the digit before it, as they were
-// typed together; elsewhere the caret skips it so parts never merge.
-export function editAtSeparator(text: string, caret: number, forward: boolean) {
-  const next = forward ? text[caret] : text[caret - 1];
-  if (next === undefined || /\d/.test(next)) return undefined;
-  let edge = caret;
-  if (forward) {
-    while (edge < text.length && /\D/.test(text[edge])) edge++;
+// Adds separators as digits are typed at the end. Backspace there removes one
+// with the digit before it, and no other single deletion can merge two parts.
+export function mask(next: string, previous: string, locale?: string) {
+  if (next.slice(0, -1) === previous) {
+    const char = next.slice(-1);
+    if (/\d/.test(char)) return previous + typeDigit(previous, char, locale);
+    if (!/\p{L}/u.test(char) && endsWithSeparator(previous, locale)) {
+      return previous;
+    }
+  } else if (next === previous.slice(0, -1)) {
+    if (endsWithSeparator(previous, locale)) return next.replace(/\d\D*$/, "");
   } else {
-    while (edge > 0 && /\D/.test(text[edge - 1])) edge--;
+    let i = 0;
+    while (i < next.length && next[i] === previous[i]) i++;
+    if (
+      previous.slice(i + 1) === next.slice(i) &&
+      /\D/.test(previous[i]) &&
+      /^\d\d$/.test(next.slice(i - 1, i + 1))
+    ) {
+      return previous;
+    }
   }
-  return !forward && caret === text.length && edge > 0
-    ? { start: edge - 1, end: caret }
-    : { start: edge, end: edge };
+  return next;
 }
 
 // The rest of the format after partly typed text, as in "D/YYYY" after "12/0".

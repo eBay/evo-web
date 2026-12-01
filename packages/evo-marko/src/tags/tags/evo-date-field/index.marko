@@ -1,13 +1,11 @@
 import { type DayISO } from "../../../common/dates/date-utils";
 import {
-  editAtSeparator,
-  endsWithSeparator,
   format,
   isFilled,
+  mask,
   parse,
   placeholder,
   remainingFormat,
-  typeDigit,
 } from "../../../common/dates/format";
 
 export type DateInputValue = DayISO | "";
@@ -123,56 +121,14 @@ export interface Input {
     value=text
     valueChange(next) {
       last.checked = false;
-      if (next) {
-        draft = { key: value, text: next, invalid: false };
+      const masked = mask(next, text, locale);
+      if (masked) {
+        draft = { key: value, text: masked, invalid: false };
       } else {
         commit("");
       }
     }
     onChange=check
-    onBeforeInput(e, el) {
-      const { value: current, selectionStart, selectionEnd } = el;
-      const data = e.data ?? "";
-      const collapsed = selectionStart === selectionEnd;
-      if (
-        e.inputType === "insertText" &&
-        collapsed &&
-        selectionEnd === current.length
-      ) {
-        if (/^\d$/.test(data)) {
-          const insert = typeDigit(current, data, locale);
-          // Unlike setting the value, this keeps the edit on the undo stack. It's
-          // deprecated, so the browser's own edit is only canceled if it works.
-          if (
-            insert !== data &&
-            document.execCommand("insertText", false, insert)
-          ) {
-            e.preventDefault();
-          }
-        } else if (
-          /^[^\p{L}\d]$/u.test(data) &&
-          endsWithSeparator(current, locale)
-        ) {
-          e.preventDefault();
-        }
-      } else if (
-        (e.inputType === "deleteContentBackward" ||
-          e.inputType === "deleteContentForward") &&
-        collapsed
-      ) {
-        const edit = editAtSeparator(
-          current,
-          selectionStart ?? 0,
-          e.inputType === "deleteContentForward",
-        );
-        if (edit) {
-          el.setSelectionRange(edit.start, edit.end);
-          if (edit.start === edit.end || document.execCommand("delete")) {
-            e.preventDefault();
-          }
-        }
-      }
-    }
     onFocus() {
       focused = true;
     }
