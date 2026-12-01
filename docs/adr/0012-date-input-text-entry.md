@@ -51,5 +51,5 @@ Use the enhanced textbox. It follows our locale and helps more than a plain text
 
 ## Consequences
 
-- Unlike a plain textbox, undo and redo are unreliable after a separator is added, because masking sets the input's value.
-- Unlike the native and segmented fields, users can't move or step by part with the arrow keys.
+- Input masking and a stronger title/placeholder leaves room for error where native textboxes don't
+- Segments cannot be edited individually like they can in native `<input type="date">`. Instead the field is a normal textbox
