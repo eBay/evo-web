@@ -397,7 +397,8 @@ export function createCalendar({
 
     el.addEventListener("click", (event) => {
         const target = event.target.closest("[data-action]");
-        if (!target || target.disabled || view.contains(target)) return;
+        if (!target || target.disabled || event.composedPath().includes(view))
+            return;
         actions[target.dataset.action]?.(target);
     });
 
