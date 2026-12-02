@@ -2,6 +2,7 @@
   align-items: center;
   background-color: var(--color-neutral-800);
   border-radius: 16px;
+  container-type: inline-size;
   display: flex;
   min-height: 230px;
   overflow: hidden;
@@ -38,7 +39,9 @@
   .banner {
     min-height: 190px;
   }
+}
 
+@container (max-width: 600px) {
   .artwork {
     opacity: 0.35;
   }
