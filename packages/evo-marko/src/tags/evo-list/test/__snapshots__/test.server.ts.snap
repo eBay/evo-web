@@ -215,7 +215,9 @@ exports[`renders with separator element 1`] = `
         </div>
       </div>
     </li>
-    <hr />
+    <li>
+      <hr />
+    </li>
     <li>
       <div>
         <div
@@ -299,7 +301,9 @@ exports[`renders with separator element 1`] = `
         </div>
       </div>
     </li>
-    <hr />
+    <li>
+      <hr />
+    </li>
     <li>
       <div>
         <div

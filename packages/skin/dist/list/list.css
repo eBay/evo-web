@@ -19,7 +19,7 @@
 }
 
 .list fieldset > *,
-.list li > * {
+.list li > :where(:not(hr)) {
     background-color: var(
         --list-background-color,
         var(--color-background-primary)
@@ -47,11 +47,11 @@
     flex: 1;
 }
 
-.list ol li {
+.list ol li:where(:not(:has(> hr))) {
     counter-increment: item;
 }
 
-.list ol li > :before {
+.list ol li > :where(:not(hr)):before {
     content: counter(item) ".";
     margin-inline-end: var(--spacing-200);
     width: var(--spacing-300);
@@ -73,22 +73,42 @@
     pointer-events: none;
     position: absolute;
 }
-.list li > a:not([disabled], [aria-disabled="true"]):hover:after,
-.list li > a[href]:hover:after,
-.list li > button:not([disabled], [aria-disabled="true"]):hover:after,
-.list li > button[href]:hover:after {
+.list li > a:not([disabled], [aria-disabled="true"], a:not([href])):hover:after,
+.list
+    li
+    > button:not(
+        [disabled],
+        [aria-disabled="true"],
+        a:not([href])
+    ):hover:after {
     background-color: var(--color-state-layer-hover);
 }
-.list li > a:not([disabled], [aria-disabled="true"]):focus-visible:after,
-.list li > a[href]:focus-visible:after,
-.list li > button:not([disabled], [aria-disabled="true"]):focus-visible:after,
-.list li > button[href]:focus-visible:after {
+.list
+    li
+    > a:not(
+        [disabled],
+        [aria-disabled="true"],
+        a:not([href])
+    ):focus-visible:after,
+.list
+    li
+    > button:not(
+        [disabled],
+        [aria-disabled="true"],
+        a:not([href])
+    ):focus-visible:after {
     background-color: var(--color-state-layer-focus);
 }
-.list li > a:not([disabled], [aria-disabled="true"]):active:after,
-.list li > a[href]:active:after,
-.list li > button:not([disabled], [aria-disabled="true"]):active:after,
-.list li > button[href]:active:after {
+.list
+    li
+    > a:not([disabled], [aria-disabled="true"], a:not([href])):active:after,
+.list
+    li
+    > button:not(
+        [disabled],
+        [aria-disabled="true"],
+        a:not([href])
+    ):active:after {
     background-color: var(--color-state-layer-pressed);
 }
 

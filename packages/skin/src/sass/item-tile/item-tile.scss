@@ -39,6 +39,7 @@
         "section-secondary"
         "section-tertiary";
     grid-template-rows: 25px 90px 1fr;
+    overflow-wrap: anywhere;
 }
 
 .item-tile--list-view .item-tile__header {
