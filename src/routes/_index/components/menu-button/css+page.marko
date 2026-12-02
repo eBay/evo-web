@@ -256,8 +256,9 @@ import { urls } from "../../../../data";
   <p>
     To open links, place a
     <a href=`${urls.components}/navigation-menu`>navigation menu</a> in the
-    dropdown. The trigger sets no <code>aria-haspopup</code> , because the
-    dropdown holds plain links.
+    dropdown. It can mix links with buttons for actions that leave the page,
+    such as signing out. The trigger sets no <code>aria-haspopup</code> ,
+    because the dropdown holds plain links and buttons, not an ARIA menu.
   </p>
   <div class="demo">
     <div class="demo__inner">
@@ -299,6 +300,11 @@ import { urls } from "../../../../data";
                   Saved searches
                 </a>
               </li>
+              <li>
+                <button type="button" class="navigation-menu__item">
+                  <span>Sign out</span>
+                </button>
+              </li>
             </ul>
           </div>
         </div>
@@ -339,6 +345,11 @@ import { urls } from "../../../../data";
               <a href="https://www.ebay.com" class="navigation-menu__item">
                 Saved searches
               </a>
+            </li>
+            <li>
+              <button type="button" class="navigation-menu__item">
+                <span>Sign out</span>
+              </button>
             </li>
           </ul>
         </div>

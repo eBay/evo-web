@@ -806,6 +806,25 @@ document.querySelectorAll(".menu-button").forEach(function (widgetEl) {
         collapse();
       }
     });
+
+    // makeup-menu sends no event when the checked radio is picked again,
+    // so catch it before makeup-menu handles the event.
+    const closeOnCheckedRadio = function (e) {
+      if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return;
+      const itemEl = e.target.closest('[role="menuitemradio"]');
+      if (
+        itemEl?.getAttribute("aria-checked") === "true" &&
+        itemEl.getAttribute("aria-disabled") !== "true"
+      ) {
+        collapse();
+      }
+    };
+    menuEl.addEventListener("click", closeOnCheckedRadio, true);
+    menuEl.addEventListener("keydown", closeOnCheckedRadio, true);
+  } else {
+    dropdownEl.addEventListener("click", function (e) {
+      if (e.target.closest("a[href], button")) collapse();
+    });
   }
 
   dropdownEl
