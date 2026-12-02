@@ -40,9 +40,12 @@ export function parse(text: string, locale?: string): DayISO | null {
   const numbers: string[] = text.match(/\d+/g) ?? [];
   if (numbers.length !== 3) return null;
 
-  // Pasted ISO dates are year-first whatever the locale's order.
+  // A four-digit first part is ISO, unless the locale starts with the year too.
+  const order = layout(locale).fields;
   const fields: DateField[] =
-    numbers[0].length === 4 ? ["year", "month", "day"] : layout(locale).fields;
+    numbers[0].length === 4 && order[0] !== "year"
+      ? ["year", "month", "day"]
+      : order;
   const year = numbers[fields.indexOf("year")];
   if (
     (year.length !== 2 && year.length !== 4) ||
