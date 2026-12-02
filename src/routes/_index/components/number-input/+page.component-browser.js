@@ -10,18 +10,15 @@ export default class {
       );
       const trash = widgetEl.querySelector("button.number-input__delete");
 
-      function updateValue(inc) {
-        const value = parseInt(input.value, 10);
-        let newValue = value;
-        if ((value > 0 && inc < 0) || inc > 0) {
-          newValue = value + inc;
-        }
+      function updateValue(inc = 0) {
+        const min = Number(input.getAttribute("aria-valuemin"));
+        const max = Number(input.getAttribute("aria-valuemax") ?? Infinity);
+        const value = (parseInt(input.value, 10) || 0) + inc;
+        const newValue = Math.min(Math.max(value, min), max);
         input.value = newValue;
-        if (newValue === 0) {
-          decrement.setAttribute("disabled", "true");
-        } else {
-          decrement.removeAttribute("disabled");
-        }
+        input.setAttribute("aria-valuenow", newValue);
+        decrement.disabled = newValue === min;
+        increment.disabled = newValue === max;
         if (trash && newValue === 1) {
           widgetEl.classList.add("number-input--show-delete");
         } else {
@@ -31,6 +28,14 @@ export default class {
 
       input.addEventListener("input", function (e) {
         updateValue();
+      });
+
+      input.addEventListener("keydown", function (e) {
+        const inc = { ArrowUp: 1, ArrowDown: -1 }[e.key];
+        if (inc) {
+          e.preventDefault();
+          updateValue(inc);
+        }
       });
 
       function updateAnimationClass(widgetEl, className) {

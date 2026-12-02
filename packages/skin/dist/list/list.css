@@ -19,7 +19,7 @@
 }
 
 .list fieldset > *,
-.list li > * {
+.list li > :where(:not(hr)) {
     background-color: var(
         --list-background-color,
         var(--color-background-primary)
@@ -47,11 +47,11 @@
     flex: 1;
 }
 
-.list ol li {
+.list ol li:where(:not(:has(> hr))) {
     counter-increment: item;
 }
 
-.list ol li > :before {
+.list ol li > :where(:not(hr)):before {
     content: counter(item) ".";
     margin-inline-end: var(--spacing-200);
     width: var(--spacing-300);
