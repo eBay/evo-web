@@ -70,11 +70,22 @@ export function createCalendar({
     onCancel,
 }) {
     const el = document.createElement("div");
+    el.className = "calendar calendar--v2";
     const view = document.createElement("div");
+    view.className = "calendar__content";
+    const headerControl = document.createElement("button");
+    headerControl.className = "icon-button icon-button--small";
+    headerControl.type = "button";
+    headerControl.dataset.arrowControl = "";
+    headerControl.innerHTML = `
+        <svg class="icon icon--16" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" data-state="${initialView === "day" ? "chevron" : "arrow"}">
+            <path d="M2 8 H14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" pathLength="1" data-arrow-line></path>
+            <path d="M8 2 L2 8 L8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-arrow-chevron></path>
+        </svg>`;
     const live = document.createElement("div");
     live.className = "clipped";
     live.setAttribute("aria-live", "polite");
-    el.append(view, live);
+    el.append(view, headerControl, live);
 
     const today = todayKey();
     const current = fromKey(today);
@@ -102,6 +113,86 @@ export function createCalendar({
         live.textContent = text;
     };
 
+    const animateMonthNavigation = (direction) => {
+        if (
+            !direction ||
+            matchMedia("(prefers-reduced-motion: reduce)").matches
+        )
+            return;
+
+        const styles = getComputedStyle(el);
+        const token = (name) => styles.getPropertyValue(name).trim();
+        const duration = (name) => Number.parseFloat(token(name));
+        const offset =
+            direction *
+            Number.parseFloat(token("--calendar-v2-month-enter-offset")) *
+            (isRtl() ? -1 : 1);
+
+        view.querySelectorAll(".calendar__picker, [data-date]").forEach(
+            (item) => {
+                item.animate(
+                    [
+                        { transform: `translateX(${offset}px)` },
+                        { transform: "translateX(0)" },
+                    ],
+                    {
+                        duration: duration(
+                            "--calendar-v2-motion-duration-medium-3",
+                        ),
+                        easing: token(
+                            "--calendar-v2-motion-easing-decelerate-expressive",
+                        ),
+                    },
+                );
+                item.animate([{ opacity: 0 }, { opacity: 1 }], {
+                    duration: duration(
+                        "--calendar-v2-motion-duration-medium-3",
+                    ),
+                    easing: token(
+                        "--calendar-v2-motion-easing-standard-subtle",
+                    ),
+                });
+            },
+        );
+    };
+
+    const animateIncomingView = () => {
+        const styles = getComputedStyle(el);
+        const token = (name) => styles.getPropertyValue(name).trim();
+        const duration = (name) => Number.parseFloat(token(name));
+        const reduceMotion = matchMedia(
+            "(prefers-reduced-motion: reduce)",
+        ).matches;
+        const incoming = [view];
+        const footer = el.querySelector(".calendar__footer");
+
+        if (state.view === "day" && footer) incoming.push(footer);
+
+        incoming.forEach((item) => {
+            item.animate([{ opacity: 0 }, { opacity: 1 }], {
+                duration: duration("--calendar-v2-motion-duration-short-3"),
+                easing: token("--calendar-v2-motion-easing-standard-subtle"),
+            });
+
+            if (!reduceMotion) {
+                item.animate(
+                    [
+                        { transform: "translateY(12px)" },
+                        { transform: "translateY(0)" },
+                    ],
+                    {
+                        duration: duration(
+                            "--calendar-v2-motion-duration-medium-1",
+                        ),
+                        easing: token(
+                            "--calendar-v2-motion-easing-decelerate-expressive",
+                        ),
+                    },
+                );
+            }
+        });
+    };
+
     const keepFocusVisible = () => {
         const focusMonth = fromKey(state.focus);
         const first = monthIndex(state.anchor);
@@ -126,28 +217,44 @@ export function createCalendar({
         return null;
     };
 
-    function render({ focusCell = false } = {}) {
+    function render({
+        focusCell = false,
+        monthDirection = 0,
+        viewTransition = false,
+        selectionAnimationKey,
+    } = {}) {
         const restore = focusCell
             ? '[data-date][tabindex="0"], .calendar__option[tabindex="0"]'
             : focusSelector();
         const panel = shiftMonth(state.anchor, state.panel);
+        const dayView = state.view === "day";
 
+        headerControl.dataset.action = dayView ? "prev" : "back";
+        headerControl.setAttribute(
+            "aria-label",
+            dayView ? "Previous month" : "Back to day view",
+        );
+        headerControl.querySelector("svg").dataset.state = dayView
+            ? "chevron"
+            : "arrow";
+
+        let viewMarkup;
         if (state.view === "month") {
-            view.innerHTML = calendarMonth({
+            viewMarkup = calendarMonth({
                 selected: panel.month,
                 current: panel.year === current.year ? current.month : null,
                 focus: state.optionFocus,
                 locale,
             });
         } else if (state.view === "year") {
-            view.innerHTML = calendarYear({
+            viewMarkup = calendarYear({
                 years,
                 selected: panel.year,
                 current: current.year,
                 focus: state.optionFocus,
             });
         } else {
-            view.innerHTML = calendarDay({
+            viewMarkup = calendarDay({
                 panels: panels(),
                 start: state.start,
                 end: state.end,
@@ -158,6 +265,31 @@ export function createCalendar({
             });
         }
 
+        const rendered = document.createElement("div");
+        rendered.innerHTML = viewMarkup;
+        const calendar = rendered.firstElementChild;
+        const content = calendar.querySelector(".calendar__content");
+        content
+            .querySelector('[data-action="prev"], [data-action="back"]')
+            ?.remove();
+        view.replaceChildren(...content.childNodes);
+        if (selectionAnimationKey) {
+            const selectedDate = [...view.querySelectorAll("[data-date]")].find(
+                (item) => item.dataset.date === selectionAnimationKey,
+            );
+            selectedDate?.setAttribute("data-selection-animation", "");
+        }
+
+        const nextFooter = calendar.querySelector(".calendar__footer");
+        const currentFooter = el.querySelector(".calendar__footer");
+        if (nextFooter && !currentFooter) {
+            el.insertBefore(nextFooter, headerControl);
+        } else if (!nextFooter) {
+            currentFooter?.remove();
+        }
+
+        if (viewTransition) animateIncomingView();
+        else animateMonthNavigation(monthDirection);
         if (restore) view.querySelector(restore)?.focus();
     }
 
@@ -189,7 +321,7 @@ export function createCalendar({
                 `Selected ${readable(state.start, locale)} to ${readable(state.end, locale)}`,
             );
         }
-        render();
+        render({ selectionAnimationKey: key });
     }
 
     function chooseOption(optionValue) {
@@ -206,7 +338,7 @@ export function createCalendar({
             Math.min(fromKey(state.focus).day, lastDay),
         );
         state.view = "day";
-        render({ focusCell: true });
+        render({ focusCell: true, viewTransition: true });
     }
 
     const actions = {
@@ -214,35 +346,38 @@ export function createCalendar({
             state.anchor = shiftMonth(state.anchor, -1);
             state.focus = addMonths(state.focus, -1);
             keepFocusVisible();
-            render();
+            render({ monthDirection: -1 });
         },
         next() {
             state.anchor = shiftMonth(state.anchor, 1);
             state.focus = addMonths(state.focus, 1);
             keepFocusVisible();
-            render();
+            render({ monthDirection: 1 });
         },
         "month-view"(button) {
             state.panel = Number(button.dataset.panel);
             state.view = "month";
             state.optionFocus = shiftMonth(state.anchor, state.panel).month;
-            render({ focusCell: true });
+            render({ focusCell: true, viewTransition: true });
         },
         "year-view"(button) {
             state.panel = Number(button.dataset.panel);
             state.view = "year";
             state.optionFocus = shiftMonth(state.anchor, state.panel).year;
-            render({ focusCell: true });
+            render({ focusCell: true, viewTransition: true });
             scrollSelectedYearToTop();
         },
         back() {
             state.view = "day";
-            render({ focusCell: true });
+            render({ focusCell: true, viewTransition: true });
         },
         today() {
+            const monthDirection = Math.sign(
+                monthIndex(current) - monthIndex(state.anchor),
+            );
             state.anchor = shiftMonth(current, 0);
             state.focus = today;
-            render();
+            render({ monthDirection });
         },
         cancel() {
             onCancel?.();
@@ -259,6 +394,12 @@ export function createCalendar({
             }
         },
     };
+
+    el.addEventListener("click", (event) => {
+        const target = event.target.closest("[data-action]");
+        if (!target || target.disabled || view.contains(target)) return;
+        actions[target.dataset.action]?.(target);
+    });
 
     view.addEventListener("click", (event) => {
         const target = event.target.closest(
