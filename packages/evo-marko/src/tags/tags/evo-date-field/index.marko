@@ -1,5 +1,6 @@
 import { type DayISO } from "../../../common/dates/date-utils";
 import {
+  deleteAcrossSeparator,
   format,
   mask,
   parse,
@@ -46,6 +47,7 @@ export interface Input {
     { key?: DateInputValue; text: string; invalid: boolean } | undefined
 )>
 <const/typed=draft?.key === value ? draft : undefined>
+// A value set from outside drops typed text, even if it later changes back.
 <script>if (draft && draft.key !== value) draft = undefined;</script>
 <const/text=typed ? typed.text : value ? format(value, locale) : "">
 <const/setValue(next: DateInputValue) {
@@ -53,6 +55,9 @@ export interface Input {
   value = next;
   // Set now rather than on render, so a submit right after sends the new date.
   $hidden().value = next;
+}>
+<const/edit(next: string) {
+  draft = { key: value, text: next, invalid: false };
 }>
 <const/commit(next: string) {
   const parsed = next.trim() ? parse(next, locale) : "";
@@ -79,28 +84,21 @@ export interface Input {
     value=text
     valueChange(next) {
       const masked = mask(next, text, locale);
-      if (masked) {
-        draft = { key: value, text: masked, invalid: false };
-      } else {
-        commit("");
-      }
+      if (masked) edit(masked);
+      else commit("");
     }
     onBeforeInput(e, el) {
       const forward = e.inputType === "deleteContentForward";
-      const at = el.selectionStart!;
-      const sep = forward ? at : at - 1;
       if (
-        at === el.selectionEnd &&
-        (forward || e.inputType === "deleteContentBackward") &&
-        /\d\D\d/.test(text.slice(sep - 1, sep + 2))
+        el.selectionStart !== el.selectionEnd ||
+        !(forward || e.inputType === "deleteContentBackward")
       ) {
+        return;
+      }
+      const next = deleteAcrossSeparator(text, el.selectionStart!, forward);
+      if (next !== undefined) {
         e.preventDefault();
-        const digit = forward ? sep + 1 : sep - 1;
-        draft = {
-          key: value,
-          text: text.slice(0, digit) + text.slice(digit + 1),
-          invalid: false,
-        };
+        edit(next);
       }
     }
     onChange(e, el) {

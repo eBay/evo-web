@@ -125,28 +125,48 @@ function endsWithSeparator(text: string, locale?: string) {
   return runs > 0 && runs < 3 && text.endsWith(layout(locale).literals[runs]);
 }
 
+// Deleting one separator between two parts deletes the digit past it instead.
+export function deleteAcrossSeparator(
+  text: string,
+  at: number,
+  forward: boolean,
+) {
+  const separator = forward ? at : at - 1;
+  if (!/\d\D\d/.test(text.slice(separator - 1, separator + 2))) return;
+  const digit = forward ? separator + 1 : separator - 1;
+  return text.slice(0, digit) + text.slice(digit + 1);
+}
+
+function typeAtEnd(previous: string, char: string, locale?: string) {
+  if (/\d/.test(char)) return previous + typeDigit(previous, char, locale);
+  if (!/\p{L}/u.test(char) && endsWithSeparator(previous, locale)) {
+    return previous;
+  }
+}
+
+function deleteAtEnd(next: string, previous: string, locale?: string) {
+  if (endsWithSeparator(previous, locale)) return next.replace(/\d\D*$/, "");
+}
+
+function mergesParts(next: string, previous: string) {
+  let i = 0;
+  while (i < next.length && next[i] === previous[i]) i++;
+  return (
+    previous.slice(i + 1) === next.slice(i) &&
+    /\D/.test(previous[i]) &&
+    /^\d\d$/.test(next.slice(i - 1, i + 1))
+  );
+}
+
 // No single deletion may merge two parts, or the date would read differently.
 export function mask(next: string, previous: string, locale?: string) {
   if (next.slice(0, -1) === previous) {
-    const char = next.slice(-1);
-    if (/\d/.test(char)) return previous + typeDigit(previous, char, locale);
-    if (!/\p{L}/u.test(char) && endsWithSeparator(previous, locale)) {
-      return previous;
-    }
-  } else if (next === previous.slice(0, -1)) {
-    if (endsWithSeparator(previous, locale)) return next.replace(/\d\D*$/, "");
-  } else {
-    let i = 0;
-    while (i < next.length && next[i] === previous[i]) i++;
-    if (
-      previous.slice(i + 1) === next.slice(i) &&
-      /\D/.test(previous[i]) &&
-      /^\d\d$/.test(next.slice(i - 1, i + 1))
-    ) {
-      return previous;
-    }
+    return typeAtEnd(previous, next.slice(-1), locale) ?? next;
   }
-  return next;
+  if (next === previous.slice(0, -1)) {
+    return deleteAtEnd(next, previous, locale) ?? next;
+  }
+  return mergesParts(next, previous) ? previous : next;
 }
 
 export function remainingFormat(text: string, locale?: string) {
