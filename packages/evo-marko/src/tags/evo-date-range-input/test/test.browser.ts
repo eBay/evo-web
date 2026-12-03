@@ -51,7 +51,7 @@ describe("evo-date-range-input", () => {
     ]);
   });
 
-  it("submits only the ISO dates, not the text inputs", async () => {
+  it("submits only the ISO dates", async () => {
     component = await render(Default, {
       locale: "en-US",
       startName: "from",
@@ -60,10 +60,7 @@ describe("evo-date-range-input", () => {
     const form = document.createElement("form");
     document.body.append(form);
     form.append(component.container.querySelector(".date-textbox")!);
-    const [start, end] = form.querySelectorAll<HTMLInputElement>(
-      ".date-textbox__input",
-    );
-    expect([start.form, end.form]).toEqual([null, null]);
+    const start = form.querySelector<HTMLInputElement>(".date-textbox__input")!;
 
     await fireEvent.input(start, { target: { value: "12/08/2024" } });
     await fireEvent.change(start);
@@ -89,7 +86,6 @@ describe("evo-date-range-input", () => {
   it("focuses the nearer date when the box around them is pressed", async () => {
     const [start, end] = component.getAllByRole("textbox");
     const box = start.closest(".textbox") as HTMLElement;
-    // Presses just outside each date, on the side away from the other one.
     const pressBeside = async (field: HTMLElement, other: HTMLElement) => {
       const { left, right } = field.getBoundingClientRect();
       const before = left < other.getBoundingClientRect().left;

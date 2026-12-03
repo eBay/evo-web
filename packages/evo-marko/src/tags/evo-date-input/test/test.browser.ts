@@ -266,8 +266,7 @@ describe("evo-date-input", () => {
 
     afterEach(() => form.remove());
 
-    it("submits the ISO date on Enter like one of the form's fields", async () => {
-      expect(textbox.form).toBeNull();
+    it("submits the ISO date on Enter", async () => {
       await userEvent.fill(textbox, "12/25/2024");
       await userEvent.keyboard("{Enter}");
       expect(submitted).toHaveBeenCalledWith({ purchase: "2024-12-25" });

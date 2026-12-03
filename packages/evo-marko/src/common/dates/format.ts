@@ -7,8 +7,6 @@ import {
 
 const SIZES: Record<DateField, number> = { year: 4, month: 2, day: 2 };
 
-// The locale's part order, and the text before the first part and after
-// each, so `literals[i + 1]` follows `fields[i]`.
 function layout(locale?: string) {
   const fields: DateField[] = [];
   const literals = [""];
@@ -105,8 +103,6 @@ export function placeholder(locale?: string) {
   );
 }
 
-// The digit plus any separator it brings: before it if the last part was
-// done, after it if it completes a part that another follows.
 function typeDigit(text: string, digit: string, locale?: string) {
   const { fields, literals } = layout(locale);
   const runs: string[] = text.match(/\d+/g) ?? [];
@@ -124,14 +120,12 @@ function typeDigit(text: string, digit: string, locale?: string) {
     : insert;
 }
 
-// A separator typed here would repeat the one typeDigit already inserted.
 function endsWithSeparator(text: string, locale?: string) {
   const runs = text.match(/\d+/g)?.length ?? 0;
   return runs > 0 && runs < 3 && text.endsWith(layout(locale).literals[runs]);
 }
 
-// Adds separators as digits are typed at the end. Backspace there removes one
-// with the digit before it, and no other single deletion can merge two parts.
+// No single deletion may merge two parts, or the date would read differently.
 export function mask(next: string, previous: string, locale?: string) {
   if (next.slice(0, -1) === previous) {
     const char = next.slice(-1);
@@ -155,7 +149,6 @@ export function mask(next: string, previous: string, locale?: string) {
   return next;
 }
 
-// The rest of the format after partly typed text, as in "D/YYYY" after "12/0".
 export function remainingFormat(text: string, locale?: string) {
   const { fields, literals } = layout(locale);
   const runs: string[] = text.match(/\d+/g) ?? [];

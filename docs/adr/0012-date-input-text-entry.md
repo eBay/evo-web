@@ -46,7 +46,7 @@ Use the enhanced textbox. It follows our locale and helps more than a plain text
 
 - **Typing:** Marko's built-in input masking adds separators and keeps deletions from merging parts. We left out Up/Down stepping because of its edge cases.
 - **Ranges:** Two textboxes look like one field.
-- **Forms:** Only the hidden ISO inputs belong to the form. The field forwards Enter and resets, since forms can't be nested. As in any textbox, `change` fires before Enter submits, and invalid text doesn't block the form. It stays visible but clears the value, so an old date is never submitted.
+- **Forms:** Hidden inputs submit ISO dates, and the text inputs have no name. As in any textbox, `change` fires before Enter submits, and invalid text doesn't block the form. It stays visible but clears the value, so an old date is never submitted.
 - **Screen readers:** The format is each textbox's description, as the visual hint is hidden.
 
 ## Consequences

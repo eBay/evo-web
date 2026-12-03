@@ -9,26 +9,6 @@ import {
 
 export type DateInputValue = DayISO | "";
 
-static const BLOCKS_IMPLICIT_SUBMISSION =
-  /^(text|search|url|tel|email|password|date|month|week|time|datetime-local|number)$/;
-
-// Enter in a field of `form`, as the browser handles it for the form's own
-// fields: click the default button, or submit if no other field would stop it.
-static function submitImplicitly(form: HTMLFormElement) {
-  const controls = [...form.elements] as HTMLInputElement[];
-  const button = controls.find(
-    (control) => control.type === "submit" || control.type === "image",
-  );
-  if (button) {
-    if (!button.disabled) button.click();
-    return;
-  }
-  const fields =
-    controls.filter((control) => BLOCKS_IMPLICIT_SUBMISSION.test(control.type))
-      .length + form.querySelectorAll(".date-textbox__input").length;
-  if (fields === 1) form.requestSubmit();
-}
-
 export interface Input {
   value: DateInputValue;
   valueChange: (value: DateInputValue) => void;
@@ -61,16 +41,12 @@ export interface Input {
 <let/value:=input.value>
 <const/hint=placeholder(locale)>
 
-// Text the user typed shows until the value changes some other way.
 <let/draft=(
   undefined as
     { key: DateInputValue; text: string; invalid: boolean } | undefined
 )>
 <const/typed=draft?.key === value ? draft : undefined>
-<script>
-  // A date set from outside, as from the calendar, discards the typed text.
-  if (draft && draft.key !== value) draft = undefined;
-</script>
+<script>if (draft && draft.key !== value) draft = undefined;</script>
 <const/text=typed ? typed.text : value ? format(value, locale) : "">
 <const/setValue(next: DateInputValue) {
   draft = undefined;
@@ -84,23 +60,9 @@ export interface Input {
   if (parsed === null) draft = { key: "", text: next, invalid: true };
   return parsed !== null;
 }>
-// Browsers fire change before submitting on Enter, but only after keydown, so
-// Enter checks the text itself. Change then skips text that's already checked.
-<const/last={ checked: false }>
-<const/check(e: Event, el: HTMLInputElement) {
-  if (last.checked) return;
-  last.checked = true;
-  if (!commit(el.value)) {
-    onInvalidDate && onInvalidDate(e, el, el.value, index);
-  }
-}>
 <let/focused=false>
 <id/formatId>
 <const/rest=focused ? remainingFormat(text, locale) : undefined>
-
-// No element has this id, so the text inputs belong to no form, which only
-// sees the hidden ISO input. Enter and reset are forwarded to keep the feel.
-<id/formlessId>
 
 <span class="date-textbox__field" data-size=text + (rest ?? "") || hint>
   <input/$input
@@ -111,13 +73,11 @@ export interface Input {
     aria-invalid=(input.invalid || typed?.invalid) && "true"
     inputmode="numeric"
     autocomplete="off"
-    form=formlessId
     placeholder=hint
     disabled=disabled
     readonly=readonly
     value=text
     valueChange(next) {
-      last.checked = false;
       const masked = mask(next, text, locale);
       if (masked) {
         draft = { key: value, text: masked, invalid: false };
@@ -125,19 +85,16 @@ export interface Input {
         commit("");
       }
     }
-    onChange=check
+    onChange(e, el) {
+      if (!commit(el.value)) {
+        onInvalidDate && onInvalidDate(e, el, el.value, index);
+      }
+    }
     onFocus() {
       focused = true;
     }
     onBlur() {
       focused = false;
-    }
-    onKeyDown(e, el) {
-      const form = $hidden().form;
-      if (e.key === "Enter" && !e.isComposing && form) {
-        check(e, el);
-        submitImplicitly(form);
-      }
     }
   >
   <span id=formatId hidden>${hint}</span>
