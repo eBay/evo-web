@@ -10,7 +10,7 @@ import {
 export type DateInputValue = DayISO | "";
 
 export interface Input {
-  value: DateInputValue;
+  value?: DateInputValue;
   valueChange: (value: DateInputValue) => void;
   locale: string;
   index: 0 | 1;
@@ -43,7 +43,7 @@ export interface Input {
 
 <let/draft=(
   undefined as
-    { key: DateInputValue; text: string; invalid: boolean } | undefined
+    { key?: DateInputValue; text: string; invalid: boolean } | undefined
 )>
 <const/typed=draft?.key === value ? draft : undefined>
 <script>if (draft && draft.key !== value) draft = undefined;</script>
@@ -128,7 +128,7 @@ export interface Input {
   document.addEventListener(
     "reset",
     (e) => {
-      if (e.target === $hidden().form) setValue(initialValue);
+      if (e.target === $hidden().form) setValue(initialValue ?? "");
     },
     { signal: $signal },
   );

@@ -139,10 +139,7 @@ export interface Input extends Omit<Marko.HTML.Span, "value"> {
         <evo-date-field/field
           id=fieldId
           index=0
-          value=value ?? ""
-          valueChange(next) {
-            value = next;
-          }
+          value:=value
           locale=locale
           name=name
           disabled=disabled

@@ -41,7 +41,6 @@ exports[`evo-date-input SSR > renders default 1`] = `
         </span>
         <input
           type="hidden"
-          value=""
         />
       </span>
       <button
@@ -506,7 +505,6 @@ exports[`evo-date-input SSR > renders readonly with a disabled calendar trigger 
         </span>
         <input
           type="hidden"
-          value=""
         />
       </span>
       <button
