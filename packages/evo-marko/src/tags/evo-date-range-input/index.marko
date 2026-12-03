@@ -20,7 +20,6 @@ export interface CalendarInput extends Omit<
 > {}
 
 export interface Input extends Omit<Marko.HTML.Span, "value"> {
-  /** Set on the start date's input, so a `<label for>` outside can name it. */
   id?: string;
   value?: DateInputRange;
   valueChange?: (value: DateInputRange) => void;

@@ -10,6 +10,12 @@ import ControllableCode from "./examples/controllable.marko?raw";
 export default {
   title: "form input/evo-date-range-input",
   component: Component,
+  args: {
+    floatingLabel: "Purchase dates",
+    a11yOpenPopoverText: "Open calendar",
+    a11yStartText: "Start",
+    a11yEndText: "End",
+  },
   parameters: {
     docs: {
       description: {

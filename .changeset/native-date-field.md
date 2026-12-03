@@ -1,5 +1,5 @@
 ---
-"@evo-web/marko": minor
+"@evo-web/marko": patch
 "@ebay/skin": minor
 ---
 
