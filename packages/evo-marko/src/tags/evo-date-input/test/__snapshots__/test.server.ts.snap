@@ -8,7 +8,7 @@ exports[`evo-date-input SSR > renders default 1`] = `
     class="floating-label"
   >
     <label
-      class="floating-label__label floating-label__label--animate floating-label__label--inline"
+      class="floating-label__label floating-label__label--animate floating-label__label--focus"
       for="GENERATED-0"
     >
       Purchase date
@@ -16,13 +16,35 @@ exports[`evo-date-input SSR > renders default 1`] = `
     <span
       class="textbox"
     >
-      <input
-        class="textbox__control"
-        id="GENERATED-0"
-        value=""
-      />
+      <span
+        class="textbox__control date-textbox__value"
+      >
+        <span
+          class="date-textbox__field"
+          data-size="MM/DD/YYYY"
+        >
+          <input
+            aria-describedby="GENERATED-1"
+            autocomplete="off"
+            class="date-textbox__input"
+            id="GENERATED-0"
+            inputmode="numeric"
+            placeholder="MM/DD/YYYY"
+            value=""
+          />
+          <span
+            hidden=""
+            id="GENERATED-1"
+          >
+            MM/DD/YYYY
+          </span>
+        </span>
+        <input
+          type="hidden"
+        />
+      </span>
       <button
-        aria-controls="GENERATED-2"
+        aria-controls="GENERATED-3"
         aria-expanded="false"
         aria-label="Open calendar"
         class="icon-btn icon-btn--transparent"
@@ -33,7 +55,7 @@ exports[`evo-date-input SSR > renders default 1`] = `
           class="icon icon--24"
         >
           <symbol
-            id="GENERATED-1"
+            id="GENERATED-2"
             viewBox="0 0 24 24"
           >
             <path
@@ -52,7 +74,7 @@ exports[`evo-date-input SSR > renders default 1`] = `
   <div
     class="date-textbox__popover"
     hidden=""
-    id="GENERATED-2"
+    id="GENERATED-3"
     style="visibility:hidden"
   >
     <div
@@ -74,7 +96,7 @@ exports[`evo-date-input SSR > renders default 1`] = `
               class="icon icon--24"
             >
               <symbol
-                id="GENERATED-3"
+                id="GENERATED-4"
                 viewBox="0 0 24 24"
               >
                 <path
@@ -99,7 +121,7 @@ exports[`evo-date-input SSR > renders default 1`] = `
               class="icon icon--24"
             >
               <symbol
-                id="GENERATED-4"
+                id="GENERATED-5"
                 viewBox="0 0 24 24"
               >
                 <path
@@ -449,7 +471,7 @@ exports[`evo-date-input SSR > renders readonly with a disabled calendar trigger 
     class="floating-label"
   >
     <label
-      class="floating-label__label floating-label__label--animate floating-label__label--inline"
+      class="floating-label__label floating-label__label--animate floating-label__label--focus"
       for="GENERATED-0"
     >
       Purchase date
@@ -457,14 +479,36 @@ exports[`evo-date-input SSR > renders readonly with a disabled calendar trigger 
     <span
       class="textbox textbox--readonly"
     >
-      <input
-        class="textbox__control"
-        id="GENERATED-0"
-        readonly=""
-        value=""
-      />
+      <span
+        class="textbox__control date-textbox__value"
+      >
+        <span
+          class="date-textbox__field"
+          data-size="MM/DD/YYYY"
+        >
+          <input
+            aria-describedby="GENERATED-1"
+            autocomplete="off"
+            class="date-textbox__input"
+            id="GENERATED-0"
+            inputmode="numeric"
+            placeholder="MM/DD/YYYY"
+            readonly=""
+            value=""
+          />
+          <span
+            hidden=""
+            id="GENERATED-1"
+          >
+            MM/DD/YYYY
+          </span>
+        </span>
+        <input
+          type="hidden"
+        />
+      </span>
       <button
-        aria-controls="GENERATED-2"
+        aria-controls="GENERATED-3"
         aria-expanded="false"
         aria-label="Open calendar"
         class="icon-btn icon-btn--transparent"
@@ -476,7 +520,7 @@ exports[`evo-date-input SSR > renders readonly with a disabled calendar trigger 
           class="icon icon--24"
         >
           <symbol
-            id="GENERATED-1"
+            id="GENERATED-2"
             viewBox="0 0 24 24"
           >
             <path
@@ -495,7 +539,7 @@ exports[`evo-date-input SSR > renders readonly with a disabled calendar trigger 
   <div
     class="date-textbox__popover"
     hidden=""
-    id="GENERATED-2"
+    id="GENERATED-3"
     style="visibility:hidden"
   >
     <div
@@ -517,7 +561,7 @@ exports[`evo-date-input SSR > renders readonly with a disabled calendar trigger 
               class="icon icon--24"
             >
               <symbol
-                id="GENERATED-3"
+                id="GENERATED-4"
                 viewBox="0 0 24 24"
               >
                 <path
@@ -542,7 +586,7 @@ exports[`evo-date-input SSR > renders readonly with a disabled calendar trigger 
               class="icon icon--24"
             >
               <symbol
-                id="GENERATED-4"
+                id="GENERATED-5"
                 viewBox="0 0 24 24"
               >
                 <path
@@ -900,14 +944,36 @@ exports[`evo-date-input SSR > renders with a value 1`] = `
     <span
       class="textbox"
     >
-      <input
-        class="textbox__control"
-        id="GENERATED-0"
-        placeholder="MM/DD/YYYY"
-        value="05/06/2024"
-      />
+      <span
+        class="textbox__control date-textbox__value"
+      >
+        <span
+          class="date-textbox__field"
+          data-size="05/06/2024"
+        >
+          <input
+            aria-describedby="GENERATED-1"
+            autocomplete="off"
+            class="date-textbox__input"
+            id="GENERATED-0"
+            inputmode="numeric"
+            placeholder="MM/DD/YYYY"
+            value="05/06/2024"
+          />
+          <span
+            hidden=""
+            id="GENERATED-1"
+          >
+            MM/DD/YYYY
+          </span>
+        </span>
+        <input
+          type="hidden"
+          value="2024-05-06"
+        />
+      </span>
       <button
-        aria-controls="GENERATED-2"
+        aria-controls="GENERATED-3"
         aria-expanded="false"
         aria-label="Open calendar"
         class="icon-btn icon-btn--transparent"
@@ -918,7 +984,7 @@ exports[`evo-date-input SSR > renders with a value 1`] = `
           class="icon icon--24"
         >
           <symbol
-            id="GENERATED-1"
+            id="GENERATED-2"
             viewBox="0 0 24 24"
           >
             <path
@@ -937,7 +1003,7 @@ exports[`evo-date-input SSR > renders with a value 1`] = `
   <div
     class="date-textbox__popover"
     hidden=""
-    id="GENERATED-2"
+    id="GENERATED-3"
     style="visibility:hidden"
   >
     <div
@@ -959,7 +1025,7 @@ exports[`evo-date-input SSR > renders with a value 1`] = `
               class="icon icon--24"
             >
               <symbol
-                id="GENERATED-3"
+                id="GENERATED-4"
                 viewBox="0 0 24 24"
               >
                 <path
@@ -984,7 +1050,7 @@ exports[`evo-date-input SSR > renders with a value 1`] = `
               class="icon icon--24"
             >
               <symbol
-                id="GENERATED-4"
+                id="GENERATED-5"
                 viewBox="0 0 24 24"
               >
                 <path
