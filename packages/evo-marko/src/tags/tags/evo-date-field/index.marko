@@ -9,6 +9,11 @@ import {
 } from "../../../common/dates/format";
 
 export type DateInputValue = DayISO | "";
+export interface Typed {
+  for: DateInputValue | undefined;
+  text: string;
+  invalid: boolean;
+}
 
 export interface Input {
   value?: DateInputValue;
@@ -42,27 +47,21 @@ export interface Input {
 <let/value:=input.value>
 <const/hint=placeholder(locale)>
 
-<let/draft=(
-  undefined as
-    { key?: DateInputValue; text: string; invalid: boolean } | undefined
-)>
-<const/typed=draft?.key === value ? draft : undefined>
-// A value set from outside drops typed text, even if it later changes back.
-<script>if (draft && draft.key !== value) draft = undefined;</script>
+<let-draft<Typed>/typed=value/>
 <const/text=typed ? typed.text : value ? format(value, locale) : "">
 <const/setValue(next: DateInputValue) {
-  draft = undefined;
+  typed = undefined;
   value = next;
   // Set now rather than on render, so a submit right after sends the new date.
   $hidden().value = next;
 }>
 <const/edit(next: string) {
-  draft = { key: value, text: next, invalid: false };
+  typed = { for: value, text: next, invalid: false };
 }>
 <const/commit(next: string) {
   const parsed = next.trim() ? parse(next, locale) : "";
   setValue(parsed ?? "");
-  if (parsed === null) draft = { key: "", text: next, invalid: true };
+  if (parsed === null) typed = { for: "", text: next, invalid: true };
   return parsed !== null;
 }>
 <let/focused=false>
