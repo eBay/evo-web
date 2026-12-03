@@ -85,6 +85,24 @@ export interface Input {
         commit("");
       }
     }
+    onBeforeInput(e, el) {
+      const forward = e.inputType === "deleteContentForward";
+      const at = el.selectionStart!;
+      const sep = forward ? at : at - 1;
+      if (
+        at === el.selectionEnd &&
+        (forward || e.inputType === "deleteContentBackward") &&
+        /\d\D\d/.test(text.slice(sep - 1, sep + 2))
+      ) {
+        e.preventDefault();
+        const digit = forward ? sep + 1 : sep - 1;
+        draft = {
+          key: value,
+          text: text.slice(0, digit) + text.slice(digit + 1),
+          invalid: false,
+        };
+      }
+    }
     onChange(e, el) {
       if (!commit(el.value)) {
         onInvalidDate && onInvalidDate(e, el, el.value, index);

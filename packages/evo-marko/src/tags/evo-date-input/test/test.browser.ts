@@ -91,20 +91,18 @@ describe("evo-date-input", () => {
     expect(textbox.value).toBe("11/");
   });
 
-  it("never deletes the separator between two parts", async () => {
+  it("deletes the digit beyond a separator between two parts", async () => {
     const textbox = component.getByRole("textbox") as HTMLInputElement;
     await userEvent.type(textbox, "12/08/2024");
     textbox.setSelectionRange(3, 3);
     await userEvent.keyboard("{Backspace}");
-    expect(textbox.value).toBe("12/08/2024");
+    expect(textbox.value).toBe("1/08/2024");
     expect(textbox.selectionStart).toBe(2);
-    await userEvent.keyboard("{Backspace}");
-    expect(textbox.value).toBe("1/08/2024");
 
-    textbox.setSelectionRange(4, 4);
+    textbox.setSelectionRange(1, 1);
     await userEvent.keyboard("{Delete}");
-    expect(textbox.value).toBe("1/08/2024");
-    expect(textbox.selectionStart).toBe(4);
+    expect(textbox.value).toBe("1/8/2024");
+    expect(textbox.selectionStart).toBe(1);
   });
 
   it("focuses the date when the box around it is pressed", async () => {
