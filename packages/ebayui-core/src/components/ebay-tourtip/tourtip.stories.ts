@@ -1,7 +1,11 @@
-import { addRenderBodies } from "../../common/storybook/utils";
+import {
+    addRenderBodies,
+    buildExtensionTemplate,
+} from "../../common/storybook/utils";
 import Readme from "./README.md";
 import Component from "./index.marko";
 import example1 from "./examples/default.marko?raw";
+import WithFooterTemplate from "./examples/withFooter.marko";
 import withFooterCode from "./examples/withFooter.marko?raw";
 import { Story } from "@storybook/marko";
 import type { Input } from "./component";
@@ -171,34 +175,11 @@ Standard.parameters = {
     },
 };
 
-export const withFooter = Template.bind({});
-withFooter.args = {
-    host: {
-        renderBody: `<p>Nisi quis officia cupidatat irure qui aliquip mollit aliqua dolore. Sint ut anim adipisicing
-            eiusmod. Dolor irure adipisicing dolor ullamco elit irure laboris consectetur eiusmod et officia
-            mollit irure. Reprehenderit nostrud proident anim deserunt aliqua proident dolore reprehenderit.
-            Proident fugiat sit nostrud Lorem aliquip enim est sint. Labore esse quis nulla in Lorem aute
-            duis exercitation sit in laborum cillum qui. Dolore voluptate commodo adipisicing anim id
-            voluptate dolore quis aliquip duis duis.</p>`,
+export const withFooter = buildExtensionTemplate(
+    WithFooterTemplate,
+    withFooterCode,
+    {
+        a11yCloseText: "close",
+        notInline: true,
     },
-    heading: {
-        renderBody: "Important",
-    },
-    content: {
-        renderBody: `<p>This new feature was added.</p>`,
-    },
-    a11yCloseText: "close",
-    footer: {
-        index: "1 of 3",
-        renderBody:
-            '<button class="fake-link">Back</button><button class="btn btn--primary">Next</button>',
-    },
-    notInline: true,
-} as any;
-withFooter.parameters = {
-    docs: {
-        source: {
-            code: withFooterCode,
-        },
-    },
-};
+);
