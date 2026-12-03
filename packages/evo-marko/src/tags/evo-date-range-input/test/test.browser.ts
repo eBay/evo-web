@@ -129,6 +129,25 @@ describe("evo-date-range-input", () => {
     expect(end).not.toHaveAttribute("aria-invalid");
   });
 
+  it("drops invalid typed text once the calendar sets that date", async () => {
+    component = await render(Default, { locale: "en-US" });
+    const [, end] = component.getAllByRole("textbox") as HTMLInputElement[];
+    await fireEvent.input(end, { target: { value: "99/99/9999" } });
+    await fireEvent.change(end);
+    await fireEvent.click(
+      component.getByRole("button", { name: "Open calendar" }),
+    );
+    const days = () =>
+      component.container.querySelectorAll<HTMLElement>(
+        ".date-textbox__popover td button:not([disabled])",
+      );
+    await fireEvent.click(days()[0]);
+    await fireEvent.click(days()[3]);
+    await fireEvent.click(days()[5]);
+    expect(end.value).toBe("");
+    expect(end).not.toHaveAttribute("aria-invalid");
+  });
+
   it("opens the shared calendar popover from the single trigger", async () => {
     const [trigger] = component.getAllByRole("button", {
       name: "Open calendar",
