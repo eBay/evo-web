@@ -23,12 +23,12 @@ describe("evo-fake-menu-button SSR", () => {
     await snapshotHTML(Default, { fixWidth: true });
   });
 
-  it("renders with transparent=true", async () => {
-    await snapshotHTML(Default, { transparent: true });
+  it("renders with emphasis=borderless", async () => {
+    await snapshotHTML(Default, { emphasis: "borderless" });
   });
 
-  it("renders transparent form variant", async () => {
-    await snapshotHTML(Default, { variant: "form", transparent: true });
+  it("renders borderless form variant", async () => {
+    await snapshotHTML(Default, { variant: "form", emphasis: "borderless" });
   });
 
   it("renders with size=small", async () => {

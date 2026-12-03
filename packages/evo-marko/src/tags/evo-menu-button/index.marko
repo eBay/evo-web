@@ -13,12 +13,11 @@ export interface Input<Index extends number | string | (number | string)[]>
   prefixId?: string;
   variant?: "form" | "button" | "icon" | "filter";
   partiallyDisabled?: ButtonInput["partiallyDisabled"];
-  priority?: "primary" | "secondary" | "tertiary";
-  size?: ButtonInput["size"];
   /**
-   * Removes the button's border, for the `button`, `form` and `icon` variants
+   * `borderless` also applies to the `form` and `icon` variants; the other values only to `button`
    */
-  transparent?: boolean;
+  emphasis?: ButtonInput["emphasis"];
+  size?: ButtonInput["size"];
   disabled?: boolean;
   split?: ButtonInput["split"];
   label?: Marko.AttrTag<Marko.HTML.Span>;
@@ -35,7 +34,7 @@ export interface Input<Index extends number | string | (number | string)[]>
   size,
   partiallyDisabled: inputPartiallyDisabled,
   footerButton,
-  priority: inputPriority,
+  emphasis: inputEmphasis,
   disabled,
   variant,
   item: items,
@@ -48,7 +47,6 @@ export interface Input<Index extends number | string | (number | string)[]>
   prefixId,
   split: inputSplit,
   collapseOnSelect,
-  transparent: inputTransparent,
   onKeyDown,
   onFocusOut,
   ...htmlInput
@@ -68,23 +66,23 @@ export interface Input<Index extends number | string | (number | string)[]>
   isSelected,
   chipVariant,
   split,
-  appearance,
-  fieldTransparent,
+  emphasis,
+  fieldBorderless,
   partiallyDisabled,
   ariaDisabled,
 }=(() => {
-  let appearance;
+  let emphasis;
   let split;
   let tagName;
   let isSelected;
   let chipVariant;
-  let fieldTransparent;
+  let fieldBorderless;
   let partiallyDisabled = inputPartiallyDisabled;
   let ariaDisabled;
 
   if (variant === "icon") {
     tagName = IconButton;
-    if (inputTransparent) appearance = "transparent";
+    if (inputEmphasis === "borderless") emphasis = inputEmphasis;
   } else if (variant === "filter") {
     tagName = FilterChip;
     chipVariant = variant;
@@ -93,13 +91,13 @@ export interface Input<Index extends number | string | (number | string)[]>
       : selected != null && selected !== -1;
   } else if (variant === "form") {
     tagName = ButtonField;
-    fieldTransparent = inputTransparent;
+    fieldBorderless = inputEmphasis === "borderless";
     partiallyDisabled = undefined;
     ariaDisabled = inputPartiallyDisabled && "true";
   } else {
     tagName = Button;
     split = inputSplit;
-    appearance = inputTransparent ? "transparent" : inputPriority;
+    emphasis = inputEmphasis;
   }
 
   return {
@@ -107,8 +105,8 @@ export interface Input<Index extends number | string | (number | string)[]>
     split,
     isSelected,
     chipVariant,
-    appearance,
-    fieldTransparent,
+    emphasis,
+    fieldBorderless,
     partiallyDisabled,
     ariaDisabled,
   };
@@ -152,8 +150,8 @@ export interface Input<Index extends number | string | (number | string)[]>
   <${tagName as any}
     class=[`menu-button__button`]
     size=size
-    appearance=appearance
-    transparent=fieldTransparent
+    emphasis=emphasis
+    borderless=fieldBorderless
     variant=chipVariant
     aria-haspopup="true"
     selected=isSelected

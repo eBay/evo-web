@@ -13,7 +13,7 @@ export interface Input<Index extends number | string> extends Marko.HTML.Div {
   truncate?: boolean;
   fluid?: boolean;
   detachPopover?: boolean;
-  transparent?: boolean;
+  borderless?: boolean;
   floatingLabel?: string;
   disabled?: boolean;
   buttonName?: string;
@@ -37,7 +37,7 @@ export interface Input<Index extends number | string> extends Marko.HTML.Div {
   selectedChange,
   open: inputOpen,
   openChange,
-  transparent,
+  borderless,
   disabled,
   fluid,
   invalid,
@@ -114,7 +114,7 @@ export interface Input<Index extends number | string> extends Marko.HTML.Div {
     class=[
       "listbox-button__control",
       "btn",
-      transparent ? "btn--borderless" : "btn--form",
+      borderless ? "btn--borderless" : "btn--form",
       truncate && "btn--truncated",
       floatingLabel && "btn--floating-label",
     ]

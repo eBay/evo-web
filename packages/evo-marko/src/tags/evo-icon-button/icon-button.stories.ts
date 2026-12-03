@@ -37,10 +37,10 @@ export default {
       control: "inline-radio",
       description: "Alternative size for the icon button",
     },
-    appearance: {
-      options: ["primary", "secondary", "tertiary", "transparent"],
+    emphasis: {
+      options: ["primary", "secondary", "tertiary", "borderless"],
       control: "inline-radio",
-      description: "Icon button appearance",
+      description: "Icon button emphasis",
     },
     a11yText: {
       type: { name: "string", required: true },

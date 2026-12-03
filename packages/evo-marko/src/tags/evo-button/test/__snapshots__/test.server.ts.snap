@@ -1,6 +1,15 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`renders button with appearance=primary 1`] = `
+exports[`renders button with emphasis=borderless 1`] = `
+"<button
+  class="btn btn--borderless"
+  type="button"
+>
+  Button
+</button>"
+`;
+
+exports[`renders button with emphasis=primary 1`] = `
 "<button
   class="btn btn--primary"
   type="button"
@@ -9,7 +18,7 @@ exports[`renders button with appearance=primary 1`] = `
 </button>"
 `;
 
-exports[`renders button with appearance=secondary 1`] = `
+exports[`renders button with emphasis=secondary 1`] = `
 "<button
   class="btn btn--secondary"
   type="button"
@@ -18,18 +27,9 @@ exports[`renders button with appearance=secondary 1`] = `
 </button>"
 `;
 
-exports[`renders button with appearance=tertiary 1`] = `
+exports[`renders button with emphasis=tertiary 1`] = `
 "<button
   class="btn btn--tertiary"
-  type="button"
->
-  Button
-</button>"
-`;
-
-exports[`renders button with appearance=transparent 1`] = `
-"<button
-  class="btn btn--borderless"
   type="button"
 >
   Button
@@ -110,7 +110,17 @@ exports[`renders large truncated button 1`] = `
 </button>"
 `;
 
-exports[`renders loading state when a11yLoadingText is set 1`] = `
+exports[`renders partially disabled version 1`] = `
+"<button
+  aria-disabled="true"
+  class="btn btn--secondary"
+  type="button"
+>
+  Button
+</button>"
+`;
+
+exports[`renders pending state when a11yPendingText is set 1`] = `
 "<button
   aria-label="loading text"
   class="btn btn--primary"
@@ -153,16 +163,6 @@ exports[`renders loading state when a11yLoadingText is set 1`] = `
       </svg>
     </span>
   </span>
-</button>"
-`;
-
-exports[`renders partially disabled version 1`] = `
-"<button
-  aria-disabled="true"
-  class="btn btn--secondary"
-  type="button"
->
-  Button
 </button>"
 `;
 

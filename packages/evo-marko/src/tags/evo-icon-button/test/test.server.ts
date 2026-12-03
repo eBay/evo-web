@@ -10,7 +10,7 @@ interface Properties {
 }
 
 const properties: Properties = {
-  appearance: ["primary", "secondary", "tertiary", "transparent"],
+  emphasis: ["primary", "secondary", "tertiary", "borderless"],
   size: ["large", "small"],
 };
 

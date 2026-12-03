@@ -25,11 +25,11 @@ export default {
       control: "inline-radio",
       description: "The size of the button",
     },
-    appearance: {
+    emphasis: {
       type: "string",
-      options: ["primary", "secondary", "tertiary", "transparent"],
+      options: ["primary", "secondary", "tertiary", "borderless"],
       control: "inline-radio",
-      description: "Button appearance",
+      description: "Relative visual emphasis of the button",
       table: { defaultValue: { summary: "secondary" } },
     },
     fluid: {
@@ -44,10 +44,10 @@ export default {
       control: "boolean",
       table: { defaultValue: { summary: "false" } },
     },
-    a11yLoadingText: {
+    a11yPendingText: {
       type: "string",
       description:
-        "Localized aria label for the loading state. Setting it shows the progress spinner.",
+        "Localized aria label for the pending state. Setting it shows the progress spinner.",
       control: "text",
     },
     disabled: {

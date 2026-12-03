@@ -1,7 +1,7 @@
 import { type Input as ButtonInput } from "<evo-button>";
 export interface Input extends Marko.HTML.Button {
   size?: ButtonInput["size"];
-  transparent?: boolean;
+  borderless?: boolean;
   truncate?: boolean;
 }
 
@@ -9,7 +9,7 @@ export interface Input extends Marko.HTML.Button {
   content,
   class: inputClass,
   size,
-  transparent,
+  borderless,
   truncate,
   type = "button",
   ...htmlInput
@@ -22,7 +22,7 @@ export interface Input extends Marko.HTML.Button {
     inputClass,
     "btn",
     "btn--form",
-    transparent && "btn--borderless",
+    borderless && "btn--borderless",
     size && `btn--${size}`,
     truncate && `btn--${size === "large" ? "large-" : ""}truncated`,
   ]

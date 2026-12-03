@@ -10,7 +10,7 @@ interface Properties {
 }
 
 const properties: Properties = {
-  appearance: ["primary", "secondary", "tertiary", "transparent"],
+  emphasis: ["primary", "secondary", "tertiary", "borderless"],
   size: ["large"],
 };
 
@@ -45,7 +45,7 @@ it("renders fake version", async () => {
   await snapshotHTML(Default, {
     href: "#",
     size: "large",
-    appearance: "primary",
+    emphasis: "primary",
     ariaLabel: "fake button",
   });
 });
@@ -85,12 +85,12 @@ it("renders large truncated button", async () => {
 });
 
 it("renders destructive button", async () => {
-  await snapshotHTML(Default, { appearance: "primary", destructive: true });
+  await snapshotHTML(Default, { emphasis: "primary", destructive: true });
 });
 
-it("renders loading state when a11yLoadingText is set", async () => {
+it("renders pending state when a11yPendingText is set", async () => {
   await snapshotHTML(Default, {
-    appearance: "primary",
-    a11yLoadingText: "loading text",
+    emphasis: "primary",
+    a11yPendingText: "loading text",
   });
 });

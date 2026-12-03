@@ -43,23 +43,18 @@ export default {
       table: { defaultValue: { summary: "button" } },
       description: "Controls the button style",
     },
-    priority: {
+    emphasis: {
       type: "string",
-      options: ["primary", "secondary", "tertiary"],
+      options: ["primary", "secondary", "tertiary", "borderless"],
       control: "select",
-      description: 'Button priority, only used when `variant="button"`',
+      description:
+        "`borderless` also applies to the `form` and `icon` variants; the other values only to `button`",
     },
     size: {
       type: "string",
       options: ["regular (default)", "large", "small"],
       control: "inline-radio",
       description: "The size of the button",
-    },
-    transparent: {
-      type: "boolean",
-      control: "boolean",
-      description:
-        "Removes the button's border, for the `button`, `form` and `icon` variants",
     },
     disabled: {
       type: "boolean",

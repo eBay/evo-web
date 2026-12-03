@@ -6,7 +6,7 @@ export interface Input
     Omit<Marko.HTML.A, "type" | `on${string}` | "aria-label"> {
   badge?: Marko.AttrTag<Omit<BadgeInput, "a11yText" | "type">>;
   href?: string;
-  appearance?: ButtonInput["appearance"];
+  emphasis?: ButtonInput["emphasis"];
   size?: ButtonInput["size"];
   /**
    * Sets `aria-disabled`: the button stays focusable but ignores clicks
@@ -24,7 +24,7 @@ export interface Input
 
 <const/{
   badge,
-  appearance,
+  emphasis,
   partiallyDisabled,
   content,
   type,
@@ -44,7 +44,8 @@ export interface Input
   class=[
     inputClass,
     baseClassName,
-    appearance && `${baseClassName}--${appearance}`,
+    emphasis &&
+      `${baseClassName}--${emphasis === "borderless" ? "transparent" : emphasis}`,
     size && `${baseClassName}--${size}`,
   ]
   type=tagType === "button" && (type || "button")

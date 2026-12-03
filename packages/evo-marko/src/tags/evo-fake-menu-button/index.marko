@@ -7,12 +7,11 @@ export interface Input extends Marko.HTML.Span {
   openChange?: (open: boolean) => void;
   collapseOnSelect?: boolean;
   variant?: "form" | "button" | "icon";
-  priority?: "primary" | "secondary" | "tertiary";
-  size?: ButtonInput["size"];
   /**
-   * Removes the button's border, for the `button`, `form` and `icon` variants
+   * `borderless` also applies to the `form` and `icon` variants; the other values only to `button`
    */
-  transparent?: boolean;
+  emphasis?: ButtonInput["emphasis"];
+  size?: ButtonInput["size"];
   disabled?: boolean;
   a11yText?: string;
   label?: Marko.AttrTag<Marko.HTML.Span>;
@@ -29,7 +28,7 @@ const/{
   fixWidth,
   flip,
   size,
-  priority: inputPriority,
+  emphasis: inputEmphasis,
   disabled,
   variant,
   item: items,
@@ -37,7 +36,6 @@ const/{
   open: inputOpen,
   openChange,
   collapseOnSelect,
-  transparent: inputTransparent,
   a11yText,
   onKeyDown,
   onFocusOut,
@@ -46,26 +44,26 @@ const/{
 
 let/open:=input.open
 
-const/{ tagName, appearance, fieldTransparent }=(() => {
-  let appearance;
+const/{ tagName, emphasis, fieldBorderless }=(() => {
+  let emphasis;
   let tagName;
-  let fieldTransparent;
+  let fieldBorderless;
 
   if (variant === "icon") {
     tagName = IconButton;
-    if (inputTransparent) appearance = "transparent";
+    if (inputEmphasis === "borderless") emphasis = inputEmphasis;
   } else if (variant === "form") {
     tagName = ButtonField;
-    fieldTransparent = inputTransparent;
+    fieldBorderless = inputEmphasis === "borderless";
   } else {
     tagName = Button;
-    appearance = inputTransparent ? "transparent" : inputPriority;
+    emphasis = inputEmphasis;
   }
 
   return {
     tagName,
-    appearance,
-    fieldTransparent,
+    emphasis,
+    fieldBorderless,
   };
 })()
 
@@ -92,8 +90,8 @@ span/$root
   }
   ${tagName as any}.fake-menu-button__button
     ,size=size
-    ,appearance=appearance
-    ,transparent=fieldTransparent
+    ,emphasis=emphasis
+    ,borderless=fieldBorderless
     ,aria-expanded=expander.ariaExpanded
     ,aria-label=a11yText
     ,disabled=disabled

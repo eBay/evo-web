@@ -36,8 +36,8 @@ describe("menu-button", () => {
     await snapshotHTML(Default, { detachPopover: true });
   });
 
-  it("renders with transparent=true", async () => {
-    await snapshotHTML(Default, { transparent: true });
+  it("renders with emphasis=borderless", async () => {
+    await snapshotHTML(Default, { emphasis: "borderless" });
   });
 
   it("renders with size=small", async () => {

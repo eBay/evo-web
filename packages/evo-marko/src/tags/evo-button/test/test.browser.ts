@@ -33,7 +33,7 @@ describe("evo-button", () => {
   });
 
   [
-    { state: "loading", input: { a11yLoadingText: "Loading" } },
+    { state: "pending", input: { a11yPendingText: "Loading" } },
     { state: "partially disabled", input: { partiallyDisabled: true } },
   ].forEach(({ state, input }) => {
     describe(`given button is ${state}`, () => {
