@@ -1,17 +1,18 @@
 import IconButton from "<evo-icon-button>";
 import Button, { type Input as ButtonInput } from "<evo-button>";
+import ButtonField from "<evo-button-field>";
 import { type Item as FakeMenuItem } from "<evo-fake-menu>";
 export interface Input extends Marko.HTML.Span {
   open?: boolean;
   openChange?: (open: boolean) => void;
   collapseOnSelect?: boolean;
   variant?: "form" | "button" | "icon";
-  borderless?: boolean;
-  priority?: "primary" | "secondary" | "tertiary" | "delete" | "none";
+  /**
+   * `borderless` also applies to the `form` and `icon` variants; the other values only to `button`
+   */
+  emphasis?: ButtonInput["emphasis"];
   size?: ButtonInput["size"];
-  transparent?: boolean;
   disabled?: boolean;
-  noToggleIcon?: boolean;
   a11yText?: string;
   label?: Marko.AttrTag<Marko.HTML.Span>;
   reverse?: boolean;
@@ -22,14 +23,12 @@ export interface Input extends Marko.HTML.Span {
 }
 const/{
   class: inputClass,
-  noToggleIcon,
   reverse,
   detachPopover,
   fixWidth,
   flip,
-  borderless,
   size,
-  priority: inputPriority,
+  emphasis: inputEmphasis,
   disabled,
   variant,
   item: items,
@@ -37,7 +36,6 @@ const/{
   open: inputOpen,
   openChange,
   collapseOnSelect,
-  transparent: inputTransparent,
   a11yText,
   onKeyDown,
   onFocusOut,
@@ -46,23 +44,26 @@ const/{
 
 let/open:=input.open
 
-const/{ tagName, transparent, priority }=(() => {
-  let priority = null;
-  let transparent;
+const/{ tagName, emphasis, fieldBorderless }=(() => {
+  let emphasis;
   let tagName;
+  let fieldBorderless;
 
   if (variant === "icon") {
     tagName = IconButton;
-    transparent = inputTransparent;
+    if (inputEmphasis === "borderless") emphasis = inputEmphasis;
+  } else if (variant === "form") {
+    tagName = ButtonField;
+    fieldBorderless = inputEmphasis === "borderless";
   } else {
     tagName = Button;
-    priority = inputPriority;
+    emphasis = inputEmphasis;
   }
 
   return {
     tagName,
-    transparent,
-    priority,
+    emphasis,
+    fieldBorderless,
   };
 })()
 
@@ -89,10 +90,8 @@ span/$root
   }
   ${tagName as any}.fake-menu-button__button
     ,size=size
-    ,priority=priority as ButtonInput["priority"]
-    ,borderless=borderless
-    ,variant=(variant === "form" ? ("form" as any) : undefined)
-    ,transparent=transparent
+    ,emphasis=emphasis
+    ,borderless=fieldBorderless
     ,aria-expanded=expander.ariaExpanded
     ,aria-label=a11yText
     ,disabled=disabled
@@ -107,7 +106,7 @@ span/$root
     else
       span
         ${input.content}
-      if=!noToggleIcon
+      if=variant !== "form"
         evo-icon-chevron-down-12
   evo-fake-menu/$fakeMenuEls
     ,style=expander.floatingStyles

@@ -55,32 +55,23 @@ export default {
       table: { defaultValue: { summary: "button" } },
       description: "Controls the button style",
     },
-    borderless: {
-      type: "boolean",
-      control: "boolean",
-      description: 'whether button has borders. Forces `variant="button"`',
-    },
     partiallyDisabled: {
       type: "boolean",
       control: "boolean",
       description: "programmatically disabled, but remains keyboard focusable",
     },
-    priority: {
+    emphasis: {
       type: "string",
-      options: ["none (default)", "primary", "secondary", "delete", "tertiary"],
+      options: ["primary", "secondary", "tertiary", "borderless"],
       control: "select",
-      description: 'button priority, only used when `variant="button"`',
+      description:
+        "`borderless` also applies to the `form` and `icon` variants; the other values only to `button`",
     },
     size: {
       type: "string",
       options: ["regular (default)", "large", "small"],
       control: "inline-radio",
       description: "The size of the button",
-    },
-    transparent: {
-      type: "boolean",
-      control: "boolean",
-      description: "Removes the background color of the button",
     },
     disabled: {
       type: "boolean",
@@ -93,11 +84,6 @@ export default {
       options: ["none (default)", "start", "end"],
       control: "inline-radio",
       description: "Apply split button styles.",
-    },
-    noToggleIcon: {
-      type: "boolean",
-      control: "boolean",
-      description: "Hides the chevron toggle icon.",
     },
     label: {
       description: "The prefix label. Cannot be used in conjunction with text.",

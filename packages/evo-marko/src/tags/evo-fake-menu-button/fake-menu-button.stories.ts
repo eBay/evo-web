@@ -43,16 +43,12 @@ export default {
       table: { defaultValue: { summary: "button" } },
       description: "Controls the button style",
     },
-    borderless: {
-      type: "boolean",
-      control: "boolean",
-      description: 'Whether button has borders. Forces `variant="button"`',
-    },
-    priority: {
+    emphasis: {
       type: "string",
-      options: ["none (default)", "primary", "secondary", "delete", "tertiary"],
+      options: ["primary", "secondary", "tertiary", "borderless"],
       control: "select",
-      description: 'Button priority, only used when `variant="button"`',
+      description:
+        "`borderless` also applies to the `form` and `icon` variants; the other values only to `button`",
     },
     size: {
       type: "string",
@@ -60,21 +56,11 @@ export default {
       control: "inline-radio",
       description: "The size of the button",
     },
-    transparent: {
-      type: "boolean",
-      control: "boolean",
-      description: "Removes the background color of the button",
-    },
     disabled: {
       type: "boolean",
       control: "boolean",
       description:
         "Will disable the entire dropdown (also disables the button trigger) if set to true",
-    },
-    noToggleIcon: {
-      type: "boolean",
-      control: "boolean",
-      description: "Hides the chevron toggle icon.",
     },
     a11yText: {
       type: "string",
