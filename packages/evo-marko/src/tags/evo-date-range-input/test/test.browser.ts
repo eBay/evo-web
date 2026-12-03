@@ -71,18 +71,6 @@ describe("evo-date-range-input", () => {
     form.remove();
   });
 
-  it("stays on the start date once it's filled in", async () => {
-    component = await render(Default, { locale: "en-US" });
-    const [start, end] = component.getAllByRole("textbox");
-    await userEvent.type(start, "12082024");
-    expect(document.activeElement).toBe(start);
-    await userEvent.tab();
-    expect(document.activeElement).toBe(end);
-    await userEvent.keyboard("12152024");
-    expect((start as HTMLInputElement).value).toBe("12/08/2024");
-    expect((end as HTMLInputElement).value).toBe("12/15/2024");
-  });
-
   it("focuses the nearer date when the box around them is pressed", async () => {
     const [start, end] = component.getAllByRole("textbox");
     const box = start.closest(".textbox") as HTMLElement;

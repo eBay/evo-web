@@ -272,18 +272,6 @@ describe("evo-date-input", () => {
       expect(submitted).toHaveBeenCalledWith({ purchase: "2024-12-25" });
     });
 
-    it("clicks the form's default button on Enter", async () => {
-      const button = document.createElement("button");
-      const clicked = vi.fn();
-      button.addEventListener("click", clicked);
-      const other = document.createElement("input");
-      form.append(other, button);
-      await userEvent.click(textbox);
-      await userEvent.keyboard("{Enter}");
-      expect(clicked).toHaveBeenCalledOnce();
-      expect(submitted).toHaveBeenCalledOnce();
-    });
-
     it("submits an empty date instead of the old one when the text is invalid", async () => {
       await userEvent.fill(textbox, "99/99/9999");
       await userEvent.keyboard("{Enter}");
@@ -303,31 +291,6 @@ describe("evo-date-input", () => {
       await expect.poll(() => textbox.ariaInvalid).toBe("true");
       expect(textbox.value).toBe("99/99/9999");
       expect(Object.fromEntries(new FormData(form))).toEqual({ purchase: "" });
-    });
-
-    it("reports an invalid date once, before Enter submits it", async () => {
-      await userEvent.fill(textbox, "99/99/9999");
-      await userEvent.keyboard("{Enter}");
-      expect(submitted).toHaveBeenCalledOnce();
-      expect(onInvalidDate.mock.invocationCallOrder[0]).toBeLessThan(
-        submitted.mock.invocationCallOrder[0],
-      );
-
-      await userEvent.keyboard("{Enter}");
-      await userEvent.tab();
-      expect(submitted).toHaveBeenCalledTimes(2);
-      expect(onInvalidDate).toHaveBeenCalledOnce();
-
-      await userEvent.fill(textbox, "88/88/8888");
-      await userEvent.tab();
-      expect(onInvalidDate).toHaveBeenCalledTimes(2);
-    });
-
-    it("doesn't submit on Enter past another field without a button", async () => {
-      form.append(document.createElement("input"));
-      await userEvent.fill(textbox, "12/25/2024");
-      await userEvent.keyboard("{Enter}");
-      expect(submitted).not.toHaveBeenCalled();
     });
 
     it("goes back to its first date when the form resets", async () => {

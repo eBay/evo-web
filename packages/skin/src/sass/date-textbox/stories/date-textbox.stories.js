@@ -76,27 +76,6 @@ export const field = () => `
 </span>
 `;
 
-export const fieldWithValue = () => `
-<span class="date-textbox">
-    <span class="floating-label">
-        <label class="floating-label__label" for="field-value">Purchase date</label>
-        <span class="textbox">
-            <span class="textbox__control date-textbox__value">
-                <span class="date-textbox__field" data-size="12/08/2024">
-                    <input id="field-value" class="date-textbox__input" aria-describedby="field-value-format" inputmode="numeric" autocomplete="off" placeholder="MM/DD/YYYY" value="12/08/2024" />
-                    <span id="field-value-format" hidden>MM/DD/YYYY</span>
-                </span>
-            </span>
-            <button class="icon-button icon-button--transparent" type="button" aria-label="Open calendar">
-                <svg aria-hidden="true" class="icon icon--24">
-                    <use href="#icon-calendar-24"></use>
-                </svg>
-            </button>
-        </span>
-    </span>
-</span>
-`;
-
 export const fieldPartlyTyped = () => `
 <span class="date-textbox">
     <span class="floating-label">
@@ -161,27 +140,6 @@ export const fieldDisabled = () => `
 </span>
 `;
 
-export const fieldReadonly = () => `
-<span class="date-textbox">
-    <span class="floating-label">
-        <label class="floating-label__label" for="field-readonly">Purchase date</label>
-        <span class="textbox textbox--readonly">
-            <span class="textbox__control date-textbox__value">
-                <span class="date-textbox__field" data-size="12/08/2024">
-                    <input id="field-readonly" class="date-textbox__input" aria-describedby="field-readonly-format" inputmode="numeric" autocomplete="off" placeholder="MM/DD/YYYY" value="12/08/2024" readonly />
-                    <span id="field-readonly-format" hidden>MM/DD/YYYY</span>
-                </span>
-            </span>
-            <button class="icon-button icon-button--transparent" type="button" aria-label="Open calendar" disabled>
-                <svg aria-hidden="true" class="icon icon--24">
-                    <use href="#icon-calendar-24"></use>
-                </svg>
-            </button>
-        </span>
-    </span>
-</span>
-`;
-
 export const fieldRange = () => `
 <span class="date-textbox">
     <span class="floating-label">
@@ -196,33 +154,6 @@ export const fieldRange = () => `
                 <span class="date-textbox__field" data-size="MM/DD/YYYY">
                     <input id="field-range-end" class="date-textbox__input" aria-label="End" aria-describedby="field-range-end-format" inputmode="numeric" autocomplete="off" placeholder="MM/DD/YYYY" />
                     <span id="field-range-end-format" hidden>MM/DD/YYYY</span>
-                </span>
-            </span>
-            <button class="icon-button icon-button--transparent" type="button" aria-label="Open calendar">
-                <svg aria-hidden="true" class="icon icon--24">
-                    <use href="#icon-calendar-24"></use>
-                </svg>
-            </button>
-        </span>
-    </span>
-</span>
-`;
-
-export const fieldRangePartlyTyped = () => `
-<span class="date-textbox">
-    <span class="floating-label">
-        <label class="floating-label__label" for="field-range-typed-start">Purchase dates</label>
-        <span class="textbox" role="group" aria-label="Purchase dates">
-            <span class="textbox__control date-textbox__value">
-                <span class="date-textbox__field" data-size="12/08/2024">
-                    <input id="field-range-typed-start" class="date-textbox__input" aria-label="Start" aria-describedby="field-range-typed-start-format" inputmode="numeric" autocomplete="off" placeholder="MM/DD/YYYY" value="12/08/2024" />
-                    <span id="field-range-typed-start-format" hidden>MM/DD/YYYY</span>
-                </span>
-                <span class="date-textbox__separator" aria-hidden="true"> — </span>
-                <span class="date-textbox__field" data-size="12/DD/YYYY">
-                    <input id="field-range-typed-end" class="date-textbox__input" aria-label="End" aria-describedby="field-range-typed-end-format" inputmode="numeric" autocomplete="off" placeholder="MM/DD/YYYY" value="12/" />
-                    <span id="field-range-typed-end-format" hidden>MM/DD/YYYY</span>
-                    <span class="date-textbox__ghost" aria-hidden="true"><span>12/</span>DD/YYYY</span>
                 </span>
             </span>
             <button class="icon-button icon-button--transparent" type="button" aria-label="Open calendar">
