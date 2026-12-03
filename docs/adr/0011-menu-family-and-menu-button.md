@@ -66,19 +66,40 @@ Status is "deprecated" unless noted. The new module column names where each use 
 
 ### `menu`
 
-| Old                                                                 | New                                                | Notes                                                  |
-| ------------------------------------------------------------------- | -------------------------------------------------- | ------------------------------------------------------ |
-| `.menu`, `.menu__items[role="menu"]`                                | `.action-menu[role="menu"]`                        | The block itself is the menu, one element fewer        |
-| `.menu__item`, `.menu__item--badged`                                | `.action-menu__item`, `.action-menu__item--badged` |                                                        |
-| `.menu__item > svg.icon--16` (status tick)                          | `.action-menu__icon` on the icon                   | New element, so the module styles only its own classes |
-| `.menu__item .badge`                                                | `.action-menu__badge` on the badge                 | New element, for the same reason                       |
-| `.menu__items--scroll`                                              | `.action-menu--scroll`                             |                                                        |
-| `.menu__items--fix-width`                                           | `.action-menu--fix-width`                          |                                                        |
-| `.menu__items--reverse`                                             | `.menu-button__dropdown--reverse`                  | Positioning belongs to the popup                       |
-| `.menu__separator`                                                  | `.action-menu__separator`                          |                                                        |
-| `.menu--filter`, `.menu__footer`                                    | `.filter-menu`, `.filter-menu__footer`             | Filter choices and Apply belong to Filter Menu         |
-| `.menu .expand-button--borderless`, `.menu .expand-btn--borderless` | `.menu-button` with a `button` trigger             | The trigger lives in `menu-button`                     |
-| `fake-menu*`                                                        | `navigation-menu`                                  | Deprecated by ADR 0010; unchanged                      |
+| Old                                                                 | New                                                                     | Notes                                                  |
+| ------------------------------------------------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------ |
+| `.menu`, `.menu__items[role="menu"]` outside `.menu--filter`        | `.action-menu[role="menu"]`                                             | The block itself is the menu, one element fewer        |
+| `.menu__item`, `.menu__item--badged` outside `.menu--filter`        | `.action-menu__item`, `.action-menu__item--badged`                      |                                                        |
+| `.menu__item > svg.icon--16` (status tick)                          | `.action-menu__icon` on the icon                                        | New element, so the module styles only its own classes |
+| `.menu__item .badge`                                                | `.action-menu__badge` on the badge                                      | New element, for the same reason                       |
+| `.menu__items--scroll`                                              | `.action-menu--scroll`                                                  |                                                        |
+| `.menu__items--fix-width`                                           | `.action-menu--fix-width`                                               |                                                        |
+| `.menu__items--reverse`                                             | `.menu-button__dropdown--reverse`                                       | Positioning belongs to the popup                       |
+| `.menu__separator`                                                  | `.action-menu__separator`                                               |                                                        |
+| `.menu--filter`                                                     | `.filter-menu`                                                          | Filter choices belong to Filter Menu                   |
+| `.menu--filter .menu__items`                                        | `.filter-menu__items`                                                   |                                                        |
+| `.menu--filter .menu__item`                                         | `.filter-menu__item`                                                    |                                                        |
+| Checkbox or radio icons directly inside `.menu--filter .menu__item` | The same icons inside `.filter-menu__checkbox` or `.filter-menu__radio` |                                                        |
+| Item text inside `.menu--filter .menu__item`                        | `.filter-menu__text` on the text                                        |                                                        |
+| `.menu__footer`                                                     | `.filter-menu__footer`                                                  | Apply belongs to Filter Menu                           |
+| `.menu .expand-button--borderless`, `.menu .expand-btn--borderless` | `.menu-button` with a `button` trigger                                  | The trigger lives in `menu-button`                     |
+| `fake-menu*`                                                        | `navigation-menu`                                                       | Deprecated by ADR 0010; unchanged                      |
+
+### `filter-menu`
+
+Nothing in `filter-menu` is new, renamed or deprecated. The module is already in Skin, this decision does not change its CSS, and `ebay-filter-menu` in `@ebay/ebayui-core` and `@ebay/ui-core-react` already emits its classes. What changes is its role: it becomes the only home for filter choices. So `menu` splits into one new module, `action-menu`, and this existing one.
+
+| Class                                           | Use                                               |
+| ----------------------------------------------- | ------------------------------------------------- |
+| `.filter-menu`                                  | The block                                         |
+| `.filter-menu__items`                           | The `role="menu"` element                         |
+| `.filter-menu__item`                            | A `menuitemcheckbox` or `menuitemradio` choice    |
+| `.filter-menu__checkbox`, `.filter-menu__radio` | Wraps the checked and unchecked icons of a choice |
+| `.filter-menu__text`                            | The label of a choice                             |
+| `.filter-menu__header`                          | Optional search row above the choices             |
+| `.filter-menu__footer`                          | The row that holds the Apply button               |
+
+Filter uses move here from three deprecated modules, each mapped in its own table: `.menu--filter` and its parts (above), `.menu-button__footer` and `.menu-button--filter` (`menu-button`), and the `filter-menu-button__items` family (`filter-menu-button`).
 
 ### `menu-button`
 
