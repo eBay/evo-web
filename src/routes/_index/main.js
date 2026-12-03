@@ -754,7 +754,7 @@ document.querySelectorAll(".menu-button").forEach(function (widgetEl) {
       ? '.menu-button__dropdown [role="menu"]'
       : ".menu-button__dropdown",
     expandOnClick: true,
-    focusManagement: "focusable",
+    focusManagement: menuEl ? "interactive" : "focusable",
     hostSelector: ":scope > button",
   });
   const collapse = function () {
