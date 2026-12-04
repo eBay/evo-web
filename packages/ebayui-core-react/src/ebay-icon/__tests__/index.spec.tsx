@@ -4,6 +4,7 @@ import { composeStories } from "@storybook/react-vite";
 import * as stories from "./index.stories";
 import { EbayIconAdd12 } from "../icons/ebay-icon-add-12";
 import { EbayIconAttentionFilled16 } from "../icons/ebay-icon-attention-filled-16";
+import { EbayIconPaypal24Colored } from "../icons/ebay-icon-paypal-24-colored";
 
 const { CustomColor, NonDecorative } = composeStories(stories);
 
@@ -52,6 +53,28 @@ describe("ebay-icon rendering", () => {
 
             expect(iconAttention).toHaveClass("icon");
             expect(iconAttention).toHaveAttribute("aria-label", "Attention");
+        });
+    });
+
+    describe("colored icon", () => {
+        it("is sized from its symbol viewBox", () => {
+            const { container } = render(<EbayIconPaypal24Colored />);
+            const [icon] = container.querySelectorAll("svg");
+            expect(icon).toHaveAttribute("width", "38");
+            expect(icon).toHaveAttribute("height", "24");
+        });
+
+        it("does not size non-colored icons", () => {
+            const { container } = render(<EbayIconAdd12 />);
+            const [icon] = container.querySelectorAll("svg");
+            expect(icon).not.toHaveAttribute("width");
+        });
+
+        it("lets passed width and height override the size", () => {
+            const { container } = render(<EbayIconPaypal24Colored width="76" height="48" />);
+            const [icon] = container.querySelectorAll("svg");
+            expect(icon).toHaveAttribute("width", "76");
+            expect(icon).toHaveAttribute("height", "48");
         });
     });
 });
