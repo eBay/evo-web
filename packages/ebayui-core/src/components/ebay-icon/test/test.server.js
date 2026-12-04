@@ -3,6 +3,8 @@ import { render } from "@marko/testing-library";
 
 import { snapshotHTML } from "../../../common/test-utils/snapshots";
 import template from "../index.marko";
+import paypal24Colored from "../icons/ebay-paypal-24-colored-icon/index.marko";
+import add24 from "../icons/ebay-add-24-icon/index.marko";
 
 const iconName = "mic";
 const progrmaBadgeIcon = "program-badge-authenticity-guaranteed";
@@ -52,6 +54,30 @@ describe("icon", () => {
         const icon = container.querySelector("svg");
         expect(icon.classList.contains("icon--16")).toBe(true);
         expect(icon.classList.contains("icon--attention-filled")).toBe(false);
+    });
+
+    it("sizes colored icons from their symbol viewBox", async () => {
+        const { container } = await render(paypal24Colored);
+        const icon = container.querySelector("svg");
+        expect(icon.getAttribute("width")).toBe("38");
+        expect(icon.getAttribute("height")).toBe("24");
+    });
+
+    it("does not size non-colored icons", async () => {
+        const { container } = await render(add24);
+        expect(container.querySelector("svg").hasAttribute("width")).toBe(
+            false,
+        );
+    });
+
+    it("lets html attributes override the colored icon size", async () => {
+        const { container } = await render(paypal24Colored, {
+            width: "76",
+            height: "48",
+        });
+        const icon = container.querySelector("svg");
+        expect(icon.getAttribute("width")).toBe("76");
+        expect(icon.getAttribute("height")).toBe("48");
     });
 });
 
