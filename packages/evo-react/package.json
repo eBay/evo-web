@@ -54,6 +54,7 @@
   },
   "dependencies": {
     "@floating-ui/react": "^0.27.17",
+    "@floating-ui/react-dom": "^2.1.7",
     "@videojs/dash-video": "10.0.0-rc.1",
     "@videojs/hlsjs-video": "10.0.0-rc.1",
     "@videojs/native-hls-video": "10.0.0-rc.1",
@@ -70,7 +71,8 @@
     "react-remove-scroll": "^2.7.2"
   },
   "devDependencies": {
-    "@evo-web/storybook-addon-theme": "*"
+    "@ebay/skin": "workspace:^",
+    "@evo-web/storybook-addon-theme": "workspace:*"
   },
   "peerDependencies": {
     "@ebay/skin": "^19",

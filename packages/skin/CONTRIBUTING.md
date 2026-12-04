@@ -189,12 +189,12 @@ A milestone branch will be deleted after it has been merged into `master`. There
 Every time we cut a new milestone branch, the package dependencies require updating.
 
 1. Ensure you are on the milestone branch and that the branch is up-to-date with latest from `master`
-1. Run `npm install` to ensure your local node_modules are in sync with your `package-lock.json`
-1. Run `npm outdated`
+1. Run `pnpm install` to ensure your local node_modules are in sync with your `pnpm-lock.yaml`
+1. Run `pnpm outdated`
 1. Go into `package.json` and update version numbers to the latest based on outdated. Pay attention to any major version updates as they may contain breaking changes!
-1. Run `npm install` again. This will update `package-lock.json`.
+1. Run `pnpm install` again. This will update `pnpm-lock.yaml`.
 1. Run `npm run build`, `npm start` and `npm run storybook` and make sure those commands execute correctly
-1. Check in `package.json` and `package-lock.json` as `chore: updated dev deps`.
+1. Check in `package.json` and `pnpm-lock.yaml` as `chore: updated dev deps`.
 
 ## Commit Message Format
 
@@ -445,7 +445,7 @@ As you may see in `package.json`, there are two helper scripts, `snapshots:execu
 
 ## Website
 
-First, be sure to Run `npm install` to install all dependencies from NPM.
+First, be sure to Run `pnpm install` to install all dependencies from NPM.
 
 We use [Marko Run](https://github.com/marko-js/run) to generate HTML from templates, [SASS](https://sass-lang.com/) to preprocess and compile CSS. The website can be run and hosted locally (see next section) during development.
 
@@ -480,6 +480,6 @@ See the [root CONTRIBUTING.md](../../CONTRIBUTING.md#releases) for full release 
 The website archive under `/docs/archive` should be updated each time a minor or major release is published.
 
 1. In a local branch, checkout the tag of the previous version, e.g. `git checkout v10.7.5`
-2. Run `npm i`
+2. Run `pnpm install`
 3. Run `npx marko-run build -o /docs/archive/v0.7.5`
 4. Create a pull request

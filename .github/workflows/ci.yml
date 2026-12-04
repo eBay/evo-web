@@ -15,13 +15,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v6
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
           node-version: 24
-          cache: npm
-      - run: npm ci
-      - run: npm run build:ci
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run build:ci
       - uses: codecov/codecov-action@v5
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
@@ -47,15 +48,16 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v6
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
           node-version: 24
-          cache: npm
+          cache: pnpm
       - name: Install dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
       - name: Build site
-        run: npm run deploy
+        run: pnpm run deploy
         env:
           BASE_URL: /evo-web/
       - name: Deploy to gh-pages branch (root)
@@ -91,19 +93,20 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v6
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
           node-version: 24
-          cache: npm
+          cache: pnpm
       - name: Install dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
       - name: Release
         id: changesets
         uses: changesets/action@v2
         with:
-          version-script: npm run version
-          publish-script: npm run release
+          version-script: pnpm run version
+          publish-script: pnpm run release
           commit-message: "ci: release"
           pr-title: "ci: release"
           github-token: ${{ secrets.GITHUB_TOKEN }}

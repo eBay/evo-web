@@ -18,10 +18,11 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v6
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
           node-version: 24
-          cache: npm
+          cache: pnpm
       # postinstall also installs Playwright Chromium for the browser tests.
-      - run: npm ci
+      - run: pnpm install --frozen-lockfile
