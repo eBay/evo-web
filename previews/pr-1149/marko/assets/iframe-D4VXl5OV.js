@@ -1,0 +1,1 @@
+import{t as e}from"./iframe-BMv-ie26.js";e();

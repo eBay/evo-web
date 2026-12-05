@@ -1,0 +1,2 @@
+import{S as e,h as t,v as n}from"./_DxHs8lr8.js";import"./_HU6fpSlJ.js";import"./_DLFLtSJB.js";import"./_B2fXUzj4.js";n(`Lj0`,e=>t(e.f,`click`,function(e,t){t.ariaExpanded=t.ariaExpanded===`true`?`false`:`true`})),e();
+//# sourceMappingURL=components.video-BO3wd0wm.js.map
