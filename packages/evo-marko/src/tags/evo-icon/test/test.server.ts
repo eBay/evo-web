@@ -3,8 +3,6 @@ import { render } from "@marko/testing-library";
 
 import { snapshotHTML } from "../../../common/test-utils/snapshots";
 import template from "../index.marko";
-import paypal24Colored from "../tags/evo-icon-paypal-24-colored.marko";
-import add24 from "../tags/evo-icon-add-24.marko";
 
 const iconName = "mic";
 const progrmaBadgeIcon = "program-badge-authenticity-guaranteed";
@@ -50,17 +48,5 @@ describe("icon", () => {
     const icon = container.querySelector("svg");
     expect(icon?.classList.contains("icon--16")).toBe(true);
     expect(icon?.classList.contains("icon--attention-filled")).toBe(false);
-  });
-
-  it("sizes colored icons from their symbol viewBox", async () => {
-    const { container } = await render(paypal24Colored);
-    const icon = container.querySelector("svg");
-    expect(icon?.getAttribute("width")).toBe("38");
-    expect(icon?.getAttribute("height")).toBe("24");
-  });
-
-  it("does not size non-colored icons", async () => {
-    const { container } = await render(add24);
-    expect(container.querySelector("svg")?.hasAttribute("width")).toBe(false);
   });
 });

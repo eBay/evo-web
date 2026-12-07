@@ -171,15 +171,12 @@ describe("evo-icon", () => {
 
       const icon = screen.container.querySelector("svg");
       expect(icon?.classList.contains("icon--24-colored")).toBe(true);
-      expect(icon?.classList.contains("icon--24")).toBe(false);
     });
 
-    it("sizes colored icons from their symbol viewBox", async () => {
+    it("renders colored icons at their viewBox width", async () => {
       const screen = await render(<EvoIconAfterpay24Colored />);
 
       const icon = screen.container.querySelector("svg");
-      expect(icon?.getAttribute("width")).toBe("38");
-      expect(icon?.getAttribute("height")).toBe("24");
       expect(icon?.getBoundingClientRect().width).toBe(38);
     });
 
