@@ -239,8 +239,8 @@ button.filter-chip[aria-expanded] .filter-chip__trailing {
     --chevron-bounce-progress: 0;
     transition:
         --chevron-bounce-progress var(--motion-duration-medium-1)
-            var(--motion-easing-linear),
-        rotate 0s var(--motion-duration-short-1);
+            cubic-bezier(0.675, 0.825, 0.1, 0.225),
+        rotate 0s calc(0.4 * var(--motion-duration-medium-1));
     translate: 0
         calc(
             4px * sin(180deg * var(--chevron-bounce-progress)) *

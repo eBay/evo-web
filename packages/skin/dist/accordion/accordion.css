@@ -52,8 +52,10 @@ ul.accordion
 
 ul.accordion details summary.details__summary span.details__icon {
     --chevron-bounce-progress: 0;
-    transition: --chevron-bounce-progress var(--motion-duration-medium-1)
-        var(--motion-easing-linear);
+    transition:
+        --chevron-bounce-progress var(--motion-duration-medium-1)
+            cubic-bezier(0.675, 0.825, 0.1, 0.225),
+        transform 0s calc(0.4 * var(--motion-duration-medium-1));
     translate: 0
         calc(
             4px * sin(180deg * var(--chevron-bounce-progress)) *

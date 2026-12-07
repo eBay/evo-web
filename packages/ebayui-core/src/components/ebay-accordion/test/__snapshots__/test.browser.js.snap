@@ -112,7 +112,8 @@ exports[`accordion > given the accordion in the default state > then it matches 
               transition-delay: 0ms;
               transition-duration: 0ms;
               transition: --chevron-bounce-progress var(--motion-duration-medium-1)
-                      var(--motion-easing-linear);
+                          cubic-bezier(0.675, 0.825, 0.1, 0.225),
+                      transform 0s calc(0.4 * var(--motion-duration-medium-1));
               translate: 0
                       calc(
                           4px * sin(180deg * var(--chevron-bounce-progress)) *
@@ -277,7 +278,8 @@ exports[`accordion > given the accordion in the default state > then it matches 
               transition-delay: 0ms;
               transition-duration: 0ms;
               transition: --chevron-bounce-progress var(--motion-duration-medium-1)
-                      var(--motion-easing-linear);
+                          cubic-bezier(0.675, 0.825, 0.1, 0.225),
+                      transform 0s calc(0.4 * var(--motion-duration-medium-1));
               translate: 0
                       calc(
                           4px * sin(180deg * var(--chevron-bounce-progress)) *
@@ -441,7 +443,8 @@ exports[`accordion > given the accordion in the default state > then it matches 
               transition-delay: 0ms;
               transition-duration: 0ms;
               transition: --chevron-bounce-progress var(--motion-duration-medium-1)
-                      var(--motion-easing-linear);
+                          cubic-bezier(0.675, 0.825, 0.1, 0.225),
+                      transform 0s calc(0.4 * var(--motion-duration-medium-1));
               translate: 0
                       calc(
                           4px * sin(180deg * var(--chevron-bounce-progress)) *
@@ -564,7 +567,7 @@ exports[`accordion > given the accordion in the default state > when first secti
                transition-delay: 0ms;
                transition-duration: 0ms;
                transition: --chevron-bounce-progress var(--motion-duration-medium-1)
-@@ -123,7 +127,7 @@
+@@ -124,7 +128,7 @@
              <svg style="
                animation-duration: 0ms;
                display: inline-block;
@@ -640,7 +643,7 @@ exports[`accordion > given the accordion with autocollapse enabled > when first 
                transition-delay: 0ms;
                transition-duration: 0ms;
                transition: --chevron-bounce-progress var(--motion-duration-medium-1)
-@@ -123,7 +127,7 @@
+@@ -124,7 +128,7 @@
              <svg style="
                animation-duration: 0ms;
                display: inline-block;
@@ -662,7 +665,7 @@ exports[`accordion > given the accordion with autocollapse enabled > when first 
                bottom: 0px;
                content: "";
                left: 0px;
-@@ -186,17 +186,20 @@
+@@ -187,17 +187,20 @@
        <style>@scope{:scope{
          &::marker {font-size: 0px}
        }}</style>
@@ -691,7 +694,7 @@ exports[`accordion > given the accordion with autocollapse enabled > when first 
              overflow-x: clip;
              overflow-y: clip;
              transition-delay: 0ms;
-@@ -268,9 +271,10 @@
+@@ -269,9 +272,10 @@
            <span
              hidden
              style="
@@ -703,7 +706,7 @@ exports[`accordion > given the accordion with autocollapse enabled > when first 
                transition-delay: 0ms;
                transition-duration: 0ms;
                transition: --chevron-bounce-progress var(--motion-duration-medium-1)
-@@ -288,7 +292,7 @@
+@@ -290,7 +294,7 @@
              <svg style="
                animation-duration: 0ms;
                display: inline-block;

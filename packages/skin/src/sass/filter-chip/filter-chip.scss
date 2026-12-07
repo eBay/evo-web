@@ -67,7 +67,7 @@ a.filter-chip:not([href]) {
 button.filter-chip[aria-expanded] .filter-chip__trailing {
     rotate: 0deg;
 
-    @include chevron-mixins.bounce(rotate 0s var(--motion-duration-short-1));
+    @include chevron-mixins.bounce(rotate);
 }
 
 button.filter-chip[aria-expanded="true"] .filter-chip__trailing {

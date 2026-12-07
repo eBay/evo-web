@@ -54,7 +54,7 @@ ul.accordion
 }
 
 ul.accordion details summary.details__summary span.details__icon {
-    @include chevron-mixins.bounce;
+    @include chevron-mixins.bounce(transform);
 }
 
 ul.accordion details[open] summary.details__summary span.details__icon {
