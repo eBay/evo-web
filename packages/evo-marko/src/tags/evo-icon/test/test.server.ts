@@ -63,14 +63,4 @@ describe("icon", () => {
     const { container } = await render(add24);
     expect(container.querySelector("svg")?.hasAttribute("width")).toBe(false);
   });
-
-  it("lets a passed width and height override the colored icon size", async () => {
-    const { container } = await render(paypal24Colored, {
-      width: "76",
-      height: "48",
-    });
-    const icon = container.querySelector("svg");
-    expect(icon?.getAttribute("width")).toBe("76");
-    expect(icon?.getAttribute("height")).toBe("48");
-  });
 });

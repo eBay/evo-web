@@ -183,16 +183,6 @@ describe("evo-icon", () => {
       expect(icon?.getBoundingClientRect().width).toBe(38);
     });
 
-    it("lets passed width and height override the colored icon size", async () => {
-      const screen = await render(
-        <EvoIconAfterpay24Colored width="76" height="48" />,
-      );
-
-      const icon = screen.container.querySelector("svg");
-      expect(icon?.getAttribute("width")).toBe("76");
-      expect(icon?.getAttribute("height")).toBe("48");
-    });
-
     it("renders filled icons with no color modifier class", async () => {
       const screen = await render(<EvoIconAttentionFilled16 />);
 

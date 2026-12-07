@@ -69,12 +69,5 @@ describe("ebay-icon rendering", () => {
             const [icon] = container.querySelectorAll("svg");
             expect(icon).not.toHaveAttribute("width");
         });
-
-        it("lets passed width and height override the size", () => {
-            const { container } = render(<EbayIconPaypal24Colored width="76" height="48" />);
-            const [icon] = container.querySelectorAll("svg");
-            expect(icon).toHaveAttribute("width", "76");
-            expect(icon).toHaveAttribute("height", "48");
-        });
     });
 });

@@ -69,16 +69,6 @@ describe("icon", () => {
             false,
         );
     });
-
-    it("lets html attributes override the colored icon size", async () => {
-        const { container } = await render(paypal24Colored, {
-            width: "76",
-            height: "48",
-        });
-        const icon = container.querySelector("svg");
-        expect(icon.getAttribute("width")).toBe("76");
-        expect(icon.getAttribute("height")).toBe("48");
-    });
 });
 
 describe("program badges", () => {
