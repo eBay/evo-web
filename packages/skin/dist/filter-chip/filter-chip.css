@@ -235,7 +235,6 @@ button.filter-chip:disabled .filter-chip__media > img {
 }
 
 button.filter-chip[aria-expanded] .filter-chip__trailing {
-    rotate: 0deg;
     --chevron-bounce-progress: 0;
     transition:
         --chevron-bounce-progress var(--motion-duration-medium-1)

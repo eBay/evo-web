@@ -1,12 +1,3 @@
-<script>
-  document.querySelectorAll(".accordion").forEach((accordion) => {
-    accordion.querySelectorAll("details").forEach((details) => {
-      details.addEventListener("toggle", () => {
-        accordion.classList.add("accordion--animated");
-      });
-    });
-  });
-</script>
 <div id="accordion-css">
   <h1>Accordion CSS Component</h1>
   <p>
@@ -25,9 +16,7 @@
         <li>
           <details class="details">
             <summary class="details__summary">
-              <h2 class="details__label">
-                Shipping and returns
-              </h2>
+              <h2 class="details__label">Shipping and returns</h2>
               <span class="details__icon" hidden>
                 <svg class="icon icon--16" aria-hidden="true">
                   <use href="#icon-chevron-down-16"/>
@@ -75,9 +64,7 @@
         <li>
           <details class="details">
             <summary class="details__summary">
-              <h2 class="details__label">
-                Specifications
-              </h2>
+              <h2 class="details__label">Specifications</h2>
               <span class="details__icon" hidden>
                 <svg class="icon icon--16" aria-hidden="true">
                   <use href="#icon-chevron-down-16"/>
@@ -105,9 +92,7 @@
       <li>
         <details class="details">
           <summary class="details__summary">
-            <h2 class="details__label">
-              Shipping and returns
-            </h2>
+            <h2 class="details__label">Shipping and returns</h2>
             <span class="details__icon" hidden>
               <svg class="icon icon--16" aria-hidden="true">
                 <use href="#icon-chevron-down-16"/>
@@ -130,9 +115,7 @@
       <li>
         <details class="details">
           <summary class="details__summary">
-            <h2 class="details__label">
-              Description
-            </h2>
+            <h2 class="details__label">Description</h2>
             <span class="details__icon" hidden>
               <svg class="icon icon--16" aria-hidden="true">
                 <use href="#icon-chevron-down-16"/>
@@ -155,9 +138,7 @@
       <li>
         <details class="details">
           <summary class="details__summary">
-            <h2 class="details__label">
-              Specifications
-            </h2>
+            <h2 class="details__label">Specifications</h2>
             <span class="details__icon" hidden>
               <svg class="icon icon--16" aria-hidden="true">
                 <use href="#icon-chevron-down-16"/>
@@ -182,9 +163,7 @@
 
   <h2>Opened Accordion</h2>
   <p>
-    Apply the${" "}
-    <code>open</code>
-    ${" "}property to render a section in an open state.
+    Apply the <code>open</code> property to render a section in an open state.
   </p>
   <div class="demo">
     <div class="demo__inner">
@@ -192,9 +171,7 @@
         <li>
           <details class="details" open>
             <summary class="details__summary">
-              <h2 class="details__label">
-                Shipping and returns
-              </h2>
+              <h2 class="details__label">Shipping and returns</h2>
               <span class="details__icon" hidden>
                 <svg class="icon icon--16" aria-hidden="true">
                   <use href="#icon-chevron-down-16"/>
@@ -217,9 +194,7 @@
         <li>
           <details class="details">
             <summary class="details__summary">
-              <h2 class="details__label">
-                Description
-              </h2>
+              <h2 class="details__label">Description</h2>
               <span class="details__icon" hidden>
                 <svg class="icon icon--16" aria-hidden="true">
                   <use href="#icon-chevron-down-16"/>
@@ -242,9 +217,7 @@
         <li>
           <details class="details">
             <summary class="details__summary">
-              <h2 class="details__label">
-                Specifications
-              </h2>
+              <h2 class="details__label">Specifications</h2>
               <span class="details__icon" hidden>
                 <svg class="icon icon--16" aria-hidden="true">
                   <use href="#icon-chevron-down-16"/>
@@ -273,9 +246,7 @@
       <li>
         <details class="details" open>
           <summary class="details__summary">
-            <h2 class="details__label">
-              Shipping and returns
-            </h2>
+            <h2 class="details__label">Shipping and returns</h2>
             <span class="details__icon" hidden>
               <svg class="icon icon--16" aria-hidden="true">
                 <use href="#icon-chevron-down-16"/>
@@ -298,35 +269,27 @@
       <li>
         <details class="details">
           <summary class="details__summary">
-            <h2 class="details__label">
-              Description
-            </h2>
+            <h2 class="details__label">Description</h2>
             <span class="details__icon" hidden>
               <svg class="icon icon--16" aria-hidden="true">
                 <use href="#icon-chevron-down-16"/>
               </svg>
             </span>
           </summary>
-          <div class="details__content">
-            ...
-          </div>
+          <div class="details__content">...</div>
         </details>
       </li>
       <li>
         <details class="details">
           <summary class="details__summary">
-            <h2 class="details__label">
-              Specifications
-            </h2>
+            <h2 class="details__label">Specifications</h2>
             <span class="details__icon" hidden>
               <svg class="icon icon--16" aria-hidden="true">
                 <use href="#icon-chevron-down-16"/>
               </svg>
             </span>
           </summary>
-          <div class="details__content">
-            ...
-          </div>
+          <div class="details__content">...</div>
         </details>
       </li>
     </ul>
@@ -334,9 +297,8 @@
 
   <h2>Large Accordion</h2>
   <p>
-    Apply the${" "}
-    <code>accordion--large</code>
-    ${" "}modifier to increase the size of each section summary.
+    Apply the <code>accordion--large</code> modifier to increase the size of
+    each section summary.
   </p>
   <div class="demo">
     <div class="demo__inner">
@@ -344,9 +306,7 @@
         <li>
           <details class="details">
             <summary class="details__summary">
-              <h2 class="details__label">
-                Shipping and returns
-              </h2>
+              <h2 class="details__label">Shipping and returns</h2>
               <span class="details__icon" hidden>
                 <svg class="icon icon--16" aria-hidden="true">
                   <use href="#icon-chevron-down-16"/>
@@ -369,9 +329,7 @@
         <li>
           <details class="details">
             <summary class="details__summary">
-              <h2 class="details__label">
-                Description
-              </h2>
+              <h2 class="details__label">Description</h2>
               <span class="details__icon" hidden>
                 <svg class="icon icon--16" aria-hidden="true">
                   <use href="#icon-chevron-down-16"/>
@@ -394,9 +352,7 @@
         <li>
           <details class="details">
             <summary class="details__summary">
-              <h2 class="details__label">
-                Specifications
-              </h2>
+              <h2 class="details__label">Specifications</h2>
               <span class="details__icon" hidden>
                 <svg class="icon icon--16" aria-hidden="true">
                   <use href="#icon-chevron-down-16"/>
@@ -424,52 +380,40 @@
       <li>
         <details class="details">
           <summary class="details__summary">
-            <h2 class="details__label">
-              Shipping and returns
-            </h2>
+            <h2 class="details__label">Shipping and returns</h2>
             <span class="details__icon" hidden>
               <svg class="icon icon--16" aria-hidden="true">
                 <use href="#icon-chevron-down-16"/>
               </svg>
             </span>
           </summary>
-          <div class="details__content">
-            ...
-          </div>
+          <div class="details__content">...</div>
         </details>
       </li>
       <li>
         <details class="details">
           <summary class="details__summary">
-            <h2 class="details__label">
-              Description
-            </h2>
+            <h2 class="details__label">Description</h2>
             <span class="details__icon" hidden>
               <svg class="icon icon--16" aria-hidden="true">
                 <use href="#icon-chevron-down-16"/>
               </svg>
             </span>
           </summary>
-          <div class="details__content">
-            ...
-          </div>
+          <div class="details__content">...</div>
         </details>
       </li>
       <li>
         <details class="details">
           <summary class="details__summary">
-            <h2 class="details__label">
-              Specifications
-            </h2>
+            <h2 class="details__label">Specifications</h2>
             <span class="details__icon" hidden>
               <svg class="icon icon--16" aria-hidden="true">
                 <use href="#icon-chevron-down-16"/>
               </svg>
             </span>
           </summary>
-          <div class="details__content">
-            ...
-          </div>
+          <div class="details__content">...</div>
         </details>
       </li>
     </ul>
@@ -477,15 +421,12 @@
 
   <h2>Auto-Collapsing Accordion</h2>
   <p>
-    Use the${" "}
-    <code>name</code>
-    ${" "}attribute to ensure only one section can be open at a time, with other
-    sections automatically closing.
+    Use the <code>name</code> attribute to ensure only one section can be open
+    at a time, with other sections automatically closing.
   </p>
   <p>
-    <b>NOTE:</b>
-    ${" "}For browsers that do not yet support this attribute, Javascript is
-    needed to mimic the behavior as a fallback.
+    <b>NOTE:</b> For browsers that do not yet support this attribute, Javascript
+    is needed to mimic the behavior as a fallback.
   </p>
   <div class="demo">
     <div class="demo__inner">
@@ -493,9 +434,7 @@
         <li>
           <details class="details">
             <summary class="details__summary">
-              <h2 class="details__label">
-                Shipping and returns
-              </h2>
+              <h2 class="details__label">Shipping and returns</h2>
               <span class="details__icon" hidden>
                 <svg class="icon icon--16" aria-hidden="true">
                   <use href="#icon-chevron-down-16"/>
@@ -543,9 +482,7 @@
         <li>
           <details class="details">
             <summary class="details__summary">
-              <h2 class="details__label">
-                Specifications
-              </h2>
+              <h2 class="details__label">Specifications</h2>
               <span class="details__icon" hidden>
                 <svg class="icon icon--16" aria-hidden="true">
                   <use href="#icon-chevron-down-16"/>
@@ -573,52 +510,40 @@
       <li>
         <details class="details">
           <summary class="details__summary">
-            <h2 class="details__label">
-              Shipping and returns
-            </h2>
+            <h2 class="details__label">Shipping and returns</h2>
             <span class="details__icon" hidden>
               <svg class="icon icon--16" aria-hidden="true">
                 <use href="#icon-chevron-down-16"/>
               </svg>
             </span>
           </summary>
-          <div class="details__content">
-            ...
-          </div>
+          <div class="details__content">...</div>
         </details>
       </li>
       <li>
         <details class="details">
           <summary class="details__summary">
-            <h2 class="details__label">
-              Description
-            </h2>
+            <h2 class="details__label">Description</h2>
             <span class="details__icon" hidden>
               <svg class="icon icon--16" aria-hidden="true">
                 <use href="#icon-chevron-down-16"/>
               </svg>
             </span>
           </summary>
-          <div class="details__content">
-            ...
-          </div>
+          <div class="details__content">...</div>
         </details>
       </li>
       <li>
         <details class="details">
           <summary class="details__summary">
-            <h2 class="details__label">
-              Specifications
-            </h2>
+            <h2 class="details__label">Specifications</h2>
             <span class="details__icon" hidden>
               <svg class="icon icon--16" aria-hidden="true">
                 <use href="#icon-chevron-down-16"/>
               </svg>
             </span>
           </summary>
-          <div class="details__content">
-            ...
-          </div>
+          <div class="details__content">...</div>
         </details>
       </li>
     </ul>
@@ -639,9 +564,7 @@
                   <use href="#icon-lightbulb-24"/>
                 </svg>
               </span>
-              <h2 class="details__label">
-                Shipping and returns
-              </h2>
+              <h2 class="details__label">Shipping and returns</h2>
               <span class="details__icon" hidden>
                 <svg class="icon icon--16" aria-hidden="true">
                   <use href="#icon-chevron-down-16"/>
@@ -669,7 +592,6 @@
                   <use href="#icon-graph-24"/>
                 </svg>
               </span>
-
               <h2 class="details__label">
                 Text wraps on small screen with this long text
               </h2>
@@ -700,10 +622,7 @@
                   <use href="#icon-pencil-24"/>
                 </svg>
               </span>
-
-              <h2 class="details__label">
-                Specifications
-              </h2>
+              <h2 class="details__label">Specifications</h2>
               <span class="details__icon" hidden>
                 <svg class="icon icon--16" aria-hidden="true">
                   <use href="#icon-chevron-down-16"/>
@@ -736,9 +655,7 @@
                 <use href="#icon-pencil-24"/>
               </svg>
             </span>
-            <h2 class="details__label">
-              Shipping and returns
-            </h2>
+            <h2 class="details__label">Shipping and returns</h2>
             <span class="details__icon" hidden>
               <svg class="icon icon--16" aria-hidden="true">
                 <use href="#icon-chevron-down-16"/>
@@ -761,9 +678,7 @@
       <li>
         <details class="details">
           <summary class="details__summary">
-            <h2 class="details__label">
-              Description
-            </h2>
+            <h2 class="details__label">Description</h2>
             <span class="details__icon" hidden>
               <svg class="icon icon--16" aria-hidden="true">
                 <use href="#icon-chevron-down-16"/>
@@ -786,9 +701,7 @@
       <li>
         <details class="details">
           <summary class="details__summary">
-            <h2 class="details__label">
-              Specifications
-            </h2>
+            <h2 class="details__label">Specifications</h2>
             <span class="details__icon" hidden>
               <svg class="icon icon--16" aria-hidden="true">
                 <use href="#icon-chevron-down-16"/>
@@ -811,30 +724,17 @@
     </ul>
   </highlight-code>
 
-
-  <h2 id="accordion-animation">
-    Accordion Animation${" "}
-    <sup>EXPERIMENTAL</sup>
-  </h2>
+  <h2 id="accordion-animation">Accordion Animation <sup>EXPERIMENTAL</sup></h2>
   <p>
     The accordion features smooth animations with progressive enhancement when
     expanding and collapsing content sections. This is an experimental feature
     that may not be supported in all browsers.
   </p>
   <p>
-    To enable all animations, add${" "}
-    <code>accordion--animated</code>
-    ${" "}class. This should be added after the user interacts with the
-    component in order to prevent animations from triggering when the component
-    is rendered.
-  </p>
-  <p>
-    The accordion uses modern CSS features like${" "}
-    <code>interpolate-size: allow-keywords</code>
-    ${" "}that enable smooth transitions for intrinsic size values and${" "}
-    <code>transition-behavior: allow-discrete</code>
-    ${" "}to allow smoother transitions for discrete properties like${" "}
-    <code>content-visibility</code>
-    ${" "}.
+    The accordion uses modern CSS features like
+    <code>interpolate-size: allow-keywords</code> that enable smooth transitions
+    for intrinsic size values and
+    <code>transition-behavior: allow-discrete</code> to allow smoother
+    transitions for discrete properties like <code>content-visibility</code> .
   </p>
 </div>
