@@ -1,7 +1,5 @@
 import type { ComponentProps } from "react";
 
-export type BadgeType = "menu" | "icon";
-
 export type EvoBadgeProps = Omit<
   ComponentProps<"span">,
   "role" | "aria-label" | "children"
@@ -12,9 +10,9 @@ export type EvoBadgeProps = Omit<
    */
   number?: number | string;
   /**
-   * Removes the default `img` role for icon badges.
+   * Defaults to `"img"`. Pass `null` to render without a role.
    */
-  type?: BadgeType;
+  role?: ComponentProps<"span">["role"] | null;
   /**
    * Descriptive label for what the badge represents, such as `"5 unread items"`.
    * English default to be overridden is `"notification"` when `number` is omitted,
