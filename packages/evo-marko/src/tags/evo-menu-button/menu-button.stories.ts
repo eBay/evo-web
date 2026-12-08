@@ -65,8 +65,12 @@ export default {
       type: "string",
       options: ["primary", "secondary", "tertiary", "borderless"],
       control: "select",
-      description:
-        "`borderless` also applies to the `form` and `icon` variants; the other values only to `button`",
+      description: "Button emphasis, for the `button` and `icon` variants",
+    },
+    borderless: {
+      type: "boolean",
+      control: "boolean",
+      description: 'Removes the border, for `variant="form"`',
     },
     size: {
       type: "string",

@@ -19,3 +19,7 @@ it("renders large truncated", async () => {
 it("renders expanded", async () => {
   await snapshotHTML(Default, { "aria-expanded": "true" });
 });
+
+it("renders partially disabled", async () => {
+  await snapshotHTML(Default, { partiallyDisabled: true });
+});

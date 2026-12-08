@@ -12,6 +12,7 @@ export interface Input<Index extends number | string | (number | string)[]>
   collapseOnSelect?: boolean;
   prefixId?: string;
   variant?: "form" | "button" | "icon" | "filter";
+  borderless?: boolean;
   partiallyDisabled?: ButtonInput["partiallyDisabled"];
   emphasis?: ButtonInput["emphasis"];
   size?: ButtonInput["size"];
@@ -29,7 +30,8 @@ export interface Input<Index extends number | string | (number | string)[]>
   detachPopover,
   fixWidth,
   size,
-  partiallyDisabled: inputPartiallyDisabled,
+  borderless: inputBorderless,
+  partiallyDisabled,
   footerButton,
   emphasis: inputEmphasis,
   disabled,
@@ -64,22 +66,18 @@ export interface Input<Index extends number | string | (number | string)[]>
   chipVariant,
   split,
   emphasis,
-  fieldBorderless,
-  partiallyDisabled,
-  ariaDisabled,
+  borderless,
 }=(() => {
   let emphasis;
   let split;
   let tagName;
   let isSelected;
   let chipVariant;
-  let fieldBorderless;
-  let partiallyDisabled = inputPartiallyDisabled;
-  let ariaDisabled;
+  let borderless;
 
   if (variant === "icon") {
     tagName = IconButton;
-    if (inputEmphasis === "borderless") emphasis = inputEmphasis;
+    emphasis = inputEmphasis;
   } else if (variant === "filter") {
     tagName = FilterChip;
     chipVariant = variant;
@@ -88,25 +86,14 @@ export interface Input<Index extends number | string | (number | string)[]>
       : selected != null && selected !== -1;
   } else if (variant === "form") {
     tagName = FormButton;
-    fieldBorderless = inputEmphasis === "borderless";
-    partiallyDisabled = undefined;
-    ariaDisabled = inputPartiallyDisabled && "true";
+    borderless = inputBorderless;
   } else {
     tagName = Button;
     split = inputSplit;
     emphasis = inputEmphasis;
   }
 
-  return {
-    tagName,
-    split,
-    isSelected,
-    chipVariant,
-    emphasis,
-    fieldBorderless,
-    partiallyDisabled,
-    ariaDisabled,
-  };
+  return { tagName, split, isSelected, chipVariant, emphasis, borderless };
 })()>
 
 <evo-expander/expander
@@ -148,7 +135,7 @@ export interface Input<Index extends number | string | (number | string)[]>
     class=[`menu-button__button`]
     size=size
     emphasis=emphasis
-    borderless=fieldBorderless
+    borderless=borderless
     variant=chipVariant
     aria-haspopup="true"
     selected=isSelected
@@ -159,9 +146,8 @@ export interface Input<Index extends number | string | (number | string)[]>
     split=split
     disabled=disabled
     partiallyDisabled=partiallyDisabled
-    aria-disabled=ariaDisabled
     onClick() {
-      if (inputPartiallyDisabled) return;
+      if (partiallyDisabled) return;
       focusOnOpen = true;
       open = !open;
     }

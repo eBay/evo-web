@@ -35,6 +35,13 @@ export default {
       control: "boolean",
       table: { defaultValue: { summary: "false" } },
     },
+    partiallyDisabled: {
+      type: "boolean",
+      description:
+        "programmatically disabled and ignores clicks, but remains keyboard focusable",
+      control: "boolean",
+      table: { defaultValue: { summary: "false" } },
+    },
     disabled: {
       type: "boolean",
       description: "Disabled state",
