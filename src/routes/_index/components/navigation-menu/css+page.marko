@@ -79,4 +79,72 @@
       </ul>
     </div>
   </highlight-code>
+
+  <p>Items can be buttons as well as links, and one menu can mix the two.</p>
+
+  <div class="demo">
+    <div class="demo__inner">
+      <div class="navigation-menu">
+        <ul class="navigation-menu__items">
+          <li>
+            <a
+              class="navigation-menu__item"
+              href="https://www.ebay.com"
+              aria-current="page"
+            >
+              <span>Link 1</span>
+              <svg
+                class="icon icon--16"
+                height="10"
+                width="14"
+                aria-hidden="true"
+              >
+                <icon-symbol name="tick-16"/>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <button class="navigation-menu__item">Button 2</button>
+          </li>
+          <li>
+            <a href="https://www.ebay.com" class="navigation-menu__item">
+              Link 3
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <highlight-code type="html">
+    <div class="navigation-menu">
+      <ul class="navigation-menu__items">
+        <li>
+          <a
+            class="navigation-menu__item"
+            href="https://www.ebay.com"
+            aria-current="page"
+          >
+            <span>Link 1</span>
+            <svg
+              class="icon icon--16"
+              height="10"
+              width="14"
+              aria-hidden="true"
+            >
+              <use href="#icon-tick-16"/>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <button class="navigation-menu__item">Button 2</button>
+        </li>
+        <li>
+          <a href="https://www.ebay.com" class="navigation-menu__item">
+            Link 3
+          </a>
+        </li>
+      </ul>
+    </div>
+  </highlight-code>
 </div>

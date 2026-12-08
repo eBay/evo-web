@@ -6,9 +6,10 @@ import { urls } from "../../../../data";
   <h2>Best Practices</h2>
   <p>
     A filter menu is an ARIA menu. The container <strong>must</strong> have
-    <code>role="menu"</code> and an accessible name: when the menu opens from a
-    trigger, use <code>aria-labelledby</code> pointing at the trigger; otherwise
-    use <code>aria-label</code> .
+    <code>role="menu"</code> . When the menu opens from a button, point
+    <code>aria-labelledby</code> at that button. Do not add an
+    <code>aria-label</code> : the menu has no on-screen label, and the button
+    that opens it gives the context.
   </p>
   <p>
     Each choice <strong>must</strong> have a role of

@@ -2,7 +2,7 @@ export default { title: "Skin/Action Menu/RTL" };
 
 export const rtl = () => `
 <div dir="rtl">
-    <div class="action-menu" role="menu" aria-label="View">
+    <div class="action-menu" role="menu">
         <div class="action-menu__item" role="menuitem" tabindex="0">
             <span>Edit</span>
         </div>

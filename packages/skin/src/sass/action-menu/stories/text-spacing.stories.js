@@ -1,7 +1,7 @@
 export default { title: "Skin/Action Menu/Text Spacing" };
 
 export const textSpacing = () => `
-<div class="action-menu demo-a11y-text-spacing" role="menu" aria-label="View">
+<div class="action-menu demo-a11y-text-spacing" role="menu">
     <div class="action-menu__item" role="menuitem" tabindex="0">
         <span>Edit</span>
     </div>
