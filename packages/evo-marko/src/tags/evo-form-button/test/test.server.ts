@@ -1,7 +1,7 @@
 import { it } from "vitest";
 import { composeStories } from "@storybook/marko";
 import { snapshotHTML } from "../../../common/test-utils/snapshots";
-import * as stories from "../button-field.stories";
+import * as stories from "../form-button.stories";
 const { Default } = composeStories(stories);
 
 it("renders defaults", async () => {

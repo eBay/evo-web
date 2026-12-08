@@ -1,7 +1,7 @@
 import IconButton from "<evo-icon-button>";
 import FilterChip from "<evo-filter-chip>";
 import Button, { type Input as ButtonInput } from "<evo-button>";
-import ButtonField from "<evo-button-field>";
+import FormButton from "<evo-form-button>";
 import { type Input as MenuInput } from "<evo-menu>";
 export interface Input<Index extends number | string | (number | string)[]>
   extends
@@ -90,7 +90,7 @@ export interface Input<Index extends number | string | (number | string)[]>
       ? selected.length > 0
       : selected != null && selected !== -1;
   } else if (variant === "form") {
-    tagName = ButtonField;
+    tagName = FormButton;
     fieldBorderless = inputEmphasis === "borderless";
     partiallyDisabled = undefined;
     ariaDisabled = inputPartiallyDisabled && "true";

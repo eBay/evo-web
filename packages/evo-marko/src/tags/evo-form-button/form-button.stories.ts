@@ -1,13 +1,13 @@
 import { buildExtensionTemplate } from "../../common/storybook/utils";
 import { type Meta } from "@storybook/marko";
-import ButtonField, { type Input } from "./index.marko";
+import FormButton, { type Input } from "./index.marko";
 import Readme from "./README.md";
 import DefaultTemplate from "./examples/default.marko";
 import DefaultTemplateCode from "./examples/default.marko?raw";
 
 export default {
-  title: "buttons/evo-button-field",
-  component: ButtonField,
+  title: "buttons/evo-form-button",
+  component: FormButton,
   parameters: {
     docs: {
       description: {

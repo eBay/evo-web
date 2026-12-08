@@ -1,6 +1,6 @@
 import IconButton from "<evo-icon-button>";
 import Button, { type Input as ButtonInput } from "<evo-button>";
-import ButtonField from "<evo-button-field>";
+import FormButton from "<evo-form-button>";
 import { type Item as FakeMenuItem } from "<evo-fake-menu>";
 export interface Input extends Marko.HTML.Span {
   open?: boolean;
@@ -53,7 +53,7 @@ const/{ tagName, emphasis, fieldBorderless }=(() => {
     tagName = IconButton;
     if (inputEmphasis === "borderless") emphasis = inputEmphasis;
   } else if (variant === "form") {
-    tagName = ButtonField;
+    tagName = FormButton;
     fieldBorderless = inputEmphasis === "borderless";
   } else {
     tagName = Button;
