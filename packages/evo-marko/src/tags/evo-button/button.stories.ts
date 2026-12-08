@@ -57,7 +57,8 @@ export default {
     },
     partiallyDisabled: {
       type: "boolean",
-      description: "programmatically disabled, but remains keyboard focusable",
+      description:
+        "programmatically disabled and ignores clicks, but remains keyboard focusable",
       control: "boolean",
       table: { defaultValue: { summary: "false" } },
     },

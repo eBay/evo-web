@@ -7,9 +7,6 @@ export interface Input extends Marko.HTML.Span {
   openChange?: (open: boolean) => void;
   collapseOnSelect?: boolean;
   variant?: "form" | "button" | "icon";
-  /**
-   * `borderless` also applies to the `form` and `icon` variants; the other values only to `button`
-   */
   emphasis?: ButtonInput["emphasis"];
   size?: ButtonInput["size"];
   disabled?: boolean;

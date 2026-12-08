@@ -13,9 +13,6 @@ export interface Input<Index extends number | string | (number | string)[]>
   prefixId?: string;
   variant?: "form" | "button" | "icon" | "filter";
   partiallyDisabled?: ButtonInput["partiallyDisabled"];
-  /**
-   * `borderless` also applies to the `form` and `icon` variants; the other values only to `button`
-   */
   emphasis?: ButtonInput["emphasis"];
   size?: ButtonInput["size"];
   disabled?: boolean;
