@@ -8,10 +8,6 @@ const meta: Meta<typeof EvoBadge> = {
     number: {
       control: "number",
     },
-    type: {
-      control: "inline-radio",
-      options: ["menu", "icon"],
-    },
     a11yText: {
       type: { name: "string", required: true },
       control: "text",

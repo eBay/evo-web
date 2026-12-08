@@ -1,5 +1,17 @@
 # @evo-web/react
 
+## 0.5.1
+
+### Patch Changes
+
+- [#1172](https://github.com/eBay/evo-web/pull/1172) [`47d0ea1`](https://github.com/eBay/evo-web/commit/47d0ea1a3846108ac3405671796f482d4708636f) Thanks [@LuLaValva](https://github.com/LuLaValva)! - Remove the internal `type` input from `evo-badge`/`EvoBadge` (and the `BadgeType` export from `@evo-web/react/badge`). The badge now accepts `role`, defaulting to `"img"`; pass `null` to render it without a role.
+
+- [#1123](https://github.com/eBay/evo-web/pull/1123) [`3dec11d`](https://github.com/eBay/evo-web/commit/3dec11d852b39a0df42403e9264603c73603658c) Thanks [@LuLaValva](https://github.com/LuLaValva)! - Add disabled state styles to filter-chip (default, selected, anchor, expressive and menu). The hover, focus and pressed state layer no longer applies to disabled anchors (no `href`, or `aria-disabled="true"`) in any component. evo-marko and evo-react filter chips use `aria-pressed` instead of `aria-selected` for their selected state, matching Skin.
+
+- [#1131](https://github.com/eBay/evo-web/pull/1131) [`63b4c13`](https://github.com/eBay/evo-web/commit/63b4c1352c8d4802ab4d68956ab115e548702cbd) Thanks [@LuLaValva](https://github.com/LuLaValva)! - Date inputs and the calendar read date order, separators and the first day of the week from `Intl` instead of a bundled CLDR snapshot, and placeholders use the initials of the localized part names.
+
+- [#1150](https://github.com/eBay/evo-web/pull/1150) [`1126475`](https://github.com/eBay/evo-web/commit/11264751c561dfd6d2fbfcec15f0a6e929e46df2) Thanks [@LuLaValva](https://github.com/LuLaValva)! - number-input: render `<input type="text" inputmode="numeric" role="spinbutton">` with `aria-valuenow`/`aria-valuemin`/`aria-valuemax` instead of `type="number"` with `min`/`max`, so typed characters that aren't part of a whole number (such as a trailing period) are dropped. ArrowUp/ArrowDown still step the value. The input's DOM `value` is unchanged, but code that selects `input[type="number"]` or relies on native `min`/`max` validation needs updating.
+
 ## 0.5.0
 
 ### Minor Changes

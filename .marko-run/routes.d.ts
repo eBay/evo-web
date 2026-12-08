@@ -355,41 +355,51 @@ declare module "@marko/run" {
     "/guides/skeleton": [L1, L4, P326, D326];
     "/guides/theming": [L1, L4, P327, D327];
     "/newsletter": [L1, P328, D328];
-    "/newsletter/2026-october": [L1, P329, D329];
-    "/poc": [L1, L5, P330, D330];
-    "/poc/chat-dialog": [L1, L5, P331, D331];
-    "/poc/listbox-comparison": [L1, L5, P332, D332];
-    "/guide-examples/page-grid-blog-stretchy-nested": [L6, L7, P333, D333];
-    "/guide-examples/page-grid-blog-stretchy-subgrid": [L6, P334, D334];
-    "/guide-examples/page-grid-pricing": [L6, P335, D335];
-    "/guide-examples/skeleton-examples/buffered/example-1": [L6, P336, D336];
-    "/guide-examples/skeleton-examples/csr/example-1": [L6, P337, D337];
-    "/guide-examples/skeleton-examples/csr/example-2": [L6, P338, D338];
-    "/guide-examples/skeleton-examples/csr/example-3": [L6, P339, D339];
-    "/guide-examples/skeleton-examples/csr/example-4": [L6, P340, D340];
-    "/guide-examples/skeleton-examples/in-order/example-1a": [L6, P341, D341];
-    "/guide-examples/skeleton-examples/in-order/example-1b": [L6, P342, D342];
-    "/guide-examples/skeleton-examples/in-order/example-2a": [L6, P343, D343];
-    "/guide-examples/skeleton-examples/in-order/example-2b": [L6, P344, D344];
+    "/newsletter/2026-april": [L1, P329, D329];
+    "/newsletter/2026-august": [L1, P330, D330];
+    "/newsletter/2026-february": [L1, P331, D331];
+    "/newsletter/2026-january": [L1, P332, D332];
+    "/newsletter/2026-july": [L1, P333, D333];
+    "/newsletter/2026-june": [L1, P334, D334];
+    "/newsletter/2026-march": [L1, P335, D335];
+    "/newsletter/2026-may": [L1, P336, D336];
+    "/newsletter/2026-november": [L1, P337, D337];
+    "/newsletter/2026-october": [L1, P338, D338];
+    "/newsletter/2026-september": [L1, P339, D339];
+    "/poc": [L1, L5, P340, D340];
+    "/poc/chat-dialog": [L1, L5, P341, D341];
+    "/poc/listbox-comparison": [L1, L5, P342, D342];
+    "/guide-examples/page-grid-blog-stretchy-nested": [L6, L7, P343, D343];
+    "/guide-examples/page-grid-blog-stretchy-subgrid": [L6, P344, D344];
+    "/guide-examples/page-grid-pricing": [L6, P345, D345];
+    "/guide-examples/skeleton-examples/buffered/example-1": [L6, P346, D346];
+    "/guide-examples/skeleton-examples/csr/example-1": [L6, P347, D347];
+    "/guide-examples/skeleton-examples/csr/example-2": [L6, P348, D348];
+    "/guide-examples/skeleton-examples/csr/example-3": [L6, P349, D349];
+    "/guide-examples/skeleton-examples/csr/example-4": [L6, P350, D350];
+    "/guide-examples/skeleton-examples/in-order/example-1a": [L6, P351, D351];
+    "/guide-examples/skeleton-examples/in-order/example-1b": [L6, P352, D352];
+    "/guide-examples/skeleton-examples/in-order/example-2a": [L6, P353, D353];
+    "/guide-examples/skeleton-examples/in-order/example-2b": [L6, P354, D354];
     "/guide-examples/skeleton-examples/out-of-order/example-1": [
       L6,
-      P345,
-      D345,
+      P355,
+      D355,
     ];
     "/guide-examples/skeleton-examples/out-of-order/example-2": [
       L6,
-      P346,
-      D346,
+      P356,
+      D356,
     ];
     "/guide-examples/skeleton-examples/out-of-order/example-3": [
       L6,
-      P347,
-      D347,
+      P357,
+      D357,
     ];
     "/guide-examples/skeleton-examples/out-of-order/example-4": [
       L6,
-      P348,
-      D348,
+      P358,
+      D358,
     ];
   }> {}
 }
@@ -745,7 +755,17 @@ declare module "../src/routes/_index/+layout.marko" {
       | "/guides/skeleton"
       | "/guides/theming"
       | "/newsletter"
+      | "/newsletter/2026-april"
+      | "/newsletter/2026-august"
+      | "/newsletter/2026-february"
+      | "/newsletter/2026-january"
+      | "/newsletter/2026-july"
+      | "/newsletter/2026-june"
+      | "/newsletter/2026-march"
+      | "/newsletter/2026-may"
+      | "/newsletter/2026-november"
       | "/newsletter/2026-october"
+      | "/newsletter/2026-september"
       | "/poc"
       | "/poc/chat-dialog"
       | "/poc/listbox-comparison"];
@@ -17161,12 +17181,444 @@ declare module "../src/routes/_index/newsletter/+page.marko" {
 
 type P329 = $.Template<
   "P329",
-  typeof import("../src/routes/_index/newsletter/2026-october+page.marko")
+  typeof import("../src/routes/_index/newsletter/2026-april+page.marko")
 >;
-declare module "../src/routes/_index/newsletter/2026-october+page.marko" {
+declare module "../src/routes/_index/newsletter/2026-april+page.marko" {
   const Run: $.Namespace<P329>;
   namespace Run {
     type Context = $.ContextForFile<P329> & Marko.Global;
+  }
+
+  /** @deprecated use `Run` namespace instead */
+  namespace MarkoRun {
+    export {
+      NotHandled,
+      NotMatched,
+      GetPaths,
+      PostPaths,
+      GetablePath,
+      GetableHref,
+      PostablePath,
+      PostableHref,
+      Platform,
+    };
+    /** @deprecated use the `Run` namespace instead */
+    export type Route = $.Routes["/newsletter/2026-april"];
+    /** @deprecated use `Run.Context` instead */
+    export type Context = Run.Context;
+    /** @deprecated define handlers with `Run.GET(...)`, `Run.POST(...)`, etc. instead */
+    export type Handler = $.HandlerLike<Route>;
+    /** @deprecated define handlers with `Run.GET(...)` instead */
+    export type GET = $.HandlerLike<Route, "GET">;
+    /** @deprecated define handlers with `Run.HEAD(...)` instead */
+    export type HEAD = $.HandlerLike<Route, "HEAD">;
+    /** @deprecated define handlers with `Run.POST(...)` instead */
+    export type POST = $.HandlerLike<Route, "POST">;
+    /** @deprecated define handlers with `Run.PUT(...)` instead */
+    export type PUT = $.HandlerLike<Route, "PUT">;
+    /** @deprecated define handlers with `Run.DELETE(...)` instead */
+    export type DELETE = $.HandlerLike<Route, "DELETE">;
+    /** @deprecated define handlers with `Run.PATCH(...)` instead */
+    export type PATCH = $.HandlerLike<Route, "PATCH">;
+    /** @deprecated define handlers with `Run.OPTIONS(...)` instead */
+    export type OPTIONS = $.HandlerLike<Route, "OPTIONS">;
+    /** @deprecated define handlers with `Run.QUERY(...)` instead */
+    export type QUERY = $.HandlerLike<Route, "QUERY">;
+  }
+}
+
+type P330 = $.Template<
+  "P330",
+  typeof import("../src/routes/_index/newsletter/2026-august+page.marko")
+>;
+declare module "../src/routes/_index/newsletter/2026-august+page.marko" {
+  const Run: $.Namespace<P330>;
+  namespace Run {
+    type Context = $.ContextForFile<P330> & Marko.Global;
+  }
+
+  /** @deprecated use `Run` namespace instead */
+  namespace MarkoRun {
+    export {
+      NotHandled,
+      NotMatched,
+      GetPaths,
+      PostPaths,
+      GetablePath,
+      GetableHref,
+      PostablePath,
+      PostableHref,
+      Platform,
+    };
+    /** @deprecated use the `Run` namespace instead */
+    export type Route = $.Routes["/newsletter/2026-august"];
+    /** @deprecated use `Run.Context` instead */
+    export type Context = Run.Context;
+    /** @deprecated define handlers with `Run.GET(...)`, `Run.POST(...)`, etc. instead */
+    export type Handler = $.HandlerLike<Route>;
+    /** @deprecated define handlers with `Run.GET(...)` instead */
+    export type GET = $.HandlerLike<Route, "GET">;
+    /** @deprecated define handlers with `Run.HEAD(...)` instead */
+    export type HEAD = $.HandlerLike<Route, "HEAD">;
+    /** @deprecated define handlers with `Run.POST(...)` instead */
+    export type POST = $.HandlerLike<Route, "POST">;
+    /** @deprecated define handlers with `Run.PUT(...)` instead */
+    export type PUT = $.HandlerLike<Route, "PUT">;
+    /** @deprecated define handlers with `Run.DELETE(...)` instead */
+    export type DELETE = $.HandlerLike<Route, "DELETE">;
+    /** @deprecated define handlers with `Run.PATCH(...)` instead */
+    export type PATCH = $.HandlerLike<Route, "PATCH">;
+    /** @deprecated define handlers with `Run.OPTIONS(...)` instead */
+    export type OPTIONS = $.HandlerLike<Route, "OPTIONS">;
+    /** @deprecated define handlers with `Run.QUERY(...)` instead */
+    export type QUERY = $.HandlerLike<Route, "QUERY">;
+  }
+}
+
+type P331 = $.Template<
+  "P331",
+  typeof import("../src/routes/_index/newsletter/2026-february+page.marko")
+>;
+declare module "../src/routes/_index/newsletter/2026-february+page.marko" {
+  const Run: $.Namespace<P331>;
+  namespace Run {
+    type Context = $.ContextForFile<P331> & Marko.Global;
+  }
+
+  /** @deprecated use `Run` namespace instead */
+  namespace MarkoRun {
+    export {
+      NotHandled,
+      NotMatched,
+      GetPaths,
+      PostPaths,
+      GetablePath,
+      GetableHref,
+      PostablePath,
+      PostableHref,
+      Platform,
+    };
+    /** @deprecated use the `Run` namespace instead */
+    export type Route = $.Routes["/newsletter/2026-february"];
+    /** @deprecated use `Run.Context` instead */
+    export type Context = Run.Context;
+    /** @deprecated define handlers with `Run.GET(...)`, `Run.POST(...)`, etc. instead */
+    export type Handler = $.HandlerLike<Route>;
+    /** @deprecated define handlers with `Run.GET(...)` instead */
+    export type GET = $.HandlerLike<Route, "GET">;
+    /** @deprecated define handlers with `Run.HEAD(...)` instead */
+    export type HEAD = $.HandlerLike<Route, "HEAD">;
+    /** @deprecated define handlers with `Run.POST(...)` instead */
+    export type POST = $.HandlerLike<Route, "POST">;
+    /** @deprecated define handlers with `Run.PUT(...)` instead */
+    export type PUT = $.HandlerLike<Route, "PUT">;
+    /** @deprecated define handlers with `Run.DELETE(...)` instead */
+    export type DELETE = $.HandlerLike<Route, "DELETE">;
+    /** @deprecated define handlers with `Run.PATCH(...)` instead */
+    export type PATCH = $.HandlerLike<Route, "PATCH">;
+    /** @deprecated define handlers with `Run.OPTIONS(...)` instead */
+    export type OPTIONS = $.HandlerLike<Route, "OPTIONS">;
+    /** @deprecated define handlers with `Run.QUERY(...)` instead */
+    export type QUERY = $.HandlerLike<Route, "QUERY">;
+  }
+}
+
+type P332 = $.Template<
+  "P332",
+  typeof import("../src/routes/_index/newsletter/2026-january+page.marko")
+>;
+declare module "../src/routes/_index/newsletter/2026-january+page.marko" {
+  const Run: $.Namespace<P332>;
+  namespace Run {
+    type Context = $.ContextForFile<P332> & Marko.Global;
+  }
+
+  /** @deprecated use `Run` namespace instead */
+  namespace MarkoRun {
+    export {
+      NotHandled,
+      NotMatched,
+      GetPaths,
+      PostPaths,
+      GetablePath,
+      GetableHref,
+      PostablePath,
+      PostableHref,
+      Platform,
+    };
+    /** @deprecated use the `Run` namespace instead */
+    export type Route = $.Routes["/newsletter/2026-january"];
+    /** @deprecated use `Run.Context` instead */
+    export type Context = Run.Context;
+    /** @deprecated define handlers with `Run.GET(...)`, `Run.POST(...)`, etc. instead */
+    export type Handler = $.HandlerLike<Route>;
+    /** @deprecated define handlers with `Run.GET(...)` instead */
+    export type GET = $.HandlerLike<Route, "GET">;
+    /** @deprecated define handlers with `Run.HEAD(...)` instead */
+    export type HEAD = $.HandlerLike<Route, "HEAD">;
+    /** @deprecated define handlers with `Run.POST(...)` instead */
+    export type POST = $.HandlerLike<Route, "POST">;
+    /** @deprecated define handlers with `Run.PUT(...)` instead */
+    export type PUT = $.HandlerLike<Route, "PUT">;
+    /** @deprecated define handlers with `Run.DELETE(...)` instead */
+    export type DELETE = $.HandlerLike<Route, "DELETE">;
+    /** @deprecated define handlers with `Run.PATCH(...)` instead */
+    export type PATCH = $.HandlerLike<Route, "PATCH">;
+    /** @deprecated define handlers with `Run.OPTIONS(...)` instead */
+    export type OPTIONS = $.HandlerLike<Route, "OPTIONS">;
+    /** @deprecated define handlers with `Run.QUERY(...)` instead */
+    export type QUERY = $.HandlerLike<Route, "QUERY">;
+  }
+}
+
+type P333 = $.Template<
+  "P333",
+  typeof import("../src/routes/_index/newsletter/2026-july+page.marko")
+>;
+declare module "../src/routes/_index/newsletter/2026-july+page.marko" {
+  const Run: $.Namespace<P333>;
+  namespace Run {
+    type Context = $.ContextForFile<P333> & Marko.Global;
+  }
+
+  /** @deprecated use `Run` namespace instead */
+  namespace MarkoRun {
+    export {
+      NotHandled,
+      NotMatched,
+      GetPaths,
+      PostPaths,
+      GetablePath,
+      GetableHref,
+      PostablePath,
+      PostableHref,
+      Platform,
+    };
+    /** @deprecated use the `Run` namespace instead */
+    export type Route = $.Routes["/newsletter/2026-july"];
+    /** @deprecated use `Run.Context` instead */
+    export type Context = Run.Context;
+    /** @deprecated define handlers with `Run.GET(...)`, `Run.POST(...)`, etc. instead */
+    export type Handler = $.HandlerLike<Route>;
+    /** @deprecated define handlers with `Run.GET(...)` instead */
+    export type GET = $.HandlerLike<Route, "GET">;
+    /** @deprecated define handlers with `Run.HEAD(...)` instead */
+    export type HEAD = $.HandlerLike<Route, "HEAD">;
+    /** @deprecated define handlers with `Run.POST(...)` instead */
+    export type POST = $.HandlerLike<Route, "POST">;
+    /** @deprecated define handlers with `Run.PUT(...)` instead */
+    export type PUT = $.HandlerLike<Route, "PUT">;
+    /** @deprecated define handlers with `Run.DELETE(...)` instead */
+    export type DELETE = $.HandlerLike<Route, "DELETE">;
+    /** @deprecated define handlers with `Run.PATCH(...)` instead */
+    export type PATCH = $.HandlerLike<Route, "PATCH">;
+    /** @deprecated define handlers with `Run.OPTIONS(...)` instead */
+    export type OPTIONS = $.HandlerLike<Route, "OPTIONS">;
+    /** @deprecated define handlers with `Run.QUERY(...)` instead */
+    export type QUERY = $.HandlerLike<Route, "QUERY">;
+  }
+}
+
+type P334 = $.Template<
+  "P334",
+  typeof import("../src/routes/_index/newsletter/2026-june+page.marko")
+>;
+declare module "../src/routes/_index/newsletter/2026-june+page.marko" {
+  const Run: $.Namespace<P334>;
+  namespace Run {
+    type Context = $.ContextForFile<P334> & Marko.Global;
+  }
+
+  /** @deprecated use `Run` namespace instead */
+  namespace MarkoRun {
+    export {
+      NotHandled,
+      NotMatched,
+      GetPaths,
+      PostPaths,
+      GetablePath,
+      GetableHref,
+      PostablePath,
+      PostableHref,
+      Platform,
+    };
+    /** @deprecated use the `Run` namespace instead */
+    export type Route = $.Routes["/newsletter/2026-june"];
+    /** @deprecated use `Run.Context` instead */
+    export type Context = Run.Context;
+    /** @deprecated define handlers with `Run.GET(...)`, `Run.POST(...)`, etc. instead */
+    export type Handler = $.HandlerLike<Route>;
+    /** @deprecated define handlers with `Run.GET(...)` instead */
+    export type GET = $.HandlerLike<Route, "GET">;
+    /** @deprecated define handlers with `Run.HEAD(...)` instead */
+    export type HEAD = $.HandlerLike<Route, "HEAD">;
+    /** @deprecated define handlers with `Run.POST(...)` instead */
+    export type POST = $.HandlerLike<Route, "POST">;
+    /** @deprecated define handlers with `Run.PUT(...)` instead */
+    export type PUT = $.HandlerLike<Route, "PUT">;
+    /** @deprecated define handlers with `Run.DELETE(...)` instead */
+    export type DELETE = $.HandlerLike<Route, "DELETE">;
+    /** @deprecated define handlers with `Run.PATCH(...)` instead */
+    export type PATCH = $.HandlerLike<Route, "PATCH">;
+    /** @deprecated define handlers with `Run.OPTIONS(...)` instead */
+    export type OPTIONS = $.HandlerLike<Route, "OPTIONS">;
+    /** @deprecated define handlers with `Run.QUERY(...)` instead */
+    export type QUERY = $.HandlerLike<Route, "QUERY">;
+  }
+}
+
+type P335 = $.Template<
+  "P335",
+  typeof import("../src/routes/_index/newsletter/2026-march+page.marko")
+>;
+declare module "../src/routes/_index/newsletter/2026-march+page.marko" {
+  const Run: $.Namespace<P335>;
+  namespace Run {
+    type Context = $.ContextForFile<P335> & Marko.Global;
+  }
+
+  /** @deprecated use `Run` namespace instead */
+  namespace MarkoRun {
+    export {
+      NotHandled,
+      NotMatched,
+      GetPaths,
+      PostPaths,
+      GetablePath,
+      GetableHref,
+      PostablePath,
+      PostableHref,
+      Platform,
+    };
+    /** @deprecated use the `Run` namespace instead */
+    export type Route = $.Routes["/newsletter/2026-march"];
+    /** @deprecated use `Run.Context` instead */
+    export type Context = Run.Context;
+    /** @deprecated define handlers with `Run.GET(...)`, `Run.POST(...)`, etc. instead */
+    export type Handler = $.HandlerLike<Route>;
+    /** @deprecated define handlers with `Run.GET(...)` instead */
+    export type GET = $.HandlerLike<Route, "GET">;
+    /** @deprecated define handlers with `Run.HEAD(...)` instead */
+    export type HEAD = $.HandlerLike<Route, "HEAD">;
+    /** @deprecated define handlers with `Run.POST(...)` instead */
+    export type POST = $.HandlerLike<Route, "POST">;
+    /** @deprecated define handlers with `Run.PUT(...)` instead */
+    export type PUT = $.HandlerLike<Route, "PUT">;
+    /** @deprecated define handlers with `Run.DELETE(...)` instead */
+    export type DELETE = $.HandlerLike<Route, "DELETE">;
+    /** @deprecated define handlers with `Run.PATCH(...)` instead */
+    export type PATCH = $.HandlerLike<Route, "PATCH">;
+    /** @deprecated define handlers with `Run.OPTIONS(...)` instead */
+    export type OPTIONS = $.HandlerLike<Route, "OPTIONS">;
+    /** @deprecated define handlers with `Run.QUERY(...)` instead */
+    export type QUERY = $.HandlerLike<Route, "QUERY">;
+  }
+}
+
+type P336 = $.Template<
+  "P336",
+  typeof import("../src/routes/_index/newsletter/2026-may+page.marko")
+>;
+declare module "../src/routes/_index/newsletter/2026-may+page.marko" {
+  const Run: $.Namespace<P336>;
+  namespace Run {
+    type Context = $.ContextForFile<P336> & Marko.Global;
+  }
+
+  /** @deprecated use `Run` namespace instead */
+  namespace MarkoRun {
+    export {
+      NotHandled,
+      NotMatched,
+      GetPaths,
+      PostPaths,
+      GetablePath,
+      GetableHref,
+      PostablePath,
+      PostableHref,
+      Platform,
+    };
+    /** @deprecated use the `Run` namespace instead */
+    export type Route = $.Routes["/newsletter/2026-may"];
+    /** @deprecated use `Run.Context` instead */
+    export type Context = Run.Context;
+    /** @deprecated define handlers with `Run.GET(...)`, `Run.POST(...)`, etc. instead */
+    export type Handler = $.HandlerLike<Route>;
+    /** @deprecated define handlers with `Run.GET(...)` instead */
+    export type GET = $.HandlerLike<Route, "GET">;
+    /** @deprecated define handlers with `Run.HEAD(...)` instead */
+    export type HEAD = $.HandlerLike<Route, "HEAD">;
+    /** @deprecated define handlers with `Run.POST(...)` instead */
+    export type POST = $.HandlerLike<Route, "POST">;
+    /** @deprecated define handlers with `Run.PUT(...)` instead */
+    export type PUT = $.HandlerLike<Route, "PUT">;
+    /** @deprecated define handlers with `Run.DELETE(...)` instead */
+    export type DELETE = $.HandlerLike<Route, "DELETE">;
+    /** @deprecated define handlers with `Run.PATCH(...)` instead */
+    export type PATCH = $.HandlerLike<Route, "PATCH">;
+    /** @deprecated define handlers with `Run.OPTIONS(...)` instead */
+    export type OPTIONS = $.HandlerLike<Route, "OPTIONS">;
+    /** @deprecated define handlers with `Run.QUERY(...)` instead */
+    export type QUERY = $.HandlerLike<Route, "QUERY">;
+  }
+}
+
+type P337 = $.Template<
+  "P337",
+  typeof import("../src/routes/_index/newsletter/2026-november+page.marko")
+>;
+declare module "../src/routes/_index/newsletter/2026-november+page.marko" {
+  const Run: $.Namespace<P337>;
+  namespace Run {
+    type Context = $.ContextForFile<P337> & Marko.Global;
+  }
+
+  /** @deprecated use `Run` namespace instead */
+  namespace MarkoRun {
+    export {
+      NotHandled,
+      NotMatched,
+      GetPaths,
+      PostPaths,
+      GetablePath,
+      GetableHref,
+      PostablePath,
+      PostableHref,
+      Platform,
+    };
+    /** @deprecated use the `Run` namespace instead */
+    export type Route = $.Routes["/newsletter/2026-november"];
+    /** @deprecated use `Run.Context` instead */
+    export type Context = Run.Context;
+    /** @deprecated define handlers with `Run.GET(...)`, `Run.POST(...)`, etc. instead */
+    export type Handler = $.HandlerLike<Route>;
+    /** @deprecated define handlers with `Run.GET(...)` instead */
+    export type GET = $.HandlerLike<Route, "GET">;
+    /** @deprecated define handlers with `Run.HEAD(...)` instead */
+    export type HEAD = $.HandlerLike<Route, "HEAD">;
+    /** @deprecated define handlers with `Run.POST(...)` instead */
+    export type POST = $.HandlerLike<Route, "POST">;
+    /** @deprecated define handlers with `Run.PUT(...)` instead */
+    export type PUT = $.HandlerLike<Route, "PUT">;
+    /** @deprecated define handlers with `Run.DELETE(...)` instead */
+    export type DELETE = $.HandlerLike<Route, "DELETE">;
+    /** @deprecated define handlers with `Run.PATCH(...)` instead */
+    export type PATCH = $.HandlerLike<Route, "PATCH">;
+    /** @deprecated define handlers with `Run.OPTIONS(...)` instead */
+    export type OPTIONS = $.HandlerLike<Route, "OPTIONS">;
+    /** @deprecated define handlers with `Run.QUERY(...)` instead */
+    export type QUERY = $.HandlerLike<Route, "QUERY">;
+  }
+}
+
+type P338 = $.Template<
+  "P338",
+  typeof import("../src/routes/_index/newsletter/2026-october+page.marko")
+>;
+declare module "../src/routes/_index/newsletter/2026-october+page.marko" {
+  const Run: $.Namespace<P338>;
+  namespace Run {
+    type Context = $.ContextForFile<P338> & Marko.Global;
   }
 
   /** @deprecated use `Run` namespace instead */
@@ -17207,14 +17659,62 @@ declare module "../src/routes/_index/newsletter/2026-october+page.marko" {
   }
 }
 
-type P330 = $.Template<
-  "P330",
+type P339 = $.Template<
+  "P339",
+  typeof import("../src/routes/_index/newsletter/2026-september+page.marko")
+>;
+declare module "../src/routes/_index/newsletter/2026-september+page.marko" {
+  const Run: $.Namespace<P339>;
+  namespace Run {
+    type Context = $.ContextForFile<P339> & Marko.Global;
+  }
+
+  /** @deprecated use `Run` namespace instead */
+  namespace MarkoRun {
+    export {
+      NotHandled,
+      NotMatched,
+      GetPaths,
+      PostPaths,
+      GetablePath,
+      GetableHref,
+      PostablePath,
+      PostableHref,
+      Platform,
+    };
+    /** @deprecated use the `Run` namespace instead */
+    export type Route = $.Routes["/newsletter/2026-september"];
+    /** @deprecated use `Run.Context` instead */
+    export type Context = Run.Context;
+    /** @deprecated define handlers with `Run.GET(...)`, `Run.POST(...)`, etc. instead */
+    export type Handler = $.HandlerLike<Route>;
+    /** @deprecated define handlers with `Run.GET(...)` instead */
+    export type GET = $.HandlerLike<Route, "GET">;
+    /** @deprecated define handlers with `Run.HEAD(...)` instead */
+    export type HEAD = $.HandlerLike<Route, "HEAD">;
+    /** @deprecated define handlers with `Run.POST(...)` instead */
+    export type POST = $.HandlerLike<Route, "POST">;
+    /** @deprecated define handlers with `Run.PUT(...)` instead */
+    export type PUT = $.HandlerLike<Route, "PUT">;
+    /** @deprecated define handlers with `Run.DELETE(...)` instead */
+    export type DELETE = $.HandlerLike<Route, "DELETE">;
+    /** @deprecated define handlers with `Run.PATCH(...)` instead */
+    export type PATCH = $.HandlerLike<Route, "PATCH">;
+    /** @deprecated define handlers with `Run.OPTIONS(...)` instead */
+    export type OPTIONS = $.HandlerLike<Route, "OPTIONS">;
+    /** @deprecated define handlers with `Run.QUERY(...)` instead */
+    export type QUERY = $.HandlerLike<Route, "QUERY">;
+  }
+}
+
+type P340 = $.Template<
+  "P340",
   typeof import("../src/routes/_index/poc/+page.marko")
 >;
 declare module "../src/routes/_index/poc/+page.marko" {
-  const Run: $.Namespace<P330>;
+  const Run: $.Namespace<P340>;
   namespace Run {
-    type Context = $.ContextForFile<P330> & Marko.Global;
+    type Context = $.ContextForFile<P340> & Marko.Global;
   }
 
   /** @deprecated use `Run` namespace instead */
@@ -17255,14 +17755,14 @@ declare module "../src/routes/_index/poc/+page.marko" {
   }
 }
 
-type P331 = $.Template<
-  "P331",
+type P341 = $.Template<
+  "P341",
   typeof import("../src/routes/_index/poc/chat-dialog+page.marko")
 >;
 declare module "../src/routes/_index/poc/chat-dialog+page.marko" {
-  const Run: $.Namespace<P331>;
+  const Run: $.Namespace<P341>;
   namespace Run {
-    type Context = $.ContextForFile<P331> & Marko.Global;
+    type Context = $.ContextForFile<P341> & Marko.Global;
   }
 
   /** @deprecated use `Run` namespace instead */
@@ -17303,14 +17803,14 @@ declare module "../src/routes/_index/poc/chat-dialog+page.marko" {
   }
 }
 
-type P332 = $.Template<
-  "P332",
+type P342 = $.Template<
+  "P342",
   typeof import("../src/routes/_index/poc/listbox-comparison+page.marko")
 >;
 declare module "../src/routes/_index/poc/listbox-comparison+page.marko" {
-  const Run: $.Namespace<P332>;
+  const Run: $.Namespace<P342>;
   namespace Run {
-    type Context = $.ContextForFile<P332> & Marko.Global;
+    type Context = $.ContextForFile<P342> & Marko.Global;
   }
 
   /** @deprecated use `Run` namespace instead */
@@ -17351,14 +17851,14 @@ declare module "../src/routes/_index/poc/listbox-comparison+page.marko" {
   }
 }
 
-type P333 = $.Template<
-  "P333",
+type P343 = $.Template<
+  "P343",
   typeof import("../src/routes/guide-examples/page-grid-blog-stretchy-nested/+page.marko")
 >;
 declare module "../src/routes/guide-examples/page-grid-blog-stretchy-nested/+page.marko" {
-  const Run: $.Namespace<P333>;
+  const Run: $.Namespace<P343>;
   namespace Run {
-    type Context = $.ContextForFile<P333> & Marko.Global;
+    type Context = $.ContextForFile<P343> & Marko.Global;
   }
 
   /** @deprecated use `Run` namespace instead */
@@ -17400,14 +17900,14 @@ declare module "../src/routes/guide-examples/page-grid-blog-stretchy-nested/+pag
   }
 }
 
-type P334 = $.Template<
-  "P334",
+type P344 = $.Template<
+  "P344",
   typeof import("../src/routes/guide-examples/page-grid-blog-stretchy-subgrid/+page.marko")
 >;
 declare module "../src/routes/guide-examples/page-grid-blog-stretchy-subgrid/+page.marko" {
-  const Run: $.Namespace<P334>;
+  const Run: $.Namespace<P344>;
   namespace Run {
-    type Context = $.ContextForFile<P334> & Marko.Global;
+    type Context = $.ContextForFile<P344> & Marko.Global;
   }
 
   /** @deprecated use `Run` namespace instead */
@@ -17449,14 +17949,14 @@ declare module "../src/routes/guide-examples/page-grid-blog-stretchy-subgrid/+pa
   }
 }
 
-type P335 = $.Template<
-  "P335",
+type P345 = $.Template<
+  "P345",
   typeof import("../src/routes/guide-examples/page-grid-pricing/+page.marko")
 >;
 declare module "../src/routes/guide-examples/page-grid-pricing/+page.marko" {
-  const Run: $.Namespace<P335>;
+  const Run: $.Namespace<P345>;
   namespace Run {
-    type Context = $.ContextForFile<P335> & Marko.Global;
+    type Context = $.ContextForFile<P345> & Marko.Global;
   }
 
   /** @deprecated use `Run` namespace instead */
@@ -17497,14 +17997,14 @@ declare module "../src/routes/guide-examples/page-grid-pricing/+page.marko" {
   }
 }
 
-type P336 = $.Template<
-  "P336",
+type P346 = $.Template<
+  "P346",
   typeof import("../src/routes/guide-examples/skeleton-examples/buffered/example-1/+page.marko")
 >;
 declare module "../src/routes/guide-examples/skeleton-examples/buffered/example-1/+page.marko" {
-  const Run: $.Namespace<P336>;
+  const Run: $.Namespace<P346>;
   namespace Run {
-    type Context = $.ContextForFile<P336> & Marko.Global;
+    type Context = $.ContextForFile<P346> & Marko.Global;
   }
 
   /** @deprecated use `Run` namespace instead */
@@ -17546,14 +18046,14 @@ declare module "../src/routes/guide-examples/skeleton-examples/buffered/example-
   }
 }
 
-type P337 = $.Template<
-  "P337",
+type P347 = $.Template<
+  "P347",
   typeof import("../src/routes/guide-examples/skeleton-examples/csr/example-1/+page.marko")
 >;
 declare module "../src/routes/guide-examples/skeleton-examples/csr/example-1/+page.marko" {
-  const Run: $.Namespace<P337>;
+  const Run: $.Namespace<P347>;
   namespace Run {
-    type Context = $.ContextForFile<P337> & Marko.Global;
+    type Context = $.ContextForFile<P347> & Marko.Global;
   }
 
   /** @deprecated use `Run` namespace instead */
@@ -17595,14 +18095,14 @@ declare module "../src/routes/guide-examples/skeleton-examples/csr/example-1/+pa
   }
 }
 
-type P338 = $.Template<
-  "P338",
+type P348 = $.Template<
+  "P348",
   typeof import("../src/routes/guide-examples/skeleton-examples/csr/example-2/+page.marko")
 >;
 declare module "../src/routes/guide-examples/skeleton-examples/csr/example-2/+page.marko" {
-  const Run: $.Namespace<P338>;
+  const Run: $.Namespace<P348>;
   namespace Run {
-    type Context = $.ContextForFile<P338> & Marko.Global;
+    type Context = $.ContextForFile<P348> & Marko.Global;
   }
 
   /** @deprecated use `Run` namespace instead */
@@ -17644,14 +18144,14 @@ declare module "../src/routes/guide-examples/skeleton-examples/csr/example-2/+pa
   }
 }
 
-type P339 = $.Template<
-  "P339",
+type P349 = $.Template<
+  "P349",
   typeof import("../src/routes/guide-examples/skeleton-examples/csr/example-3/+page.marko")
 >;
 declare module "../src/routes/guide-examples/skeleton-examples/csr/example-3/+page.marko" {
-  const Run: $.Namespace<P339>;
+  const Run: $.Namespace<P349>;
   namespace Run {
-    type Context = $.ContextForFile<P339> & Marko.Global;
+    type Context = $.ContextForFile<P349> & Marko.Global;
   }
 
   /** @deprecated use `Run` namespace instead */
@@ -17693,14 +18193,14 @@ declare module "../src/routes/guide-examples/skeleton-examples/csr/example-3/+pa
   }
 }
 
-type P340 = $.Template<
-  "P340",
+type P350 = $.Template<
+  "P350",
   typeof import("../src/routes/guide-examples/skeleton-examples/csr/example-4/+page.marko")
 >;
 declare module "../src/routes/guide-examples/skeleton-examples/csr/example-4/+page.marko" {
-  const Run: $.Namespace<P340>;
+  const Run: $.Namespace<P350>;
   namespace Run {
-    type Context = $.ContextForFile<P340> & Marko.Global;
+    type Context = $.ContextForFile<P350> & Marko.Global;
   }
 
   /** @deprecated use `Run` namespace instead */
@@ -17742,14 +18242,14 @@ declare module "../src/routes/guide-examples/skeleton-examples/csr/example-4/+pa
   }
 }
 
-type P341 = $.Template<
-  "P341",
+type P351 = $.Template<
+  "P351",
   typeof import("../src/routes/guide-examples/skeleton-examples/in-order/example-1a/+page.marko")
 >;
 declare module "../src/routes/guide-examples/skeleton-examples/in-order/example-1a/+page.marko" {
-  const Run: $.Namespace<P341>;
+  const Run: $.Namespace<P351>;
   namespace Run {
-    type Context = $.ContextForFile<P341> & Marko.Global;
+    type Context = $.ContextForFile<P351> & Marko.Global;
   }
 
   /** @deprecated use `Run` namespace instead */
@@ -17791,14 +18291,14 @@ declare module "../src/routes/guide-examples/skeleton-examples/in-order/example-
   }
 }
 
-type P342 = $.Template<
-  "P342",
+type P352 = $.Template<
+  "P352",
   typeof import("../src/routes/guide-examples/skeleton-examples/in-order/example-1b/+page.marko")
 >;
 declare module "../src/routes/guide-examples/skeleton-examples/in-order/example-1b/+page.marko" {
-  const Run: $.Namespace<P342>;
+  const Run: $.Namespace<P352>;
   namespace Run {
-    type Context = $.ContextForFile<P342> & Marko.Global;
+    type Context = $.ContextForFile<P352> & Marko.Global;
   }
 
   /** @deprecated use `Run` namespace instead */
@@ -17840,14 +18340,14 @@ declare module "../src/routes/guide-examples/skeleton-examples/in-order/example-
   }
 }
 
-type P343 = $.Template<
-  "P343",
+type P353 = $.Template<
+  "P353",
   typeof import("../src/routes/guide-examples/skeleton-examples/in-order/example-2a/+page.marko")
 >;
 declare module "../src/routes/guide-examples/skeleton-examples/in-order/example-2a/+page.marko" {
-  const Run: $.Namespace<P343>;
+  const Run: $.Namespace<P353>;
   namespace Run {
-    type Context = $.ContextForFile<P343> & Marko.Global;
+    type Context = $.ContextForFile<P353> & Marko.Global;
   }
 
   /** @deprecated use `Run` namespace instead */
@@ -17889,14 +18389,14 @@ declare module "../src/routes/guide-examples/skeleton-examples/in-order/example-
   }
 }
 
-type P344 = $.Template<
-  "P344",
+type P354 = $.Template<
+  "P354",
   typeof import("../src/routes/guide-examples/skeleton-examples/in-order/example-2b/+page.marko")
 >;
 declare module "../src/routes/guide-examples/skeleton-examples/in-order/example-2b/+page.marko" {
-  const Run: $.Namespace<P344>;
+  const Run: $.Namespace<P354>;
   namespace Run {
-    type Context = $.ContextForFile<P344> & Marko.Global;
+    type Context = $.ContextForFile<P354> & Marko.Global;
   }
 
   /** @deprecated use `Run` namespace instead */
@@ -17938,14 +18438,14 @@ declare module "../src/routes/guide-examples/skeleton-examples/in-order/example-
   }
 }
 
-type P345 = $.Template<
-  "P345",
+type P355 = $.Template<
+  "P355",
   typeof import("../src/routes/guide-examples/skeleton-examples/out-of-order/example-1/+page.marko")
 >;
 declare module "../src/routes/guide-examples/skeleton-examples/out-of-order/example-1/+page.marko" {
-  const Run: $.Namespace<P345>;
+  const Run: $.Namespace<P355>;
   namespace Run {
-    type Context = $.ContextForFile<P345> & Marko.Global;
+    type Context = $.ContextForFile<P355> & Marko.Global;
   }
 
   /** @deprecated use `Run` namespace instead */
@@ -17987,14 +18487,14 @@ declare module "../src/routes/guide-examples/skeleton-examples/out-of-order/exam
   }
 }
 
-type P346 = $.Template<
-  "P346",
+type P356 = $.Template<
+  "P356",
   typeof import("../src/routes/guide-examples/skeleton-examples/out-of-order/example-2/+page.marko")
 >;
 declare module "../src/routes/guide-examples/skeleton-examples/out-of-order/example-2/+page.marko" {
-  const Run: $.Namespace<P346>;
+  const Run: $.Namespace<P356>;
   namespace Run {
-    type Context = $.ContextForFile<P346> & Marko.Global;
+    type Context = $.ContextForFile<P356> & Marko.Global;
   }
 
   /** @deprecated use `Run` namespace instead */
@@ -18036,14 +18536,14 @@ declare module "../src/routes/guide-examples/skeleton-examples/out-of-order/exam
   }
 }
 
-type P347 = $.Template<
-  "P347",
+type P357 = $.Template<
+  "P357",
   typeof import("../src/routes/guide-examples/skeleton-examples/out-of-order/example-3/+page.marko")
 >;
 declare module "../src/routes/guide-examples/skeleton-examples/out-of-order/example-3/+page.marko" {
-  const Run: $.Namespace<P347>;
+  const Run: $.Namespace<P357>;
   namespace Run {
-    type Context = $.ContextForFile<P347> & Marko.Global;
+    type Context = $.ContextForFile<P357> & Marko.Global;
   }
 
   /** @deprecated use `Run` namespace instead */
@@ -18085,14 +18585,14 @@ declare module "../src/routes/guide-examples/skeleton-examples/out-of-order/exam
   }
 }
 
-type P348 = $.Template<
-  "P348",
+type P358 = $.Template<
+  "P358",
   typeof import("../src/routes/guide-examples/skeleton-examples/out-of-order/example-4/+page.marko")
 >;
 declare module "../src/routes/guide-examples/skeleton-examples/out-of-order/example-4/+page.marko" {
-  const Run: $.Namespace<P348>;
+  const Run: $.Namespace<P358>;
   namespace Run {
-    type Context = $.ContextForFile<P348> & Marko.Global;
+    type Context = $.ContextForFile<P358> & Marko.Global;
   }
 
   /** @deprecated use `Run` namespace instead */
@@ -19486,81 +19986,121 @@ type D328 = $.Meta<
 >;
 type D329 = $.Meta<
   "D329",
-  typeof import("../src/routes/_index/newsletter/2026-october+meta.json")
+  typeof import("../src/routes/_index/newsletter/2026-april+meta.json")
 >;
 type D330 = $.Meta<
   "D330",
-  typeof import("../src/routes/_index/poc/+meta.json")
+  typeof import("../src/routes/_index/newsletter/2026-august+meta.json")
 >;
 type D331 = $.Meta<
   "D331",
-  typeof import("../src/routes/_index/poc/chat-dialog+meta.json")
+  typeof import("../src/routes/_index/newsletter/2026-february+meta.json")
 >;
 type D332 = $.Meta<
   "D332",
-  typeof import("../src/routes/_index/poc/listbox-comparison+meta.json")
+  typeof import("../src/routes/_index/newsletter/2026-january+meta.json")
 >;
 type D333 = $.Meta<
   "D333",
-  typeof import("../src/routes/guide-examples/page-grid-blog-stretchy-nested/+meta.json")
+  typeof import("../src/routes/_index/newsletter/2026-july+meta.json")
 >;
 type D334 = $.Meta<
   "D334",
-  typeof import("../src/routes/guide-examples/page-grid-blog-stretchy-subgrid/+meta.json")
+  typeof import("../src/routes/_index/newsletter/2026-june+meta.json")
 >;
 type D335 = $.Meta<
   "D335",
-  typeof import("../src/routes/guide-examples/page-grid-pricing/+meta.json")
+  typeof import("../src/routes/_index/newsletter/2026-march+meta.json")
 >;
 type D336 = $.Meta<
   "D336",
-  typeof import("../src/routes/guide-examples/skeleton-examples/buffered/example-1/+meta.json")
+  typeof import("../src/routes/_index/newsletter/2026-may+meta.json")
 >;
 type D337 = $.Meta<
   "D337",
-  typeof import("../src/routes/guide-examples/skeleton-examples/csr/example-1/+meta.json")
+  typeof import("../src/routes/_index/newsletter/2026-november+meta.json")
 >;
 type D338 = $.Meta<
   "D338",
-  typeof import("../src/routes/guide-examples/skeleton-examples/csr/example-2/+meta.json")
+  typeof import("../src/routes/_index/newsletter/2026-october+meta.json")
 >;
 type D339 = $.Meta<
   "D339",
-  typeof import("../src/routes/guide-examples/skeleton-examples/csr/example-3/+meta.json")
+  typeof import("../src/routes/_index/newsletter/2026-september+meta.json")
 >;
 type D340 = $.Meta<
   "D340",
-  typeof import("../src/routes/guide-examples/skeleton-examples/csr/example-4/+meta.json")
+  typeof import("../src/routes/_index/poc/+meta.json")
 >;
 type D341 = $.Meta<
   "D341",
-  typeof import("../src/routes/guide-examples/skeleton-examples/in-order/example-1a/+meta.json")
+  typeof import("../src/routes/_index/poc/chat-dialog+meta.json")
 >;
 type D342 = $.Meta<
   "D342",
-  typeof import("../src/routes/guide-examples/skeleton-examples/in-order/example-1b/+meta.json")
+  typeof import("../src/routes/_index/poc/listbox-comparison+meta.json")
 >;
 type D343 = $.Meta<
   "D343",
-  typeof import("../src/routes/guide-examples/skeleton-examples/in-order/example-2a/+meta.json")
+  typeof import("../src/routes/guide-examples/page-grid-blog-stretchy-nested/+meta.json")
 >;
 type D344 = $.Meta<
   "D344",
-  typeof import("../src/routes/guide-examples/skeleton-examples/in-order/example-2b/+meta.json")
+  typeof import("../src/routes/guide-examples/page-grid-blog-stretchy-subgrid/+meta.json")
 >;
 type D345 = $.Meta<
   "D345",
-  typeof import("../src/routes/guide-examples/skeleton-examples/out-of-order/example-1/+meta.json")
+  typeof import("../src/routes/guide-examples/page-grid-pricing/+meta.json")
 >;
 type D346 = $.Meta<
   "D346",
-  typeof import("../src/routes/guide-examples/skeleton-examples/out-of-order/example-2/+meta.json")
+  typeof import("../src/routes/guide-examples/skeleton-examples/buffered/example-1/+meta.json")
 >;
 type D347 = $.Meta<
   "D347",
-  typeof import("../src/routes/guide-examples/skeleton-examples/out-of-order/example-3/+meta.json")
+  typeof import("../src/routes/guide-examples/skeleton-examples/csr/example-1/+meta.json")
 >;
 type D348 = $.Meta<
   "D348",
+  typeof import("../src/routes/guide-examples/skeleton-examples/csr/example-2/+meta.json")
+>;
+type D349 = $.Meta<
+  "D349",
+  typeof import("../src/routes/guide-examples/skeleton-examples/csr/example-3/+meta.json")
+>;
+type D350 = $.Meta<
+  "D350",
+  typeof import("../src/routes/guide-examples/skeleton-examples/csr/example-4/+meta.json")
+>;
+type D351 = $.Meta<
+  "D351",
+  typeof import("../src/routes/guide-examples/skeleton-examples/in-order/example-1a/+meta.json")
+>;
+type D352 = $.Meta<
+  "D352",
+  typeof import("../src/routes/guide-examples/skeleton-examples/in-order/example-1b/+meta.json")
+>;
+type D353 = $.Meta<
+  "D353",
+  typeof import("../src/routes/guide-examples/skeleton-examples/in-order/example-2a/+meta.json")
+>;
+type D354 = $.Meta<
+  "D354",
+  typeof import("../src/routes/guide-examples/skeleton-examples/in-order/example-2b/+meta.json")
+>;
+type D355 = $.Meta<
+  "D355",
+  typeof import("../src/routes/guide-examples/skeleton-examples/out-of-order/example-1/+meta.json")
+>;
+type D356 = $.Meta<
+  "D356",
+  typeof import("../src/routes/guide-examples/skeleton-examples/out-of-order/example-2/+meta.json")
+>;
+type D357 = $.Meta<
+  "D357",
+  typeof import("../src/routes/guide-examples/skeleton-examples/out-of-order/example-3/+meta.json")
+>;
+type D358 = $.Meta<
+  "D358",
   typeof import("../src/routes/guide-examples/skeleton-examples/out-of-order/example-4/+meta.json")
 >;
