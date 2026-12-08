@@ -106,10 +106,19 @@ exports[`accordion > given the accordion in the default state > then it matches 
           <span
             hidden
             style="
+              --chevron-bounce-progress: 0;
               animation-duration: 0ms;
               display: inline-flex;
               transition-delay: 0ms;
-              transition-duration: 0ms
+              transition-duration: 0ms;
+              transition: --chevron-bounce-progress var(--motion-duration-medium-1)
+                          cubic-bezier(0.675, 0.825, 0.1, 0.225),
+                      transform 0s calc(0.4 * var(--motion-duration-medium-1));
+              translate: 0
+                      calc(
+                          4px * sin(180deg * var(--chevron-bounce-progress)) *
+                              sin(180deg * var(--chevron-bounce-progress))
+                      )
             "
           >
             <style>@scope{:scope{
@@ -263,10 +272,19 @@ exports[`accordion > given the accordion in the default state > then it matches 
           <span
             hidden
             style="
+              --chevron-bounce-progress: 0;
               animation-duration: 0ms;
               display: inline-flex;
               transition-delay: 0ms;
-              transition-duration: 0ms
+              transition-duration: 0ms;
+              transition: --chevron-bounce-progress var(--motion-duration-medium-1)
+                          cubic-bezier(0.675, 0.825, 0.1, 0.225),
+                      transform 0s calc(0.4 * var(--motion-duration-medium-1));
+              translate: 0
+                      calc(
+                          4px * sin(180deg * var(--chevron-bounce-progress)) *
+                              sin(180deg * var(--chevron-bounce-progress))
+                      )
             "
           >
             <style>@scope{:scope{
@@ -419,10 +437,19 @@ exports[`accordion > given the accordion in the default state > then it matches 
           <span
             hidden
             style="
+              --chevron-bounce-progress: 0;
               animation-duration: 0ms;
               display: inline-flex;
               transition-delay: 0ms;
-              transition-duration: 0ms
+              transition-duration: 0ms;
+              transition: --chevron-bounce-progress var(--motion-duration-medium-1)
+                          cubic-bezier(0.675, 0.825, 0.1, 0.225),
+                      transform 0s calc(0.4 * var(--motion-duration-medium-1));
+              translate: 0
+                      calc(
+                          4px * sin(180deg * var(--chevron-bounce-progress)) *
+                              sin(180deg * var(--chevron-bounce-progress))
+                      )
             "
           >
             <style>@scope{:scope{
@@ -528,44 +555,27 @@ exports[`accordion > given the accordion in the default state > when first secti
                bottom: 0px;
                content: "";
                left: 0px;
-@@ -105,6 +108,7 @@
+@@ -103,9 +106,10 @@
+           <span
+             hidden
              style="
+-               --chevron-bounce-progress: 0;
++               --chevron-bounce-progress: 1;
                animation-duration: 0ms;
                display: inline-flex;
 +               transform: rotate(180deg);
                transition-delay: 0ms;
-               transition-duration: 0ms
-             "
-@@ -114,8 +118,10 @@
-             }}</style>
+               transition-duration: 0ms;
+               transition: --chevron-bounce-progress var(--motion-duration-medium-1)
+@@ -124,7 +128,7 @@
              <svg style="
                animation-duration: 0ms;
-+               animation: chevron-bounce-open var(--motion-duration-medium-1)
-+                       var(--motion-easing-standard) var(--motion-duration-short-1);
                display: inline-block;
 -               fill: var(--color-foreground-secondary);
 +               fill: currentcolor;
                height: 16px;
                pointer-events: none;
                stroke-width: 0;
-@@ -271,6 +277,8 @@
-             }}</style>
-             <svg style="
-               animation-duration: 0ms;
-+               animation: chevron-bounce-close var(--motion-duration-medium-1)
-+                       var(--motion-easing-standard);
-               display: inline-block;
-               fill: var(--color-foreground-secondary);
-               height: 16px;
-@@ -427,6 +435,8 @@
-             }}</style>
-             <svg style="
-               animation-duration: 0ms;
-+               animation: chevron-bounce-close var(--motion-duration-medium-1)
-+                       var(--motion-easing-standard);
-               display: inline-block;
-               fill: var(--color-foreground-secondary);
-               height: 16px;
 "
 `;
 
@@ -579,33 +589,6 @@ exports[`accordion > given the accordion in the default state > when first secti
                bottom: 0px;
                content: "";
                left: 0px;
-@@ -114,6 +114,8 @@
-             }}</style>
-             <svg style="
-               animation-duration: 0ms;
-+               animation: chevron-bounce-close var(--motion-duration-medium-1)
-+                       var(--motion-easing-standard);
-               display: inline-block;
-               fill: var(--color-foreground-secondary);
-               height: 16px;
-@@ -271,6 +273,8 @@
-             }}</style>
-             <svg style="
-               animation-duration: 0ms;
-+               animation: chevron-bounce-close var(--motion-duration-medium-1)
-+                       var(--motion-easing-standard);
-               display: inline-block;
-               fill: var(--color-foreground-secondary);
-               height: 16px;
-@@ -427,6 +431,8 @@
-             }}</style>
-             <svg style="
-               animation-duration: 0ms;
-+               animation: chevron-bounce-close var(--motion-duration-medium-1)
-+                       var(--motion-easing-standard);
-               display: inline-block;
-               fill: var(--color-foreground-secondary);
-               height: 16px;
 "
 `;
 
@@ -648,44 +631,27 @@ exports[`accordion > given the accordion with autocollapse enabled > when first 
                bottom: 0px;
                content: "";
                left: 0px;
-@@ -105,6 +108,7 @@
+@@ -103,9 +106,10 @@
+           <span
+             hidden
              style="
+-               --chevron-bounce-progress: 0;
++               --chevron-bounce-progress: 1;
                animation-duration: 0ms;
                display: inline-flex;
 +               transform: rotate(180deg);
                transition-delay: 0ms;
-               transition-duration: 0ms
-             "
-@@ -114,8 +118,10 @@
-             }}</style>
+               transition-duration: 0ms;
+               transition: --chevron-bounce-progress var(--motion-duration-medium-1)
+@@ -124,7 +128,7 @@
              <svg style="
                animation-duration: 0ms;
-+               animation: chevron-bounce-open var(--motion-duration-medium-1)
-+                       var(--motion-easing-standard) var(--motion-duration-short-1);
                display: inline-block;
 -               fill: var(--color-foreground-secondary);
 +               fill: currentcolor;
                height: 16px;
                pointer-events: none;
                stroke-width: 0;
-@@ -271,6 +277,8 @@
-             }}</style>
-             <svg style="
-               animation-duration: 0ms;
-+               animation: chevron-bounce-close var(--motion-duration-medium-1)
-+                       var(--motion-easing-standard);
-               display: inline-block;
-               fill: var(--color-foreground-secondary);
-               height: 16px;
-@@ -427,6 +435,8 @@
-             }}</style>
-             <svg style="
-               animation-duration: 0ms;
-+               animation: chevron-bounce-close var(--motion-duration-medium-1)
-+                       var(--motion-easing-standard);
-               display: inline-block;
-               fill: var(--color-foreground-secondary);
-               height: 16px;
 "
 `;
 
@@ -699,16 +665,7 @@ exports[`accordion > given the accordion with autocollapse enabled > when first 
                bottom: 0px;
                content: "";
                left: 0px;
-@@ -114,6 +114,8 @@
-             }}</style>
-             <svg style="
-               animation-duration: 0ms;
-+               animation: chevron-bounce-close var(--motion-duration-medium-1)
-+                       var(--motion-easing-standard);
-               display: inline-block;
-               fill: var(--color-foreground-secondary);
-               height: 16px;
-@@ -178,17 +180,20 @@
+@@ -187,17 +187,20 @@
        <style>@scope{:scope{
          &::marker {font-size: 0px}
        }}</style>
@@ -737,34 +694,26 @@ exports[`accordion > given the accordion with autocollapse enabled > when first 
              overflow-x: clip;
              overflow-y: clip;
              transition-delay: 0ms;
-@@ -262,6 +267,7 @@
+@@ -269,9 +272,10 @@
+           <span
+             hidden
              style="
+-               --chevron-bounce-progress: 0;
++               --chevron-bounce-progress: 1;
                animation-duration: 0ms;
                display: inline-flex;
 +               transform: rotate(180deg);
                transition-delay: 0ms;
-               transition-duration: 0ms
-             "
-@@ -271,8 +277,10 @@
-             }}</style>
+               transition-duration: 0ms;
+               transition: --chevron-bounce-progress var(--motion-duration-medium-1)
+@@ -290,7 +294,7 @@
              <svg style="
                animation-duration: 0ms;
-+               animation: chevron-bounce-open var(--motion-duration-medium-1)
-+                       var(--motion-easing-standard) var(--motion-duration-short-1);
                display: inline-block;
 -               fill: var(--color-foreground-secondary);
 +               fill: currentcolor;
                height: 16px;
                pointer-events: none;
                stroke-width: 0;
-@@ -427,6 +435,8 @@
-             }}</style>
-             <svg style="
-               animation-duration: 0ms;
-+               animation: chevron-bounce-close var(--motion-duration-medium-1)
-+                       var(--motion-easing-standard);
-               display: inline-block;
-               fill: var(--color-foreground-secondary);
-               height: 16px;
 "
 `;

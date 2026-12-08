@@ -1,5 +1,29 @@
 # eBayUI-Core Changelog
 
+## 16.21.0
+
+### Minor Changes
+
+- [#1150](https://github.com/eBay/evo-web/pull/1150) [`1126475`](https://github.com/eBay/evo-web/commit/11264751c561dfd6d2fbfcec15f0a6e929e46df2) Thanks [@LuLaValva](https://github.com/LuLaValva)! - number-input: render `<input type="text" inputmode="numeric" role="spinbutton">` with `aria-valuenow`/`aria-valuemin`/`aria-valuemax` instead of `type="number"` with `min`/`max`, so typed characters that aren't part of a whole number (such as a trailing period) are dropped. ArrowUp/ArrowDown still step the value. The input's DOM `value` is unchanged, but code that selects `input[type="number"]` or relies on native `min`/`max` validation needs updating.
+
+- [#1118](https://github.com/eBay/evo-web/pull/1118) [`72c0e06`](https://github.com/eBay/evo-web/commit/72c0e069c903189032df6b59cf774d353bc09da8) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Each component's types ship as `index.d.marko.ts` beside its template, in place of `index.d.marko`. A project type checking against them needs `@marko/language-tools` 2.9 or later (`@marko/type-check` 3.3 or later, or a current Marko VS Code extension); `@evo-web/marko`'s generic components (eg `evo-listbox-button`) also need marko 6.5 or later. The `marko` peer range rises to `^5.43.0` for `@ebay/ebayui-core` and `^5.43.0 || ^6.5.0` for `@evo-web/marko`, the first versions whose types these declarations name.
+
+### Patch Changes
+
+- [#1139](https://github.com/eBay/evo-web/pull/1139) [`4cf3f23`](https://github.com/eBay/evo-web/commit/4cf3f234002b1538a16ce34d7d5bb312072a3b79) Thanks [@LuLaValva](https://github.com/LuLaValva)! - Fix `@html-attributes` typo in the ebay-filter-menu and ebay-filter-menu-button tag definitions.
+
+- [#1163](https://github.com/eBay/evo-web/pull/1163) [`8504dfd`](https://github.com/eBay/evo-web/commit/8504dfd9eed90eb8ed052af330d3dbc421bacc08) Thanks [@HenriqueLimas](https://github.com/HenriqueLimas)! - list: render the separator as `<li><hr></li>` instead of a bare `hr` inside the `ul`, which was invalid HTML and failed the axe `list` rule.
+
+- [#1118](https://github.com/eBay/evo-web/pull/1118) [`72c0e06`](https://github.com/eBay/evo-web/commit/72c0e069c903189032df6b59cf774d353bc09da8) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - fix(ebay-menu-button): type `@item` as the `ebay-menu` item it is passed to, so `badgeAriaLabel` is accepted.
+  
+  fix(ebay-combobox): type `@option` with the HTML attributes it renders on the option (eg `data-*`), except `role`, `tabindex` and `aria-selected`, which the combobox sets.
+  
+  fix(ebay-list): type `@item` with button and link attributes (eg `href` with `as="a"`), which it renders on its element.
+  
+  fix(ebay-filter-menu,ebay-filter-menu-button): type `footer` as the `<@footer>` attribute tag it is written as.
+  
+  fix(ebay-icon,ebay-checkbox,ebay-radio,ebay-tri-state-checkbox,ebay-spark-line): stop rendering obsolete SVG attributes: `focusable="false"` on icons (only Internet Explorer and legacy Edge read it, and neither is supported) and `version="1.1"` on the spark line (removed in SVG 2).
+
 ## 16.20.0
 
 ### Minor Changes

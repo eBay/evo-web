@@ -5,6 +5,7 @@ static const pages = [
   "poc",
   "newsletter",
 ];
+import { newsletters } from "../data/newsletters";
 import { components, urls } from "../data";
 export interface Input {
   page?: string;
@@ -40,9 +41,11 @@ export interface Input {
               <a11y-docs-list/>
             </else>
             <else if=input.page === "newsletter">
-              <li>
-                <a href=`${urls.newsletter}/2026-october`>October 2026</a>
-              </li>
+              <for|issue| of=newsletters>
+                <li>
+                  <a href=`${urls.newsletter}/${issue.slug}`>${issue.label}</a>
+                </li>
+              </for>
             </else>
             <else if=input.page === "guides">
               <li>
