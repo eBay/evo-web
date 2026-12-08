@@ -47,7 +47,7 @@ export default {
     a11yPendingText: {
       type: "string",
       description:
-        "Localized aria label for the pending state. Setting it shows the progress spinner.",
+        "Localized aria label for the pending state. Setting it shows the progress spinner, and the button ignores clicks.",
       control: "text",
     },
     disabled: {
