@@ -1,4 +1,5 @@
 import type { Input as ListboxInput } from "<evo-listbox>";
+import type { Input as ButtonInput } from "<evo-button>";
 export interface Input<Index extends number | string> extends Marko.HTML.Div {
   selected?: ListboxInput<Index>["selected"];
   selectedChange?: ListboxInput<Index>["selectedChange"];
@@ -13,7 +14,7 @@ export interface Input<Index extends number | string> extends Marko.HTML.Div {
   truncate?: boolean;
   fluid?: boolean;
   detachPopover?: boolean;
-  borderless?: boolean;
+  emphasis?: Extract<ButtonInput["emphasis"], "borderless">;
   floatingLabel?: string;
   disabled?: boolean;
   buttonName?: string;
@@ -37,7 +38,7 @@ export interface Input<Index extends number | string> extends Marko.HTML.Div {
   selectedChange,
   open: inputOpen,
   openChange,
-  borderless,
+  emphasis,
   disabled,
   fluid,
   invalid,
@@ -114,7 +115,7 @@ export interface Input<Index extends number | string> extends Marko.HTML.Div {
     class=[
       "listbox-button__control",
       "btn",
-      borderless ? "btn--borderless" : "btn--form",
+      emphasis === "borderless" ? "btn--borderless" : "btn--form",
       truncate && "btn--truncated",
       floatingLabel && "btn--floating-label",
     ]

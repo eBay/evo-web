@@ -22,11 +22,11 @@ export default {
       control: "inline-radio",
       description: "The size of the button",
     },
-    borderless: {
-      type: "boolean",
-      description: "Removes the border",
-      control: "boolean",
-      table: { defaultValue: { summary: "false" } },
+    emphasis: {
+      type: "string",
+      options: ["borderless"],
+      control: "inline-radio",
+      description: "Set to `borderless` to remove the border",
     },
     truncate: {
       type: "boolean",

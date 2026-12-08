@@ -121,10 +121,11 @@ export default {
         "Detaches the overlay from its container so a scrolling or `overflow: hidden` ancestor can't clip it. The overlay then repositions as the page scrolls instead of moving with its container.",
       table: { defaultValue: { summary: "false" } },
     },
-    borderless: {
-      type: "boolean",
-      control: "boolean",
-      description: "Removes button borders.",
+    emphasis: {
+      type: "string",
+      options: ["borderless"],
+      control: "inline-radio",
+      description: "Set to `borderless` to remove the border",
     },
     floatingLabel: {
       type: "string",

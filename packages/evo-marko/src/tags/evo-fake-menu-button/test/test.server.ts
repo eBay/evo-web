@@ -28,7 +28,7 @@ describe("evo-fake-menu-button SSR", () => {
   });
 
   it("renders borderless form variant", async () => {
-    await snapshotHTML(Default, { variant: "form", borderless: true });
+    await snapshotHTML(Default, { variant: "form", emphasis: "borderless" });
   });
 
   it("renders with size=small", async () => {

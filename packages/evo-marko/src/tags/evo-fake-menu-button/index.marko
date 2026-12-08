@@ -7,7 +7,6 @@ export interface Input extends Marko.HTML.Span {
   openChange?: (open: boolean) => void;
   collapseOnSelect?: boolean;
   variant?: "form" | "button" | "icon";
-  borderless?: boolean;
   emphasis?: ButtonInput["emphasis"];
   size?: ButtonInput["size"];
   disabled?: boolean;
@@ -26,8 +25,7 @@ const/{
   fixWidth,
   flip,
   size,
-  borderless: inputBorderless,
-  emphasis: inputEmphasis,
+  emphasis,
   disabled,
   variant,
   item: items,
@@ -43,24 +41,9 @@ const/{
 
 let/open:=input.open
 
-const/{ tagName, emphasis, borderless }=(() => {
-  let emphasis;
-  let tagName;
-  let borderless;
-
-  if (variant === "icon") {
-    tagName = IconButton;
-    emphasis = inputEmphasis;
-  } else if (variant === "form") {
-    tagName = FormButton;
-    borderless = inputBorderless;
-  } else {
-    tagName = Button;
-    emphasis = inputEmphasis;
-  }
-
-  return { tagName, emphasis, borderless };
-})()
+const/tagName=(
+  variant === "icon" ? IconButton : variant === "form" ? FormButton : Button
+)
 
 evo-expander/expander
   ,open=open
@@ -86,7 +69,6 @@ span/$root
   ${tagName as any}.fake-menu-button__button
     ,size=size
     ,emphasis=emphasis
-    ,borderless=borderless
     ,aria-expanded=expander.ariaExpanded
     ,aria-label=a11yText
     ,disabled=disabled

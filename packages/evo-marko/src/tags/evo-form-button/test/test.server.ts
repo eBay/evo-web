@@ -9,7 +9,7 @@ it("renders defaults", async () => {
 });
 
 it("renders borderless", async () => {
-  await snapshotHTML(Default, { borderless: true });
+  await snapshotHTML(Default, { emphasis: "borderless" });
 });
 
 it("renders large truncated", async () => {

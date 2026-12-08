@@ -1,7 +1,7 @@
 import { type Input as ButtonInput } from "<evo-button>";
 export interface Input extends Marko.HTML.Button {
   size?: ButtonInput["size"];
-  borderless?: boolean;
+  emphasis?: Extract<ButtonInput["emphasis"], "borderless">;
   truncate?: boolean;
   partiallyDisabled?: ButtonInput["partiallyDisabled"];
 }
@@ -10,7 +10,7 @@ export interface Input extends Marko.HTML.Button {
   content,
   class: inputClass,
   size,
-  borderless,
+  emphasis,
   truncate,
   partiallyDisabled,
   type = "button",
@@ -25,7 +25,7 @@ export interface Input extends Marko.HTML.Button {
     inputClass,
     "btn",
     "btn--form",
-    borderless && "btn--borderless",
+    emphasis === "borderless" && "btn--borderless",
     size && `btn--${size}`,
     truncate && `btn--${size === "large" ? "large-" : ""}truncated`,
   ]
