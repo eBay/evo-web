@@ -1,15 +1,27 @@
-import { newsletters } from "../../../data/newsletters";
-import { urls } from "../../../data";
-<div class="guides-landing-content">
-  <h1>Newsletter</h1>
-  <p>Monthly updates on Evo Web features, fixes and other work.</p>
-  <ul>
-    <for|issue| of=newsletters>
-      <li>
-        <a href=`${urls.newsletter}/${issue.slug}`>
-          ${issue.label} Evo Web Newsletter
-        </a>
-      </li>
-    </for>
-  </ul>
+import { urls } from "../../../data/common";
+import { previousNewsletters } from "../../../data/newsletters";
+import "./archive.scss";
+
+<div class="newsletter-archive">
+  <div class="newsletter-archive__intro">
+    <h1>Evo Web Newsletter</h1>
+    <p class="secondary-text">${$global.meta.pageDescription}</p>
+  </div>
+  <newsletter-feature/>
+  <section aria-labelledby="previous-issues">
+    <h2 id="previous-issues">Previous issues</h2>
+    <ul class="newsletter-archive__issues">
+      <for|issue| of=previousNewsletters>
+        <li>
+          <span class="small-text secondary-text">${issue.label}</span>
+          <div>
+            <h3>
+              <a href=`${urls.newsletter}/${issue.slug}`>${issue.headline}</a>
+            </h3>
+            <p class="secondary-text">${issue.summary}</p>
+          </div>
+        </li>
+      </for>
+    </ul>
+  </section>
 </div>
