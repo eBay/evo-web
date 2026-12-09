@@ -1,7 +1,6 @@
 import { it, expect, describe } from "vitest";
 import { renderToString } from "react-dom/server";
 import { EvoBadge } from "../badge";
-import type { BadgeType } from "../types";
 
 describe("EvoBadge SSR", () => {
   it("renders defaults", () => {
@@ -28,17 +27,17 @@ describe("EvoBadge SSR", () => {
     ).toMatchSnapshot();
   });
 
-  it.each<BadgeType>(["menu", "icon"])("renders with type=%s", (type) => {
+  it("renders with role=null", () => {
     expect(
       renderToString(
-        <EvoBadge number={5} type={type} a11yText="5 unread items" />,
+        <EvoBadge number={5} role={null} a11yText="5 unread items" />,
       ),
     ).toMatchSnapshot();
   });
 
   it("renders with null a11yText (no aria-label)", () => {
     expect(
-      renderToString(<EvoBadge number={5} type="menu" a11yText={null} />),
+      renderToString(<EvoBadge number={5} a11yText={null} />),
     ).toMatchSnapshot();
   });
 
