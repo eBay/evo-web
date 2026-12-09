@@ -31,9 +31,11 @@
   }
 }
 
+:is(.newsletter-feature, .newsletter-archive) .small-text {
+  line-height: unset;
+}
+
 .newsletter-feature__edition {
-  color: var(--color-foreground-secondary);
-  font-size: var(--font-size-small);
   margin: 0;
 
   span {

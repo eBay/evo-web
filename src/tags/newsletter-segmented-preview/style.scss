@@ -22,10 +22,6 @@
   gap: var(--spacing-100);
   justify-content: space-between;
   margin-block-end: var(--spacing-150);
-
-  a {
-    font-size: var(--font-size-small);
-  }
 }
 
 // Both views size the same grid cell so switching cannot move the next section.
@@ -49,7 +45,6 @@
   li {
     align-items: start;
     display: grid;
-    font-size: var(--font-size-small);
     gap: var(--spacing-100);
     grid-row: span 2;
     grid-template-rows: subgrid;

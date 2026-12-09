@@ -11,7 +11,6 @@
     }
 
     p {
-      color: var(--color-foreground-secondary);
       margin: var(--spacing-100) 0 0;
     }
   }
@@ -36,11 +35,6 @@
     padding-block: var(--spacing-250);
   }
 
-  span {
-    color: var(--color-foreground-secondary);
-    font-size: var(--font-size-small);
-  }
-
   h3 {
     font-size: var(--font-size-large-1);
     line-height: 1.25;
@@ -53,7 +47,6 @@
   }
 
   p {
-    color: var(--color-foreground-secondary);
     line-height: 1.4;
     margin: var(--spacing-100) 0 0;
     max-inline-size: 75ch;

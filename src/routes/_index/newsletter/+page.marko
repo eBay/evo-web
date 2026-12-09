@@ -5,7 +5,7 @@ import "./archive.scss";
 <div class="newsletter-archive">
   <div class="newsletter-archive__intro">
     <h1>Evo Web Newsletter</h1>
-    <p>${$global.meta.pageDescription}</p>
+    <p class="secondary-text">${$global.meta.pageDescription}</p>
   </div>
   <newsletter-feature/>
   <section aria-labelledby="previous-issues">
@@ -13,12 +13,12 @@ import "./archive.scss";
     <ul class="newsletter-archive__issues">
       <for|issue| of=previousNewsletters>
         <li>
-          <span>${issue.label}</span>
+          <span class="small-text secondary-text">${issue.label}</span>
           <div>
             <h3>
               <a href=`${urls.newsletter}/${issue.slug}`>${issue.headline}</a>
             </h3>
-            <p>${issue.summary}</p>
+            <p class="secondary-text">${issue.summary}</p>
           </div>
         </li>
       </for>
