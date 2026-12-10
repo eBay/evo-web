@@ -27,6 +27,7 @@ interface TooptipBaseInput {
     "no-flip"?: boolean;
     "not-inline"?: boolean;
     "no-shift"?: boolean;
+    "shift-padding"?: number;
     strategy?: Strategy;
     pointer?: keyof typeof pointerStyles;
     "on-base-expand"?: (event: { originalEvent: Event }) => void;
@@ -201,7 +202,8 @@ class TooltipBase extends Marko.Component<Input, State> {
                             fallbackAxisSideDirection: "end",
                             flipAlignment: false,
                         }),
-                    !this.input.noShift && this.shift(),
+                    !this.input.noShift &&
+                        this.shift({ padding: this.input.shiftPadding ?? 0 }),
                     this.arrow({
                         element: this.arrowEl as HTMLElement,
                         padding: 20,
