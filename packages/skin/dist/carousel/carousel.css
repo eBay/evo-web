@@ -236,6 +236,18 @@ span.carousel__container {
 [dir="rtl"] .carousel__control svg {
     transform: rotate(180deg);
 }
+[dir="rtl"] .carousel__viewport--mask {
+    -webkit-mask-image: linear-gradient(
+        to left,
+        var(--color-background-primary) 85%,
+        rgba(0, 0, 0, 0) 100%
+    );
+    mask-image: linear-gradient(
+        to left,
+        var(--color-background-primary) 85%,
+        rgba(0, 0, 0, 0) 100%
+    );
+}
 /* autoprefixer: ignore next */
 @supports not /*!Y */
     (
