@@ -61,6 +61,16 @@ function saveSvgIcons(collection, ebaySvgFile) {
     });
 }
 
+// Without a natural size, Skin's `width: fit-content` on colored icons is 0 in Safari.
+function getSizeAttrs(id, viewBox = "") {
+    if (!id.endsWith("-colored")) return "";
+    const [, , width, height] = viewBox.trim().split(/[\s,]+/);
+    if (!(Number(width) > 0 && Number(height) > 0)) {
+        throw new Error(`Colored icon "${id}" has no usable viewBox`);
+    }
+    return ` width="${width}" height="${height}"`;
+}
+
 function saveIconComponents(svgFile) {
     const svgSymbols = parseSVG(svgFile, {
         camelcase: false,
@@ -71,6 +81,7 @@ function saveIconComponents(svgFile) {
             id: symbol.attributes.id.replace(/^(icon)-/, ""),
             content: stringify(symbol),
             type: symbol.attributes.id.startsWith("icon") ? "icon" : "none",
+            viewBox: symbol.attributes.viewBox,
         }));
 
     deleteSync(["./src/ebay-icon/icons/*"]);
@@ -105,7 +116,7 @@ function saveIconComponents(svgFile) {
             const SYMBOL = \`${data.content}\`;
 
             export const ${iconComponentName}: EbayIconComponent = props => (
-                <EbayIcon {...props} name="${iconNameCamelCase}" __type="${data.type}" __symbol={SYMBOL} />
+                <EbayIcon${getSizeAttrs(data.id, data.viewBox)} {...props} name="${iconNameCamelCase}" __type="${data.type}" __symbol={SYMBOL} />
             );
         `,
             (err) => {

@@ -135,8 +135,9 @@ export function EvoIcon({
 
   const kebabName = kebabCased(__name);
   const size = getIconSize(kebabName) || kebabName;
+  const sizeClass = kebabName.endsWith("-colored") ? `${size}-colored` : size;
 
-  const className = classNames(`icon`, `icon--${size}`, extraClass, {
+  const className = classNames(`icon`, `icon--${sizeClass}`, extraClass, {
     "icon--prominent": prominent,
   });
 

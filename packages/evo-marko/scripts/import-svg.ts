@@ -27,6 +27,7 @@ const __dirname = path.dirname(__filename);
 const outputBaseDir = path.join(__dirname, "../src/tags");
 const outputCommonDir = path.join(__dirname, "../src/common");
 const examplesMap: Map<string, string[]> = new Map();
+const iconViewBoxes: Map<string, string | undefined> = new Map();
 const iconSizes = [
   "12",
   "16",
@@ -108,6 +109,7 @@ function addIcons(component: string, iconMap: Map<string, string>) {
       const symbolContent = minify($.html($symbol), htmlMinifierOptions);
 
       iconMap.set(name, symbolContent);
+      iconViewBoxes.set(name, $symbol.attr("viewBox"));
     }
   }
 }
@@ -125,10 +127,20 @@ function generateFile(type: string, iconMap: Map<string, string>) {
 
 import type { Input as IconInput } from "../${type === "icon" ? "" : "evo-icon/"}index.marko";
 export type Input = Omit<IconInput, \`_\${string}\`>;
-<evo-icon ...input _name="${name}"${size ? ' _size="' + size + '"' : ""} _type="${type}" _symbol=${JSON.stringify(themes)}/>
+<evo-icon${getSizeAttrs(name, iconViewBoxes.get(name))} ...input _name="${name}"${size ? ' _size="' + size + '"' : ""} _type="${type}" _symbol=${JSON.stringify(themes)}/>
 `,
     );
   }
+}
+
+// Without a natural size, Skin's `width: fit-content` on colored icons is 0 in Safari.
+function getSizeAttrs(name: string, viewBox = "") {
+  if (!name.endsWith("-colored")) return "";
+  const [, , width, height] = viewBox.trim().split(/[\s,]+/);
+  if (!(Number(width) > 0 && Number(height) > 0)) {
+    throw new Error(`Colored icon "${name}" has no usable viewBox`);
+  }
+  return ` width="${width}" height="${height}"`;
 }
 
 function generateExamples(type: string, iconsList: string[]) {
