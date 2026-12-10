@@ -97,6 +97,14 @@ export default {
                 defaultValue: { summary: "true" },
             },
         },
+        shiftPadding: {
+            control: { type: "number" },
+            description:
+                "Padding in pixels from the clipping boundary when noShift is false",
+            table: {
+                defaultValue: { summary: "0" },
+            },
+        },
         strategy: {
             description:
                 "Positioning strategy for the overlay. Use `fixed` when a scrolling or `overflow: hidden` ancestor clips it.",
