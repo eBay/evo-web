@@ -8,6 +8,7 @@ $ebay-carousel-transition-function: ease-in-out;
 
 @mixin show-control() {
     opacity: 0.92;
+    pointer-events: auto;
 
     &[aria-disabled="true"] {
         opacity: 0.3;
@@ -33,6 +34,7 @@ $ebay-carousel-transition-function: ease-in-out;
     justify-content: center;
     opacity: 0;
     padding: 0; /* override browser default */
+    pointer-events: none;
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
@@ -128,11 +130,11 @@ $ebay-carousel-transition-function: ease-in-out;
         bottom: 16px; /* accounts for padding. */
         box-sizing: border-box;
         height: 40px;
+        inset-inline-end: 0;
+        margin-inline-end: 19px;
         margin-bottom: 19px;
-        margin-right: 19px;
         padding: 0;
         position: absolute;
-        right: 0;
         text-align: center;
         width: 40px;
         z-index: 2;
@@ -192,8 +194,16 @@ span.carousel__container {
         right: unset;
     }
 
-    .carousel__control .icon--12 {
+    .carousel__control svg {
         transform: rotate(180deg);
+    }
+
+    .carousel__viewport--mask {
+        mask-image: linear-gradient(
+            to left,
+            var(--color-background-primary) 85%,
+            rgb(0 0 0 / 0) 100%
+        );
     }
 }
 
@@ -259,8 +269,8 @@ span.carousel__container {
                     $ebay-carousel-transition-function;
 
             &:hover {
-                border-color: rgb(0 0 0 / 0.4);
-                scrollbar-color: rgb(0 0 0 / 0.4) rgb(0 0 0 / 0);
+                border-color: var(--color-border-medium);
+                scrollbar-color: var(--color-border-medium) rgb(0 0 0 / 0);
             }
 
             &::-webkit-scrollbar {
