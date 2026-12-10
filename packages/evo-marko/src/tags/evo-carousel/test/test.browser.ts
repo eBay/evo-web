@@ -253,7 +253,11 @@ describe("evo-carousel", () => {
       expect([...seen].sort((a, b) => a - b)).toEqual(items().map((_, i) => i));
     });
 
-    it("should disable next at the end", async () => {
+    it("should fade its trailing edge until the end, and disable next there", async () => {
+      const viewport = () =>
+        component.container.querySelector(".carousel__viewport")!;
+      expect(viewport().classList).toContain("carousel__viewport--mask");
+
       for (let i = 0; i < 10 && !disabled("next"); i++) {
         control("next").click();
         await settles();
@@ -261,6 +265,7 @@ describe("evo-carousel", () => {
 
       expect(disabled("next")).toBe(true);
       expect(reachable()).toContain(items().length - 1);
+      expect(viewport().classList).not.toContain("carousel__viewport--mask");
     });
 
     it("should follow scrolling by hand once it comes to rest", async () => {
@@ -325,6 +330,9 @@ describe("evo-carousel", () => {
       const width = items()[0].getBoundingClientRect().width;
       expect(width * 3.1 + gap * 2.1).toBeCloseTo(list().clientWidth, 0);
       expect(reachable()).toEqual([0, 1, 2]);
+      expect(
+        component.container.querySelector(".carousel__viewport--mask"),
+      ).toBeNull();
     });
 
     it("should rest on any item and page by a view from there", async () => {

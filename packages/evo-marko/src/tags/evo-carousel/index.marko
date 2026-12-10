@@ -91,7 +91,10 @@ export interface Input extends Omit<Marko.HTML.Div, "role" | "aria-label"> {
         page(-1);
       }
     />
-    <div class="carousel__viewport">
+    <div class=[
+      "carousel__viewport",
+      !inView && !atEnd && "carousel__viewport--mask",
+    ]>
       <ul/$list
         id=listId
         class=[
