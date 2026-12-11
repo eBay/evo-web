@@ -637,4 +637,4 @@ Before finalizing the `Input` interface, compare the Marko 5 props:
 - [ ] Stories use `buildExtensionTemplate()` + `satisfies Meta<Input>`
 - [ ] Tests use `.ts` extension, no `testPassThroughAttributes`, direct `snapshotHTML()` calls
 - [ ] Examples in `examples/` directory with `default.marko`
-- [ ] `pnpm --filter packages/evo-marko run build` passes
+- [ ] `pnpm --filter ./packages/evo-marko run build` passes

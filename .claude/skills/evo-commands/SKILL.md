@@ -38,26 +38,26 @@ npm start
 
 ```bash
 # Build specific package (useful for single-package development)
-pnpm --filter packages/skin run build
-pnpm --filter packages/ebayui-core run build
-pnpm --filter packages/evo-marko run build
-pnpm --filter packages/ebayui-core-react run build
-pnpm --filter packages/evo-react run build
+pnpm --filter ./packages/skin run build
+pnpm --filter ./packages/ebayui-core run build
+pnpm --filter ./packages/evo-marko run build
+pnpm --filter ./packages/ebayui-core-react run build
+pnpm --filter ./packages/evo-react run build
 
 # Test specific package
-pnpm --filter packages/ebayui-core test
+pnpm --filter ./packages/ebayui-core test
 
 # Test one component (path is relative to the package)
-pnpm --filter packages/evo-marko test src/tags/evo-button
-pnpm --filter packages/evo-react test src/button
+pnpm --filter ./packages/evo-marko test src/tags/evo-button
+pnpm --filter ./packages/evo-react test src/button
 
 # Update visual snapshots (Marko packages)
-pnpm --filter packages/ebayui-core run update-snapshots
+pnpm --filter ./packages/ebayui-core run update-snapshots
 
 # Start Storybook (per package)
-pnpm --filter packages/skin run storybook
-pnpm --filter packages/ebayui-core run storybook
-pnpm --filter packages/ebayui-core-react run storybook
+pnpm --filter ./packages/skin run storybook
+pnpm --filter ./packages/ebayui-core run storybook
+pnpm --filter ./packages/ebayui-core-react run storybook
 ```
 
 ## Test File Locations & Patterns
