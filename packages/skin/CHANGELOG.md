@@ -1,5 +1,19 @@
 # Skin Changelog
 
+## 19.40.1
+
+### Patch Changes
+
+- [#1143](https://github.com/eBay/evo-web/pull/1143) [`d822f71`](https://github.com/eBay/evo-web/commit/d822f7107f061eccda18172fd5a1d3dd22030530) Thanks [@vishalhabib99](https://github.com/vishalhabib99)! - Fix `--color-state-visited` in the dark theme, which pointed to the undefined `--color-magenta-3` and resolved to nothing. It now uses `--color-pink-400`, the dark theme's `--color-foreground-link-visited` color, just as the light theme uses `--color-pink-600`.
+
+- [#1123](https://github.com/eBay/evo-web/pull/1123) [`3dec11d`](https://github.com/eBay/evo-web/commit/3dec11d852b39a0df42403e9264603c73603658c) Thanks [@LuLaValva](https://github.com/LuLaValva)! - Add disabled state styles to filter-chip (default, selected, anchor, expressive and menu). The hover, focus and pressed state layer no longer applies to disabled anchors (no `href`, or `aria-disabled="true"`) in any component. evo-marko and evo-react filter chips use `aria-pressed` instead of `aria-selected` for their selected state, matching Skin.
+
+- [#1162](https://github.com/eBay/evo-web/pull/1162) [`18acf75`](https://github.com/eBay/evo-web/commit/18acf7525a806b3ed222e1c23c28dd6250478cc0) Thanks [@LuLaValva](https://github.com/LuLaValva)! - fix(item-tile): wrap long words so they no longer set the width of the tile
+
+- [#1163](https://github.com/eBay/evo-web/pull/1163) [`8504dfd`](https://github.com/eBay/evo-web/commit/8504dfd9eed90eb8ed052af330d3dbc421bacc08) Thanks [@HenriqueLimas](https://github.com/HenriqueLimas)! - list: support wrapping the separator in an `li` (`<li><hr></li>`) so the list markup is valid HTML. The `hr` no longer picks up the item row styles, and an `ol` no longer counts or numbers the separator item. A bare `hr` directly inside the `ul` is still styled but deprecated.
+
+- [#1058](https://github.com/eBay/evo-web/pull/1058) [`9d94a11`](https://github.com/eBay/evo-web/commit/9d94a110857ec12c62da6c1021c1b9b222832433) Thanks [@LuLaValva](https://github.com/LuLaValva)! - fix(skin): show a native focus ring on borderless buttons and the borderless combobox, and use the native ring for the phone input instead of a custom one
+
 ## 19.40.0
 
 ### Minor Changes

@@ -54,6 +54,7 @@ exports[`video > renders default 1`] = `
       [36m<svg[39m
         [33maria-hidden[39m=[32m"true"[39m
         [33mclass[39m=[32m"icon icon--64-colored"[39m
+        [33mheight[39m=[32m"64"[39m
         [33mwidth[39m=[32m"64"[39m
       [36m>[39m
         [36m<defs>[39m
@@ -272,6 +273,7 @@ exports[`video > renders ios video player 1`] = `
       [36m<svg[39m
         [33maria-hidden[39m=[32m"true"[39m
         [33mclass[39m=[32m"icon icon--64-colored"[39m
+        [33mheight[39m=[32m"64"[39m
         [33mwidth[39m=[32m"64"[39m
       [36m>[39m
         [36m<defs>[39m
@@ -491,6 +493,7 @@ exports[`video > renders with compact layout 1`] = `
       [36m<svg[39m
         [33maria-hidden[39m=[32m"true"[39m
         [33mclass[39m=[32m"icon icon--64-colored"[39m
+        [33mheight[39m=[32m"64"[39m
         [33mwidth[39m=[32m"64"[39m
       [36m>[39m
         [36m<defs>[39m
@@ -703,6 +706,7 @@ exports[`video > renders with mp4 1`] = `
       [36m<svg[39m
         [33maria-hidden[39m=[32m"true"[39m
         [33mclass[39m=[32m"icon icon--64-colored"[39m
+        [33mheight[39m=[32m"64"[39m
         [33mwidth[39m=[32m"64"[39m
       [36m>[39m
         [36m<defs>[39m
@@ -916,6 +920,7 @@ exports[`video > renders with report text 1`] = `
       [36m<svg[39m
         [33maria-hidden[39m=[32m"true"[39m
         [33mclass[39m=[32m"icon icon--64-colored"[39m
+        [33mheight[39m=[32m"64"[39m
         [33mwidth[39m=[32m"64"[39m
       [36m>[39m
         [36m<defs>[39m

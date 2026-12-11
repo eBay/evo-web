@@ -1,0 +1,268 @@
+import { urls } from "../../../data";
+import "./issue.scss";
+
+<div class="guides-landing-content newsletter-issue">
+  <newsletter-banner month="November" year=2026/>
+  <p>
+    React adds a native select for form fields, a menu button for actions, and
+    segmented buttons for switching between views. Marko adds a five-star rating
+    input that submits its value with a form.
+    <a href="https://github.com/eBay/evo-web/pull/998">#998</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/1011">#1011</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/1119">#1119</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/1104">#1104</a>
+  </p>
+  <div class="section-title">
+    <div class="section-title__title-container">
+      <h2 class="section-title__title">New in React</h2>
+    </div>
+  </div>
+  <p>
+    Use <code class="highlight">EvoSelect</code> when someone needs to choose
+    from a list, such as shipping methods. It uses the browser’s native select
+    and supports grouped options and a floating label. For a menu of actions
+    such as “Edit listing” and “End listing,” use
+    <code class="highlight">EvoMenuButton</code>. Its menu also supports radio and
+    checkbox items. <a href="https://github.com/eBay/evo-web/pull/998">#998</a> <a href="https://github.com/eBay/evo-web/pull/1011">#1011</a>
+  </p>
+  <p>
+    <code class="highlight">EvoSegmentedButtons</code> keeps mutually exclusive
+    choices visible side by side, such as Grid and List. Give each child button
+    a stable <code class="highlight">value</code> and name the group with
+    <code class="highlight">a11yText</code> or
+    <code class="highlight">a11yLabelId</code>. Use <code class="highlight">
+      defaultSelected
+    </code> for an initial choice or <code class="highlight">selected</code> and <code class="highlight">
+      onSelectedChange
+    </code> when your application owns the selection. <a href="https://github.com/eBay/evo-web/pull/1119">#1119</a>
+  </p>
+  <div class="section-title">
+    <div class="section-title__title-container">
+      <h2 class="section-title__title" id="star-ratings-in-marko">
+        Star ratings in Marko
+      </h2>
+    </div>
+  </div>
+  <p>
+    Migrating from
+    <code class="highlight">&lt;ebay-star-rating-select&gt;</code> to
+    <code class="highlight">&lt;evo-star-rating-select&gt;</code>? Bind the numeric
+    rating with <code class="highlight">value:=rating</code>, or handle
+    <code class="highlight">valueChange</code> in place of
+    <code class="highlight">on-change</code>. Set <code class="highlight">
+      name
+    </code> to submit the rating under that form field name. The wrapped <code class="highlight">
+      on-focus
+    </code> and <code class="highlight">on-keydown</code> events are gone; use native
+    handlers on the root, which always renders as a radio group. Focus events do not
+    bubble, so listen for <code class="highlight">onFocusin</code> rather than <code class="highlight">
+      onFocus
+    </code> to react when a star receives focus. For a localized form, pass the group
+    label in <code class="highlight">a11yText</code> and the five star labels in <code class="highlight">
+      a11yStarText
+    </code>. Marko’s input type requires both. At runtime the component supplies
+    English defaults if the labels are omitted.
+    <a href="https://github.com/eBay/evo-web/pull/1104">#1104</a>
+  </p>
+  <p>
+    Stars now fill correctly before JavaScript runs: choose three stars before
+    the page hydrates and all three fill, not only the third. Skin reads the
+    checked radio in CSS, so this applies wherever Skin’s star rating select is
+    used. In browsers with <code class="highlight">:has()</code>, the checked radio
+    takes precedence over any later <code class="highlight">
+      star-rating-select__control--filled
+    </code> class. That class still works when no radio is checked or the browser
+    lacks <code class="highlight">:has()</code>.
+    <a href="https://github.com/eBay/evo-web/pull/1104">#1104</a>
+  </p>
+  <div class="section-title">
+    <div class="section-title__title-container">
+      <h2 class="section-title__title" id="upgrading-popovers-and-tips">
+        Upgrading popovers and tips
+      </h2>
+    </div>
+  </div>
+  <p>
+    <strong>
+      Check uses of <code class="highlight">strategy</code> when upgrading
+      <code class="highlight">@evo-web/marko</code> or
+      <code class="highlight">@evo-web/react</code>.
+    </strong>
+    Replace <code class="highlight">strategy=&quot;fixed&quot;</code> with
+    <code class="highlight">detachPopover</code> and remove
+    <code class="highlight">strategy=&quot;absolute&quot;</code>. In Marko, this applies
+    to menu buttons, listbox buttons, fake menu buttons, comboboxes, date inputs and
+    date range inputs. In React, it applies to comboboxes and to the calendar popovers
+    of date inputs and date range inputs. React also removes the <code class="highlight">
+      ComboboxStrategy
+    </code> type. In Marko, button and date input popovers now position against their
+    container by default. Tooltips, infotips and tourtips in both packages accept
+    <code class="highlight">detachPopover</code> when a scrolling container or <code class="highlight">
+      overflow: hidden
+    </code> clips the overlay. <a href="https://github.com/eBay/evo-web/pull/1113">#1113</a>
+  </p>
+  <p>
+    In <code class="highlight">@ebay/ebayui-core</code> and
+    <code class="highlight">@ebay/ui-core-react</code>, tooltips, infotips and tourtips
+    gain a <code class="highlight">strategy</code> input. It defaults to <code class="highlight">
+      &quot;absolute&quot;
+    </code>; use <code class="highlight">&quot;fixed&quot;</code> for overlays
+    that would otherwise be clipped. Legacy Marko listbox buttons, menu buttons,
+    fake menu buttons, comboboxes and date textboxes now apply the supplied
+    positioning strategy to the overlay.
+    <a href="https://github.com/eBay/evo-web/pull/1110">#1110</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/1113">#1113</a>
+  </p>
+  <p>
+    Skin infotips now use the inverse background and text colors and
+    <code class="highlight">--spacing-200</code> padding. If you set
+    <code class="highlight">--infotip-background-color</code>, set <code class="highlight">
+      --infotip-foreground-color
+    </code> as well. Skin also corrects disabled link colors in tooltips, infotips
+    and tourtips. In legacy React, the tooltip pointer follows the overlay when its
+    placement flips. <a href="https://github.com/eBay/evo-web/pull/1092">
+      #1092
+    </a> <a href="https://github.com/eBay/evo-web/pull/1108">#1108</a> <a href="https://github.com/eBay/evo-web/pull/1101">#1101</a>
+  </p>
+  <div class="section-title">
+    <div class="section-title__title-container">
+      <h2 class="section-title__title" id="keyboard-and-screen-reader-updates">
+        Keyboard and screen reader updates
+      </h2>
+    </div>
+  </div>
+  <p>
+    In right-to-left calendars, Left Arrow now moves left on screen and Right
+    Arrow moves right. Navigation chevrons and the shading at each end of a
+    selected date range also mirror. In legacy React, closing a modal dialog
+    returns focus to the previously focused element.
+    <a href="https://github.com/eBay/evo-web/pull/1126">#1126</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/1117">#1117</a>
+  </p>
+  <p>
+    Skin now uses the browser’s native focus ring for buttons, chip close
+    controls, toggle buttons, filter menu headers, checkboxes, radios, selects,
+    star rating selects and switches. If you customize focus styles, check for
+    the removed <code class="highlight">--checkbox-outline</code>, <code class="highlight">
+      --radio-outline
+    </code> and <code class="highlight">--switch-custom-outline-color</code> tokens.
+    The switch also drops its accent-colored focus shadow. <a href="https://github.com/eBay/evo-web/pull/1052">
+      #1052
+    </a> <a href="https://github.com/eBay/evo-web/pull/1053">#1053</a>
+  </p>
+  <p>
+    The current breadcrumb now uses
+    <code class="highlight">aria-current=&quot;page&quot;</code> instead of
+    <code class="highlight">&quot;location&quot;</code>, so screen readers announce
+    it as the current page. In menus, badges have accessible labels. Badges inside
+    icon buttons are marked as decorative. Tooltip triggers no longer set <code class="highlight">
+      aria-expanded
+    </code>. In the Evo Marko and React packages, infotip overlays also drop
+    <code class="highlight">role=&quot;tooltip&quot;</code> and
+    <code class="highlight">aria-labelledby</code>. <a href="https://github.com/eBay/evo-web/pull/1102">
+      #1102
+    </a> <a href="https://github.com/eBay/evo-web/pull/1086">#1086</a> <a href="https://github.com/eBay/evo-web/pull/1111">
+      #1111
+    </a> <a href="https://github.com/eBay/evo-web/pull/1094">#1094</a>
+  </p>
+  <div class="section-title">
+    <div class="section-title__title-container">
+      <h2 class="section-title__title">Forms, carousels and icons</h2>
+    </div>
+  </div>
+  <p>
+    In Evo React, resetting a form restores uncontrolled fields to their initial
+    values and updates their appearance without firing change callbacks.
+    Canceling the reset preserves the current state. TypeScript also infers the
+    allowed Select values and Accordion item IDs in their callbacks.
+    <a href="https://github.com/eBay/evo-web/pull/1107">#1107</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/1121">#1121</a>
+  </p>
+  <p>
+    Legacy Marko and React carousels measure their size with
+    <code class="highlight">ResizeObserver</code> after the browser has laid out
+    the page, so they no longer force a layout recalculation for each carousel
+    on mount. <a href="https://github.com/eBay/evo-web/pull/1096">#1096</a>
+  </p>
+  <p>
+    The legacy React toggle button uses <code class="highlight">span</code>
+    wrappers for its title, subtitle, content and icon, removing the extra
+    paragraph spacing between the title and subtitle.
+    <a href="https://github.com/eBay/evo-web/pull/1116">#1116</a>
+  </p>
+  <p>
+    The icon set adds <code class="highlight">hanger-20</code>, <code class="highlight">
+      rim-20
+    </code> and <code class="highlight">trading-card-20</code>. The existing
+    <code class="highlight">trading-card-16</code> gets updated artwork.
+    <a href="https://github.com/eBay/evo-web/pull/1128">#1128</a>
+  </p>
+  <div class="section-title">
+    <div class="section-title__title-container">
+      <h2 class="section-title__title">On the Evo Web site</h2>
+    </div>
+  </div>
+  <p>
+    The October issue is available on the site, including the guide to Skin’s
+    new button and navigation class names.
+    <a href=`${urls.newsletter}/2026-october`>Read the October newsletter</a>. <a href="https://github.com/eBay/evo-web/pull/1093">#1093</a>
+  </p>
+  <p>
+    The segmented buttons examples now use the
+    <code class="highlight">desktop-24</code> icon for the desktop view.
+    <a href=`${urls.components}/segmented-buttons/css`>See the CSS example</a>. <a href="https://github.com/eBay/evo-web/pull/1100">#1100</a>
+  </p>
+  <div class="section-title">
+    <div class="section-title__title-container">
+      <h2 class="section-title__title">Contributing to Evo Web</h2>
+    </div>
+  </div>
+  <p>
+    If you open a pull request from a fork, a core team member can now approve a
+    preview deployment. The workflow posts the preview link on your pull request
+    so reviewers can try the change.
+    <a href="https://github.com/eBay/evo-web/pull/1133">#1133</a>
+  </p>
+  <p>
+    For contributors working with the Copilot coding agent, the repository now
+    installs dependencies in the agent’s environment. For Copilot and other
+    agents working unattended, the repository documents which checks to run for
+    the files they change and when to open a draft pull request for human
+    review.
+    <a href="https://github.com/eBay/evo-web/blob/863d28769b/.claude/skills/evo-safe-coding/SKILL.md">
+      Read the repository’s coding guide
+    </a>. <a href="https://github.com/eBay/evo-web/pull/1125">#1125</a>
+  </p>
+  <div class="section-title">
+    <div class="section-title__title-container">
+      <h2 class="section-title__title">Package releases</h2>
+    </div>
+  </div>
+  <ul>
+    <li>
+      <a href="https://github.com/eBay/evo-web/releases/tag/%40ebay/ui-core-react%409.18.0">
+        @ebay/ui-core-react 9.18.0 release notes
+      </a>, November 18
+    </li>
+    <li>
+      <a href="https://github.com/eBay/evo-web/releases/tag/%40ebay/ebayui-core%4016.20.0">
+        @ebay/ebayui-core 16.20.0 release notes
+      </a>, November 18
+    </li>
+    <li>
+      <a href="https://github.com/eBay/evo-web/releases/tag/%40evo-web/marko%400.10.0">
+        @evo-web/marko 0.10.0 release notes
+      </a>, November 18
+    </li>
+    <li>
+      <a href="https://github.com/eBay/evo-web/releases/tag/%40evo-web/react%400.5.0">
+        @evo-web/react 0.5.0 release notes
+      </a>, November 18
+    </li>
+    <li>
+      <a href="https://github.com/eBay/evo-web/releases/tag/%40ebay/skin%4019.40.0">
+        @ebay/skin 19.40.0 release notes
+      </a>, November 18
+    </li>
+  </ul>
+</div>

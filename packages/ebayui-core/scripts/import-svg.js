@@ -26,6 +26,7 @@ const svgDir = path.join(skinDir, "dist/svg");
 const defs = {};
 const defsMap = new Map();
 const defsNames = new Set();
+const iconViewBoxes = new Map();
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -158,6 +159,7 @@ function addIcons(component, iconMap) {
             const symbolContent = minify($.html($symbol), htmlMinifierOptions);
 
             iconMap.set(name, symbolContent);
+            iconViewBoxes.set(name, $symbol.attr("viewBox"));
         }
     }
 }
@@ -215,12 +217,22 @@ import type { Input as IconInput } from "../../${
                 type === "icon" ? "" : "../ebay-icon/"
             }component-browser"
 export type Input = Omit<IconInput, \`_\${string}\`>;
-<ebay-icon ...input _name="${name}" _size="${size}" _type="${type}" _themes=symbol${
+<ebay-icon${getSizeAttrs(name, iconViewBoxes.get(name))} ...input _name="${name}" _size="${size}" _type="${type}" _themes=symbol${
                 iconDef ? " _def=def" : ""
             }/>
 `,
         );
     }
+}
+
+// Without a natural size, Skin's `width: fit-content` on colored icons is 0 in Safari.
+function getSizeAttrs(name, viewBox = "") {
+    if (!name.endsWith("-colored")) return "";
+    const [, , width, height] = viewBox.trim().split(/[\s,]+/);
+    if (!(Number(width) > 0 && Number(height) > 0)) {
+        throw new Error(`Colored icon "${name}" has no usable viewBox`);
+    }
+    return ` width="${width}" height="${height}"`;
 }
 
 function generateExamples(type, iconMap) {

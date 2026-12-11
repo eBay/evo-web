@@ -1,0 +1,84 @@
+import { urls } from "../../data/common";
+import "./style.scss";
+
+<div class="newsletter-preview">
+  <div class="newsletter-preview__heading">
+    <h3>Segmented buttons</h3>
+    <a class="small-text" href=`${urls.components}/segmented-buttons/css`>
+      CSS example
+    </a>
+  </div>
+  <div
+    class="segmented-buttons"
+    role="group"
+    aria-label="Component preview layout"
+  >
+    <ul>
+      <for|layout| of=["Grid", "List"]>
+        <li>
+          <button
+            class="segmented-buttons__button"
+            type="button"
+            value=layout
+            aria-current=layout === "Grid" ? "true" : undefined
+          >
+            <span class="segmented-buttons__button-cell">
+              <svg width="16" height="16" class="icon" aria-hidden="true">
+                <use href=`#icon-${layout.toLowerCase()}-view-16`/>
+              </svg>
+              <span>${layout}</span>
+            </span>
+          </button>
+        </li>
+      </for>
+    </ul>
+  </div>
+  <div class="newsletter-preview__layouts">
+    <for|layout| of=["grid", "list"]>
+      <ul
+        class="newsletter-preview__examples small-text"
+        data-layout=layout
+        aria-label="November React components"
+      >
+        <li>
+          <span class="newsletter-preview__illustration" aria-hidden="true">
+            <svg viewBox="0 0 40 20" width="40" height="20">
+              <rect x="2" y="2" width="36" height="16" rx="4"/>
+              <path d="M8 10h11m6-2 3 3 3-3"/>
+            </svg>
+          </span>
+          Select
+        </li>
+        <li>
+          <span class="newsletter-preview__illustration" aria-hidden="true">
+            <svg viewBox="0 0 40 20" width="40" height="20">
+              <rect x="5" y="2" width="30" height="16" rx="5"/>
+              <g fill="currentColor" stroke="none">
+                <circle cx="15" cy="10" r="1.4"/>
+                <circle cx="20" cy="10" r="1.4"/>
+                <circle cx="25" cy="10" r="1.4"/>
+              </g>
+            </svg>
+          </span>
+          Menu button
+        </li>
+        <li>
+          <span class="newsletter-preview__illustration" aria-hidden="true">
+            <svg viewBox="0 0 40 20" width="40" height="20">
+              <rect x="1" y="2" width="38" height="16" rx="8"/>
+              <rect
+                x="4"
+                y="5"
+                width="15"
+                height="10"
+                rx="5"
+                fill="currentColor"
+              />
+            </svg>
+          </span>
+          Segmented buttons
+        </li>
+      </ul>
+    </for>
+  </div>
+</div>

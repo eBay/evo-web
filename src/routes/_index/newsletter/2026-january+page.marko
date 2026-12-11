@@ -1,0 +1,207 @@
+<div class="guides-landing-content">
+  <newsletter-banner month="January" year=2026/>
+  <p>
+    <strong>
+      React 19 is the minimum version for
+      <code class="highlight">@ebay/ui-core-react</code> 9.0.0.
+    </strong>
+    If your application still uses React 16, 17 or 18, upgrade React before
+    moving to this major version. January also brought the first package setup
+    for the separate experimental <code class="highlight">@evo-web/react</code>
+    library. <a href="https://github.com/eBay/evo-web/pull/406">#406</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/456">#456</a>
+  </p>
+  <div class="section-title">
+    <div class="section-title__title-container">
+      <h2 class="section-title__title">Tabs, pagination and dropdowns</h2>
+    </div>
+  </div>
+  <p>
+    Marko and React tabs gain a large size and updated spacing. In legacy React,
+    pagination inside a hidden tab now recalculates how many pages fit once the
+    tab becomes visible. That also fixes cleanup of the resize listener.
+    <a href="https://github.com/eBay/evo-web/pull/422">#422</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/421">#421</a>
+  </p>
+  <p>
+    Dropdowns gain an option to flip their placement, and tips fit better on
+    small screens. You can now supply accessible menu button text on a file
+    preview card. Avatars with an image inside an already named image container
+    use an empty alt attribute on the inner image so screen readers announce the
+    avatar once. <a href="https://github.com/eBay/evo-web/pull/429">#429</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/447">#447</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/434">#434</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/413">#413</a>
+  </p>
+  <p>
+    The video player pauses when the window loses focus. Skin also fixes the
+    tourtip icon button selector, and the icon updates include GitHub, note and
+    profile verification artwork.
+    <a href="https://github.com/eBay/evo-web/pull/459">#459</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/410">#410</a>${" "}
+    <a href="https://github.com/eBay/evo-web/blob/1a618b54b18144a9f4dfbde1861cfb5cae8b869b/packages/ebayui-core/CHANGELOG.md#1610">
+      @ebay/ebayui-core@16.1.0 notes
+    </a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/461">#461</a>
+  </p>
+  <div class="section-title">
+    <div class="section-title__title-container">
+      <h2 class="section-title__title">
+        Experimental React and Marko packages
+      </h2>
+    </div>
+  </div>
+  <p>
+    The initial <code class="highlight">@evo-web/react</code> 0.0.0 package sets
+    up the build for component-by-component migration. For Marko, January’s
+    releases update template types, the library build, the release script and
+    tag discovery patterns. The roving tabindex and expander interfaces also
+    standardize on the <code class="highlight">onKeyDown</code> spelling.
+    <a href="https://github.com/eBay/evo-web/pull/456">#456</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/455">#455</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/462">#462</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/470">#470</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/472">#472</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/476">#476</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/445">#445</a>
+  </p>
+  <div class="section-title">
+    <div class="section-title__title-container">
+      <h2 class="section-title__title">Using the documentation site</h2>
+    </div>
+  </div>
+  <p>
+    Keyboard users can skip straight to the main content. The site also improves
+    color contrast and Storybook links and fixes routes that returned 404. New
+    accessibility patterns cover textboxes, icon buttons, star ratings, flags,
+    signals, skeletons and the Common Charger Directive pictogram. The tabs
+    guidance explains when to update the roving tab stop.
+    <a href="https://github.com/eBay/evo-web/pull/427">#427</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/423">#423</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/486">#486</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/449">#449</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/450">#450</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/466">#466</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/469">#469</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/440">#440</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/431">#431</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/425">#425</a>
+  </p>
+  <p>
+    For contributors, the React tests move from Jest to Vitest. The CI workflow
+    adds Percy visual comparisons and copies Storybook assets before taking
+    snapshots. <a href="https://github.com/eBay/evo-web/pull/409">#409</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/414">#414</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/458">#458</a>
+  </p>
+  <div class="section-title">
+    <div class="section-title__title-container">
+      <h2 class="section-title__title">Package releases</h2>
+    </div>
+  </div>
+  <h3>@ebay/ebayui-core</h3>
+  <ul>
+    <li>
+      <a href="https://github.com/eBay/evo-web/blob/fb9f0afc147384792ad0270a5b3a6169ce4a1760/packages/ebayui-core/CHANGELOG.md#1630">
+        @ebay/ebayui-core 16.3.0 release notes
+      </a>
+      · January 28, 2026
+    </li>
+    <li>
+      <a href="https://github.com/eBay/evo-web/blob/b20bea26d4a11fb3d92eef9a778c0ce6ae40e8d7/packages/ebayui-core/CHANGELOG.md#1620">
+        @ebay/ebayui-core 16.2.0 release notes
+      </a>
+      · January 27, 2026
+    </li>
+    <li>
+      <a href="https://github.com/eBay/evo-web/blob/1a618b54b18144a9f4dfbde1861cfb5cae8b869b/packages/ebayui-core/CHANGELOG.md#1610">
+        @ebay/ebayui-core 16.1.0 release notes
+      </a>
+      · January 13, 2026
+    </li>
+  </ul>
+  <h3>@ebay/skin</h3>
+  <ul>
+    <li>
+      <a href="https://github.com/eBay/evo-web/blob/fb9f0afc147384792ad0270a5b3a6169ce4a1760/packages/skin/CHANGELOG.md#19210">
+        @ebay/skin 19.21.0 release notes
+      </a>
+      · January 28, 2026
+    </li>
+    <li>
+      <a href="https://github.com/eBay/evo-web/blob/b20bea26d4a11fb3d92eef9a778c0ce6ae40e8d7/packages/skin/CHANGELOG.md#19201">
+        @ebay/skin 19.20.1 release notes
+      </a>
+      · January 27, 2026
+    </li>
+    <li>
+      <a href="https://github.com/eBay/evo-web/blob/1a618b54b18144a9f4dfbde1861cfb5cae8b869b/packages/skin/CHANGELOG.md#19200">
+        @ebay/skin 19.20.0 release notes
+      </a>
+      · January 13, 2026
+    </li>
+  </ul>
+  <h3>@ebay/ui-core-react</h3>
+  <ul>
+    <li>
+      <a href="https://github.com/eBay/evo-web/blob/fb9f0afc147384792ad0270a5b3a6169ce4a1760/packages/ebayui-core-react/CHANGELOG.md#920">
+        @ebay/ui-core-react 9.2.0 release notes
+      </a>
+      · January 28, 2026
+    </li>
+    <li>
+      <a href="https://github.com/eBay/evo-web/blob/b20bea26d4a11fb3d92eef9a778c0ce6ae40e8d7/packages/ebayui-core-react/CHANGELOG.md#910">
+        @ebay/ui-core-react 9.1.0 release notes
+      </a>
+      · January 27, 2026
+    </li>
+    <li>
+      <a href="https://github.com/eBay/evo-web/blob/1a618b54b18144a9f4dfbde1861cfb5cae8b869b/packages/ebayui-core-react/CHANGELOG.md#900">
+        @ebay/ui-core-react 9.0.0 release notes
+      </a>
+      · January 13, 2026
+    </li>
+  </ul>
+  <h3>@evo-web/marko</h3>
+  <ul>
+    <li>
+      <a href="https://github.com/eBay/evo-web/blob/fb9f0afc147384792ad0270a5b3a6169ce4a1760/packages/evo-marko/CHANGELOG.md#017">
+        @evo-web/marko 0.1.7 release notes
+      </a>
+      · January 28, 2026
+    </li>
+    <li>
+      <a href="https://github.com/eBay/evo-web/blob/611d332552439977f899a3e68fc98eaf4639ac53/packages/evo-marko/CHANGELOG.md#016">
+        @evo-web/marko 0.1.6 release notes
+      </a>
+      · January 28, 2026
+    </li>
+    <li>
+      <a href="https://github.com/eBay/evo-web/blob/3000acbfdf24bc9c3c1f8dd1f87fdb8236ed0b7e/packages/evo-marko/CHANGELOG.md#015">
+        @evo-web/marko 0.1.5 release notes
+      </a>
+      · January 27, 2026
+    </li>
+    <li>
+      <a href="https://github.com/eBay/evo-web/blob/b20bea26d4a11fb3d92eef9a778c0ce6ae40e8d7/packages/evo-marko/CHANGELOG.md#014">
+        @evo-web/marko 0.1.4 release notes
+      </a>
+      · January 27, 2026
+    </li>
+    <li>
+      <a href="https://github.com/eBay/evo-web/blob/1a618b54b18144a9f4dfbde1861cfb5cae8b869b/packages/evo-marko/CHANGELOG.md#013">
+        @evo-web/marko 0.1.3 release notes
+      </a>
+      · January 13, 2026
+    </li>
+  </ul>
+  <h3>@evo-web/react</h3>
+  <ul>
+    <li>
+      <a href="https://github.com/eBay/evo-web/blob/b20bea26d4a11fb3d92eef9a778c0ce6ae40e8d7/packages/evo-react/CHANGELOG.md#unreleased">
+        @evo-web/react 0.0.0 release notes
+      </a>
+      · January 27, 2026
+    </li>
+  </ul>
+</div>
