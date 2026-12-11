@@ -1,0 +1,12 @@
+export interface Input<T extends { for: unknown }> {
+  value: T["for"];
+}
+
+<let/draft=undefined as T | undefined>
+// Drops a draft for good once `value` moves away from it, even if it comes back.
+<script>if (draft && draft.for !== input.value) draft = undefined;</script>
+<return=draft?.for === input.value ? draft : undefined
+  valueChange(next: T | undefined) {
+    draft = next;
+  }
+>
