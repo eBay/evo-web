@@ -1,0 +1,2 @@
+import{S as e,h as t,v as n}from"./_DxHs8lr8.js";import"./_BnohtgBm.js";import"./_DLFLtSJB.js";import"./_B2fXUzj4.js";n(`Uj0`,e=>t(e.f,`click`,function(e,t){t.ariaExpanded=t.ariaExpanded===`true`?`false`:`true`})),e();
+//# sourceMappingURL=components.video--pGA8-iO.js.map

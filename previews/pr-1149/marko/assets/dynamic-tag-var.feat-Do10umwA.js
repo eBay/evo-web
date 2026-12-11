@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-DkW27tQK.js";import{Ct as t,St as n,_t as r,xt as i}from"./dom-x9nW9diy.js";function a(){return(a=e((()=>{i(),n(),t((e,t,n,i)=>{t.BR=r(e,n),typeof i==`string`&&t.T(e=>t.S)})})))()}export{a as t};
