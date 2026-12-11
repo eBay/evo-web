@@ -1,6 +1,7 @@
 import IconButton from "<evo-icon-button>";
 import FilterChip from "<evo-filter-chip>";
 import Button, { type Input as ButtonInput } from "<evo-button>";
+import FormButton from "<evo-form-button>";
 import { type Input as MenuInput } from "<evo-menu>";
 export interface Input<Index extends number | string | (number | string)[]>
   extends
@@ -11,14 +12,11 @@ export interface Input<Index extends number | string | (number | string)[]>
   collapseOnSelect?: boolean;
   prefixId?: string;
   variant?: "form" | "button" | "icon" | "filter";
-  borderless?: boolean;
   partiallyDisabled?: ButtonInput["partiallyDisabled"];
-  priority?: "primary" | "secondary" | "tertiary" | "delete" | "none";
+  emphasis?: ButtonInput["emphasis"];
   size?: ButtonInput["size"];
-  transparent?: boolean;
   disabled?: boolean;
   split?: ButtonInput["split"];
-  noToggleIcon?: boolean;
   label?: Marko.AttrTag<Marko.HTML.Span>;
   footerButton?: Marko.AttrTag<ButtonInput>;
   reverse?: boolean;
@@ -27,15 +25,13 @@ export interface Input<Index extends number | string | (number | string)[]>
 }
 <const/{
   class: inputClass,
-  noToggleIcon: inputNoToggleIcon,
   reverse,
   detachPopover,
   fixWidth,
-  borderless,
   size,
   partiallyDisabled,
   footerButton,
-  priority: inputPriority,
+  emphasis,
   disabled,
   variant,
   item: items,
@@ -48,7 +44,6 @@ export interface Input<Index extends number | string | (number | string)[]>
   prefixId,
   split: inputSplit,
   collapseOnSelect,
-  transparent: inputTransparent,
   onKeyDown,
   onFocusOut,
   ...htmlInput
@@ -63,44 +58,28 @@ export interface Input<Index extends number | string | (number | string)[]>
 <const/focusButton=() => {
   $root().querySelector<HTMLElement>(".menu-button__button")!.focus();
 }>
-<const/{
-  tagName,
-  transparent,
-  isSelected,
-  split,
-  priority,
-  noToggleIcon,
-}=(() => {
-  let priority = null;
+<const/{ tagName, isSelected, chipVariant, split }=(() => {
   let split;
-  let noToggleIcon;
-  let transparent;
   let tagName;
   let isSelected;
+  let chipVariant;
 
   if (variant === "icon") {
     tagName = IconButton;
-    transparent = inputTransparent;
   } else if (variant === "filter") {
     tagName = FilterChip;
+    chipVariant = variant;
     isSelected = Array.isArray(selected)
       ? selected.length > 0
       : selected != null && selected !== -1;
+  } else if (variant === "form") {
+    tagName = FormButton;
   } else {
     tagName = Button;
     split = inputSplit;
-    noToggleIcon = inputNoToggleIcon;
-    priority = inputPriority;
   }
 
-  return {
-    tagName,
-    split,
-    isSelected,
-    noToggleIcon,
-    transparent,
-    priority,
-  };
+  return { tagName, split, isSelected, chipVariant };
 })()>
 
 <evo-expander/expander
@@ -141,12 +120,10 @@ export interface Input<Index extends number | string | (number | string)[]>
   <${tagName as any}
     class=[`menu-button__button`]
     size=size
-    priority=priority as ButtonInput["priority"]
-    borderless=borderless
-    variant=variant as any
+    emphasis=variant !== "filter" && emphasis
+    variant=chipVariant
     aria-haspopup="true"
     selected=isSelected
-    transparent=transparent
     aria-expanded=expander.ariaExpanded
     aria-labelledby=(
       prefixId && (variant === "icon" ? prefixId : `${prefixId} ${labelId}`)
@@ -155,6 +132,7 @@ export interface Input<Index extends number | string | (number | string)[]>
     disabled=disabled
     partiallyDisabled=partiallyDisabled
     onClick() {
+      if (partiallyDisabled) return;
       focusOnOpen = true;
       open = !open;
     }
@@ -169,7 +147,7 @@ export interface Input<Index extends number | string | (number | string)[]>
       <span id=prefixId && labelId>
         <${input.content}/>
       </span>
-      <if=!noToggleIcon>
+      <if=variant !== "form">
         <evo-icon-chevron-down-12/>
       </if>
     </else>

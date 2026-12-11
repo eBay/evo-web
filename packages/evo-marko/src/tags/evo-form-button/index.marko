@@ -1,0 +1,45 @@
+import { type Input as ButtonInput } from "<evo-button>";
+export interface Input extends Marko.HTML.Button {
+  size?: ButtonInput["size"];
+  emphasis?: Extract<ButtonInput["emphasis"], "borderless">;
+  truncate?: boolean;
+  partiallyDisabled?: ButtonInput["partiallyDisabled"];
+}
+
+<const/{
+  content,
+  class: inputClass,
+  size,
+  emphasis,
+  truncate,
+  partiallyDisabled,
+  type = "button",
+  onClick,
+  ...htmlInput
+}=input>
+
+<button
+  ...htmlInput
+  type=type
+  class=[
+    inputClass,
+    "btn",
+    "btn--form",
+    emphasis === "borderless" && "btn--borderless",
+    size && `btn--${size}`,
+    truncate && `btn--${size === "large" ? "large-" : ""}truncated`,
+  ]
+  aria-disabled=partiallyDisabled && "true"
+  onClick(e: MouseEvent, el: Element) {
+    if (partiallyDisabled) {
+      e.preventDefault();
+    } else {
+      onClick && onClick(e as any, el as any);
+    }
+  }
+>
+  <span class="btn__cell">
+    <${content}/>
+    <evo-icon-chevron-down-12/>
+  </span>
+</button>

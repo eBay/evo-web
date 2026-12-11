@@ -1,0 +1,29 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renders defaults 1`] = `
+"<button
+  class="link-button"
+  type="button"
+>
+  Link button
+</button>"
+`;
+
+exports[`renders disabled 1`] = `
+"<button
+  class="link-button"
+  disabled=""
+  type="button"
+>
+  Link button
+</button>"
+`;
+
+exports[`renders submit type 1`] = `
+"<button
+  class="link-button"
+  type="submit"
+>
+  Link button
+</button>"
+`;
