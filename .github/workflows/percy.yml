@@ -21,14 +21,10 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - uses: pnpm/action-setup@v6
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: pnpm/setup@v3
         with:
-          node-version: 'lts/*'
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+          runtime: node@lts
+          require-lockfile: true
 
       - name: Run Percy (All - Auto-approve)
         env:

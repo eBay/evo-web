@@ -113,14 +113,10 @@ jobs:
             exit 1
           fi
 
-      - uses: pnpm/action-setup@v6
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: pnpm/setup@v3
         with:
-          node-version: 'lts/*'
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+          runtime: node@lts
+          require-lockfile: true
 
       - name: Detect changed components
         id: detect
@@ -175,14 +171,10 @@ jobs:
       - name: Checkout base branch
         uses: actions/checkout@v4
 
-      - uses: pnpm/action-setup@v6
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: pnpm/setup@v3
         with:
-          node-version: 'lts/*'
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+          runtime: node@lts
+          require-lockfile: true
 
       - name: Download Storybook artifact
         uses: actions/download-artifact@v4
