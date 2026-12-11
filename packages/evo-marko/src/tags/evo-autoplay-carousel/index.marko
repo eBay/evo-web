@@ -1,0 +1,270 @@
+import {
+  isMoving,
+  measure,
+  onRest,
+  pageTarget,
+  scrolled,
+  scrollToIndex,
+  scrollToPosition,
+  shiftView,
+} from "../../common/carousel";
+import type { Control } from "../tags/evo-carousel-paddle/index.marko";
+
+export interface Playback extends Omit<
+  Marko.HTML.Button,
+  "type" | "aria-label"
+> {
+  /**
+   * The `aria-label` of the playback control while paused
+   *
+   * English default to be overridden is `"Play carousel"`
+   */
+  a11yPlayText?: string;
+  /**
+   * The `aria-label` of the playback control while playing
+   *
+   * English default to be overridden is `"Pause carousel"`
+   */
+  a11yPauseText?: string;
+}
+export interface Input extends Omit<Marko.HTML.Div, "role" | "aria-label"> {
+  /**
+   * The accessible name for the carousel
+   *
+   * Pass `null` explicitly _only_ if alternative accessibility information is present
+   */
+  a11yText: string | null;
+  item?: Marko.AttrTag<Marko.HTML.LI>;
+  previous?: Marko.AttrTag<Control>;
+  next?: Marko.AttrTag<Control>;
+  playback?: Marko.AttrTag<Playback>;
+  interval?: number;
+  itemsPerSlide?: number;
+  gap?: number | string;
+  imageTreatment?: "none" | "matte" | "large";
+  paused?: boolean;
+  pausedChange?: (paused: boolean) => void;
+  index?: number;
+  indexChange?: (index: number) => void;
+}
+
+<const/{
+  class: inputClass,
+  style: inputStyle,
+  a11yText,
+  item: items,
+  previous,
+  next,
+  playback,
+  interval = 4000,
+  itemsPerSlide = 1,
+  gap,
+  imageTreatment = "none",
+  paused: inputPaused,
+  pausedChange,
+  index,
+  indexChange,
+  "aria-roledescription": ariaRoledescription = "carousel",
+  ...htmlInput
+}=input>
+
+<const/itemList=[...(items || [])]>
+<const/inView=Math.max(Math.floor(itemsPerSlide), 1) + (itemsPerSlide % 1)>
+
+static function wrap(list: HTMLElement, direction: 1 | -1) {
+  const position = scrolled(list);
+  const width = list.clientWidth;
+  const items = measure(list);
+  const behind = items.filter((item) =>
+    direction === 1
+      ? item.end < position + 1
+      : item.start > position + width - 1,
+  );
+  if (!behind.length || behind.at(-1)!.end - behind[0].start < width - 1) {
+    return false;
+  }
+  const anchor = items.find((item) => item.end > position + 1)!;
+  // Snapping would pull the view off its anchor as the items reorder.
+  list.style.scrollSnapType = "none";
+  const orders = items.map(({ el }) => Number(el.style.order));
+  const edge =
+    direction === 1
+      ? Math.max(...orders)
+      : Math.min(...orders) - behind.length - 1;
+  behind.forEach(({ el }, i) => (el.style.order = `${edge + i + 1}`));
+  const moved = measure(list).find(({ el }) => el === anchor.el)!;
+  shiftView(list, moved.start - anchor.start);
+  return true;
+}
+
+<evo-carousel-scroll/{ atStart, atEnd, hidden }
+  list=$list
+  items=itemList
+  index:=input.index
+/>
+
+<const/page(direction: 1 | -1) {
+  const list = $list();
+  const to =
+    pageTarget(list, direction) ??
+    (wrap(list, direction)
+      ? pageTarget(list, direction)
+      : direction === 1
+        ? 0
+        : Infinity);
+  if (to !== undefined) scrollToPosition(list, to);
+}>
+
+<script>
+  const list = $list();
+  onRest(
+    list,
+    () => {
+      const wrapped = Array.from(
+        list.children as HTMLCollectionOf<HTMLElement>,
+      ).filter((item) => item.style.order);
+      if (!wrapped.length) return;
+      const leading = measure(list).find(
+        (item) => item.start > scrolled(list) - 1,
+      );
+      wrapped.forEach((item) => (item.style.order = ""));
+      if (leading) scrollToIndex(list, leading.index, "instant");
+    },
+    $signal,
+  );
+</script>
+
+<let/paused:=input.paused>
+
+<script>
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    paused = true;
+  }
+</script>
+
+<script>
+  if (!paused) {
+    const carousel = $carousel();
+    const held = () =>
+      carousel.matches(":hover") ||
+      !!carousel.querySelector(":focus-visible:not(.carousel__playback)");
+    const list = $list();
+    let timer: ReturnType<typeof setTimeout>;
+    let due = false;
+    let swiped = false;
+    const wait = () => {
+      clearTimeout(timer);
+      due = false;
+      timer = setTimeout(() => {
+        due = true;
+        if (!isMoving(list)) advance();
+      }, interval);
+    };
+    const advance = () => {
+      wait();
+      swiped = false;
+      if (!held()) page(1);
+    };
+    list.addEventListener("pointerdown", () => (swiped = true), {
+      signal: $signal,
+    });
+    onRest(
+      list,
+      () => {
+        if (swiped) wait();
+        else if (due) advance();
+        swiped = false;
+      },
+      $signal,
+    );
+    wait();
+    $signal.onabort = () => clearTimeout(timer);
+  }
+</script>
+
+<id/listId>
+
+<div/$carousel
+  ...htmlInput
+  role="group"
+  aria-roledescription=ariaRoledescription
+  aria-label=a11yText
+  class=[
+    "carousel",
+    "carousel--slides",
+    !!(inView % 1) && "carousel--peek",
+    "carousel__autoplay",
+    inputClass,
+  ]
+  style=[
+    inputStyle,
+    gap != null &&
+      `--carousel-gap: ${typeof gap === "number" ? `${gap}px` : gap}`,
+    `--carousel-items-in-view: ${inView}`,
+  ]
+>
+  <if=!(atStart && atEnd)>
+    <const/{
+      a11yPlayText = "Play carousel",
+      a11yPauseText = "Pause carousel",
+      class: playbackClass,
+      onClick: onPlaybackClick,
+      ...playbackInput
+    }=playback || ({} as Playback)>
+    <button
+      ...playbackInput
+      type="button"
+      aria-label=paused ? a11yPlayText : a11yPauseText
+      class=["carousel__playback", playbackClass]
+      onClick(e, el) {
+        paused = !paused;
+        onPlaybackClick && onPlaybackClick(e, el);
+      }
+    >
+      <if=paused>
+        <evo-icon-play-24/>
+      </if>
+      <else>
+        <evo-icon-pause-24/>
+      </else>
+    </button>
+  </if>
+  <div class=[
+    "carousel__container",
+    atStart && atEnd && "carousel__container--controls-disabled",
+  ]>
+    <evo-carousel-paddle
+      control=previous
+      direction=-1
+      listId=listId
+      onPress() {
+        page(-1);
+      }
+    />
+    <div class="carousel__viewport">
+      <ul/$list
+        id=listId
+        aria-live=paused ? "polite" : "off"
+        class=[
+          "carousel__list",
+          "carousel__list--snap",
+          "carousel__list--slides",
+          imageTreatment === "matte" && "carousel__list--image-treatment",
+          imageTreatment === "large" && "carousel__list--image-treatment-large",
+        ]
+      >
+        <for|item, i| of=itemList>
+          <li ...item inert=hidden[i]/>
+        </for>
+      </ul>
+    </div>
+    <evo-carousel-paddle
+      control=next
+      direction=1
+      listId=listId
+      onPress() {
+        page(1);
+      }
+    />
+  </div>
+</div>
