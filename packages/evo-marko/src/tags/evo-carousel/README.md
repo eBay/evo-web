@@ -7,7 +7,7 @@
     </span>
 </h1>
 
-A horizontally scrolling list of items with previous and next controls. Continuous by default, where each item sizes itself, or discrete with `itemsPerSlide`, where a set number fill the view. For a carousel that advances on a timer, use `evo-carousel-autoplay`.
+A horizontally scrolling list of items with previous and next controls. Continuous by default, where each item sizes itself, or discrete with `itemsPerSlide`, where a set number fill the view. For a carousel that advances on a timer, use `evo-autoplay-carousel`.
 
 ## Examples and Documentation
 

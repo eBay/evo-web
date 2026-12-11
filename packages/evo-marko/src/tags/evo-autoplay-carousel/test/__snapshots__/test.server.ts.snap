@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`evo-carousel-autoplay > renders an autoplaying carousel 1`] = `
+exports[`evo-autoplay-carousel > renders an autoplaying carousel 1`] = `
 "<p>
   The carousel is playing.
 </p>

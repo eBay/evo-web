@@ -2,10 +2,10 @@ import { describe, it, expect } from "vitest";
 import { render } from "@marko/testing-library";
 import { composeStories } from "@storybook/marko";
 import { snapshotHTML } from "../../../common/test-utils/snapshots";
-import * as stories from "../carousel-autoplay.stories";
+import * as stories from "../autoplay-carousel.stories";
 const { Default } = composeStories(stories);
 
-describe("evo-carousel-autoplay", () => {
+describe("evo-autoplay-carousel", () => {
   it("renders an autoplaying carousel", async () => {
     await snapshotHTML(Default);
   });

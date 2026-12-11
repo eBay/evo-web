@@ -1,6 +1,6 @@
 <h1 style='display: flex; justify-content: space-between; align-items: center;'>
     <span>
-        evo-carousel-autoplay
+        evo-autoplay-carousel
     </span>
     <span style='font-weight: normal; font-size: medium; margin-bottom: -15px;'>
         DS v1.1.0
@@ -11,9 +11,9 @@ Slides that advance on a timer, with previous, next and playback controls. It go
 
 ## Examples and Documentation
 
-- [Storybook](https://ebay.github.io/evo-web/ebayui-core/?path=/story/navigation-disclosure-evo-carousel-autoplay)
-- [Storybook Docs](https://ebay.github.io/evo-web/ebayui-core/?path=/docs/navigation-disclosure-evo-carousel-autoplay)
-- [Code Examples](https://github.com/eBay/evo-web/tree/main/packages/evo-marko/src/tags/evo-carousel-autoplay/examples)
+- [Storybook](https://ebay.github.io/evo-web/ebayui-core/?path=/story/navigation-disclosure-evo-autoplay-carousel)
+- [Storybook Docs](https://ebay.github.io/evo-web/ebayui-core/?path=/docs/navigation-disclosure-evo-autoplay-carousel)
+- [Code Examples](https://github.com/eBay/evo-web/tree/main/packages/evo-marko/src/tags/evo-autoplay-carousel/examples)
 
 ## Items out of view
 

@@ -6,7 +6,7 @@ import DefaultTemplate from "./examples/default.marko";
 import DefaultTemplateCode from "./examples/default.marko?raw";
 
 export default {
-  title: "navigation & disclosure/evo-carousel-autoplay",
+  title: "navigation & disclosure/evo-autoplay-carousel",
   component: CarouselAutoplay,
   parameters: {
     docs: {

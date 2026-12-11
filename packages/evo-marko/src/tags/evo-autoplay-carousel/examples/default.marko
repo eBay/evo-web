@@ -14,10 +14,10 @@
 
 <p>The carousel is ${paused ? "paused" : "playing"}.</p>
 
-<evo-carousel-autoplay a11yText="Featured deals" ...input paused:=paused>
+<evo-autoplay-carousel a11yText="Featured deals" ...input paused:=paused>
   <for|i| from=1 to=4>
     <@item>
       <div class="demo-carousel-banner">Slide ${i}</div>
     </@item>
   </for>
-</evo-carousel-autoplay>
+</evo-autoplay-carousel>

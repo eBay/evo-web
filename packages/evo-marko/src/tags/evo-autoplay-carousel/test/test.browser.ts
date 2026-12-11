@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, it, expect, vi } from "vitest";
 import { render, cleanup, fireEvent } from "@marko/testing-library";
 import { composeStories } from "@storybook/marko";
 import { page, userEvent } from "vitest/browser";
-import * as stories from "../carousel-autoplay.stories";
+import * as stories from "../autoplay-carousel.stories";
 const { Default } = composeStories(stories);
 
 afterEach(cleanup);
@@ -59,7 +59,7 @@ const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 const pointerAway = () =>
   userEvent.hover(document.body, { position: { x: 0, y: 0 } });
 
-describe("evo-carousel-autoplay", () => {
+describe("evo-autoplay-carousel", () => {
   beforeEach(async () => {
     component = await render(Default, { interval: 1000 });
     await settles();
