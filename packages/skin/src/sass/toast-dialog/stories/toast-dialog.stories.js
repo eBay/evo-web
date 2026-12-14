@@ -1,7 +1,8 @@
 export default { title: "Skin/Toast Dialog" };
 
 export const primaryAction = () => `
-<aside class="toast-dialog" aria-label="Notification" aria-live="polite" aria-modal="false" role="dialog">
+<button class="button button--primary dialog-button" data-makeup-for="toast-dialog-1">Show Default Toast</button>
+<div class="toast-dialog toast-dialog--transition" aria-label="Notification" aria-live="polite" aria-modal="false" role="dialog" hidden id="toast-dialog-1">
     <div class="toast-dialog__window">
         <div class="toast-dialog__header">
             <h2>User Privacy Preferences</h2>
@@ -16,14 +17,16 @@ export const primaryAction = () => `
             To help keep you safe, we recommend you change the password.</p>
         </div>
         <div class="toast-dialog__footer">
-            <button accesskey="a" class="button button--primary">Accept</button>
+            <button accesskey="a" class="button button--primary toast-dialog__cta">Accept</button>
         </div>
     </div>
-</aside>
+</div>
+<script>document.getElementById("toast-dialog-1").hidden = false;</script>
 `;
 
 export const secondaryAction = () => `
-<aside class="toast-dialog" aria-label="Notification" aria-live="polite" aria-modal="false" role="dialog">
+<button class="button button--primary dialog-button" data-makeup-for="toast-dialog-2">Show Secondary Action Toast</button>
+<div class="toast-dialog toast-dialog--transition" aria-label="Notification" aria-live="polite" aria-modal="false" role="dialog" hidden id="toast-dialog-2">
     <div class="toast-dialog__window">
         <div class="toast-dialog__header">
             <h2>User Privacy Preferences</h2>
@@ -39,15 +42,16 @@ export const secondaryAction = () => `
         </div>
         <div class="toast-dialog__footer">
             <button accesskey="d" class="button button--secondary">Dismiss</button>
-            <button accesskey="a" class="button button--primary">Accept</button>
+            <button accesskey="a" class="button button--primary toast-dialog__cta">Accept</button>
         </div>
     </div>
-</aside>
+</div>
+<script>document.getElementById("toast-dialog-2").hidden = false;</script>
 `;
 
 export const RTL = () => `
 <div dir="rtl">
-    <aside class="toast-dialog" aria-label="Notification" aria-live="polite" aria-modal="false" role="dialog">
+    <div class="toast-dialog" aria-label="Notification" aria-live="polite" aria-modal="false" role="dialog">
         <div class="toast-dialog__window">
             <div class="toast-dialog__header">
                 <h2>User Privacy Preferences</h2>
@@ -63,15 +67,15 @@ export const RTL = () => `
             </div>
             <div class="toast-dialog__footer">
                 <button accesskey="d" class="button button--secondary">Dismiss</button>
-                <button accesskey="a" class="button button--primary">Accept</button>
+                <button accesskey="a" class="button button--primary toast-dialog__cta">Accept</button>
             </div>
         </div>
-    </aside>
+    </div>
 </div>
 `;
 
 export const textSpacing = () => `
-<aside class="toast-dialog demo-a11y-text-spacing" aria-label="Notification" aria-live="polite" aria-modal="false" role="dialog">
+<div class="toast-dialog demo-a11y-text-spacing" aria-label="Notification" aria-live="polite" aria-modal="false" role="dialog">
     <div class="toast-dialog__window">
         <div class="toast-dialog__header">
             <h2>User Privacy Preferences</h2>
@@ -87,14 +91,14 @@ export const textSpacing = () => `
         </div>
         <div class="toast-dialog__footer">
             <button accesskey="d" class="button button--secondary">Dismiss</button>
-            <button accesskey="a" class="button button--primary">Accept</button>
+            <button accesskey="a" class="button button--primary toast-dialog__cta">Accept</button>
         </div>
     </div>
-</aside>
+</div>
 `;
 
 export const primaryActionWithHeaderOverflow = () => `
-<aside class="toast-dialog" aria-label="Notification" aria-live="polite" aria-modal="false" role="dialog">
+<div class="toast-dialog" aria-label="Notification" aria-live="polite" aria-modal="false" role="dialog">
     <div class="toast-dialog__window">
         <div class="toast-dialog__header">
             <h2>User Privacy Preferences but with a title that's super long so it wraps to the next line. No dialog header should ever be this long.</h2>
@@ -109,8 +113,8 @@ export const primaryActionWithHeaderOverflow = () => `
             To help keep you safe, we recommend you change the password.</p>
         </div>
         <div class="toast-dialog__footer">
-            <button accesskey="a" class="button button--primary">Accept</button>
+            <button accesskey="a" class="button button--primary toast-dialog__cta">Accept</button>
         </div>
     </div>
-</aside>
+</div>
 `;
