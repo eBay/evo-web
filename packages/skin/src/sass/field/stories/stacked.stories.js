@@ -403,7 +403,7 @@ export const listboxButtonError = () => `
 <span class="field">
     <label
         class="field__label field__label--stacked"
-        for="field-listbox-button-1"
+        id="field-listbox-button-1-label"
     >Listbox Button 1</label>
     <div class="field__control">
         <span
@@ -415,11 +415,12 @@ export const listboxButtonError = () => `
                 style="min-width: 150px"
                 aria-expanded="false"
                 aria-haspopup="listbox"
+                aria-labelledby="field-listbox-button-1-label field-listbox-button-1-prefix field-listbox-button-1-value"
                 aria-describedby="field-listbox-button-1-description"
             >
                 <span class="button__cell">
-                    <span class="button__label">Color:</span>
-                    <span class="button__text">-</span>
+                    <span class="button__label" id="field-listbox-button-1-prefix">Color:</span>
+                    <span class="button__text" id="field-listbox-button-1-value">-</span>
                     <svg
                         class="icon icon--12"
                         height="10"

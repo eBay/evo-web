@@ -202,9 +202,7 @@ export const phoneInput = () => `
         data-listbox-button-prefix="Country: " aria-label="Country: United States of America (+1)">
         <span class="button__cell">
         <span class="button__text">
-            <svg class="flag flag--us" focusable="false" height="18" width="24" aria-hidden="true" data-country-code="1">
-            <use href="#flag-us"></use>
-            </svg>
+            <span class="fflag fflag--us" data-country-code="1"></span>
         </span>
         <svg class="icon icon--12" focusable="false" height="10" width="14" aria-hidden="true">
             <use href="#icon-chevron-down-12"></use>
@@ -215,9 +213,7 @@ export const phoneInput = () => `
         <div class="listbox-button__options" role="listbox" aria-label="Country">
         <div class="listbox-button__option" role="option">
             <span class="listbox-button__value">
-            <svg class="flag flag--al" focusable="false" height="18" width="24" aria-hidden="true" data-country-code="355">
-                <use href="#flag-al"></use>
-            </svg>
+            <span class="fflag fflag--al" data-country-code="355"></span>
             <span>Albania</span>
             <span>(+355)</span>
             </span>
@@ -227,9 +223,7 @@ export const phoneInput = () => `
         </div>
         <div class="listbox-button__option" role="option">
             <span class="listbox-button__value">
-            <svg class="flag flag--in" focusable="false" height="18" width="24" aria-hidden="true" data-country-code="91">
-                <use href="#flag-in"></use>
-            </svg>
+            <span class="fflag fflag--in" data-country-code="91"></span>
             <span>India</span>
             <span>(+91)</span>
             </span>
@@ -239,9 +233,7 @@ export const phoneInput = () => `
         </div>
         <div class="listbox-button__option" role="option">
             <span class="listbox-button__value">
-            <svg class="flag flag--sh" focusable="false" height="18" width="24" aria-hidden="true" data-country-code="290">
-                <use href="#flag-sh"></use>
-            </svg>
+            <span class="fflag fflag--sh" data-country-code="290"></span>
             <span>Saint Helena, Ascension and Tristan da Cunha</span>
             <span>(+290)</span>
             </span>
@@ -251,9 +243,7 @@ export const phoneInput = () => `
         </div>
         <div class="listbox-button__option" role="option">
             <span class="listbox-button__value">
-            <svg class="flag flag--gb" focusable="false" height="18" width="24" aria-hidden="true" data-country-code="44">
-                <use href="#flag-gb"></use>
-            </svg>
+            <span class="fflag fflag--gb" data-country-code="44"></span>
             <span>United Kingdom</span>
             <span>(+44)</span>
             </span>
@@ -263,9 +253,7 @@ export const phoneInput = () => `
         </div>
         <div class="listbox-button__option" role="option" aria-selected="true">
             <span class="listbox-button__value">
-            <svg class="flag flag--us" focusable="false" height="18" width="24" aria-hidden="true" data-country-code="1">
-                <use href="#flag-us"></use>
-            </svg>
+            <span class="fflag fflag--us" data-country-code="1"></span>
             <span>United States of America</span>
             <span>(+1)</span>
             </span>

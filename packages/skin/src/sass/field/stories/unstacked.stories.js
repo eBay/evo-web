@@ -137,7 +137,7 @@ export const disabled = () => `
 <span class="field field--align-top">
     <label class="field__label field__label--disabled" for="field-disabled-4">Field 4</label>
     <span class="field__control textbox">
-        <textarea class="textbox__control" id="field-disabled-4" placeholder="placeholder text"></textarea>
+        <textarea class="textbox__control" id="field-disabled-4" placeholder="placeholder text" disabled></textarea>
     </span>
 </span>
 `;
