@@ -7,7 +7,7 @@ export const collapsed = () => `
             <use href="#icon-information-16"></use>
         </svg>
     </button>
-    <div class="infotip__overlay">
+    <div class="infotip__overlay" style="top: 30px; left: -6px">
         <span class="infotip__pointer infotip__pointer--top-left"></span>
         <div class="infotip__mask">
             <div class="infotip__cell">

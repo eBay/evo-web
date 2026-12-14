@@ -8,7 +8,7 @@ export const confirmation = () => `
         </svg>
     </span>
     <span class="inline-notice__main">
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        <p>Your price has been updated.</p>
     </span>
 </div>
 `;
@@ -36,7 +36,7 @@ export const attention = () => `
         </svg>
     </span>
     <span class="inline-notice__main">
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        <p><a href="https://www.ebay.com">Add required aspects</a> to keep item alive.</p>
     </span>
 </div>
 `;
@@ -49,7 +49,7 @@ export const information = () => `
         </svg>
     </span>
     <span class="inline-notice__main">
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        <p><a href="https://www.ebay.com">Send offers</a> to interested buyers.</p>
     </span>
 </div>
 `;
@@ -62,7 +62,7 @@ export const warning = () => `
         </svg>
     </span>
     <span class="inline-notice__main">
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        <p>Your draft will expire soon.</p>
     </span>
 </div>
 `;
@@ -70,7 +70,7 @@ export const warning = () => `
 export const general = () => `
 <div class="inline-notice">
     <span class="inline-notice__main">
-        <p>Your price has been updated. <a href="http://www.ebay.com">Dismiss</a></p>
+        <p>Your price has been updated. <button class="link-button" type="button">Dismiss</button></p>
     </span>
 </div>
 `;

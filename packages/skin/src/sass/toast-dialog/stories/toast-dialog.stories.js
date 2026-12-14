@@ -17,7 +17,7 @@ export const primaryAction = () => `
             To help keep you safe, we recommend you change the password.</p>
         </div>
         <div class="toast-dialog__footer">
-            <button accesskey="a" class="button button--primary">Accept</button>
+            <button accesskey="a" class="button button--primary toast-dialog__cta">Accept</button>
         </div>
     </div>
 </div>
@@ -42,7 +42,7 @@ export const secondaryAction = () => `
         </div>
         <div class="toast-dialog__footer">
             <button accesskey="d" class="button button--secondary">Dismiss</button>
-            <button accesskey="a" class="button button--primary">Accept</button>
+            <button accesskey="a" class="button button--primary toast-dialog__cta">Accept</button>
         </div>
     </div>
 </div>
@@ -67,7 +67,7 @@ export const RTL = () => `
             </div>
             <div class="toast-dialog__footer">
                 <button accesskey="d" class="button button--secondary">Dismiss</button>
-                <button accesskey="a" class="button button--primary">Accept</button>
+                <button accesskey="a" class="button button--primary toast-dialog__cta">Accept</button>
             </div>
         </div>
     </div>
@@ -91,7 +91,7 @@ export const textSpacing = () => `
         </div>
         <div class="toast-dialog__footer">
             <button accesskey="d" class="button button--secondary">Dismiss</button>
-            <button accesskey="a" class="button button--primary">Accept</button>
+            <button accesskey="a" class="button button--primary toast-dialog__cta">Accept</button>
         </div>
     </div>
 </div>
@@ -113,7 +113,7 @@ export const primaryActionWithHeaderOverflow = () => `
             To help keep you safe, we recommend you change the password.</p>
         </div>
         <div class="toast-dialog__footer">
-            <button accesskey="a" class="button button--primary">Accept</button>
+            <button accesskey="a" class="button button--primary toast-dialog__cta">Accept</button>
         </div>
     </div>
 </div>
