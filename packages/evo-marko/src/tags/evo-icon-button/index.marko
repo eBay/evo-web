@@ -8,7 +8,7 @@ export interface Input
   extends
     Omit<Marko.HTML.Button, "aria-label">,
     Omit<Marko.HTML.A, "type" | `on${string}` | "aria-label"> {
-  badge?: Marko.AttrTag<Omit<BadgeInput, "a11yText" | "type">>;
+  badge?: Marko.AttrTag<Omit<BadgeInput, "a11yText" | "role">>;
   href?: string;
   transparent?: boolean;
   priority?: ButtonInput["priority"];
@@ -62,6 +62,6 @@ export interface Input
 >
   <${content}/>
   <if=badge>
-    <evo-badge ...badge type="icon" aria-hidden="true" a11yText=null/>
+    <evo-badge ...badge role=null aria-hidden="true" a11yText=null/>
   </if>
 </>

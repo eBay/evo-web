@@ -11,7 +11,7 @@ Quick reference for npm scripts and testing patterns in the evo-web monorepo.
 
 ```bash
 # Install dependencies (includes Playwright with chromium)
-npm install
+pnpm install
 
 # Build all packages in correct order + run tests
 npm run build
@@ -38,26 +38,26 @@ npm start
 
 ```bash
 # Build specific package (useful for single-package development)
-npm run build -w packages/skin
-npm run build -w packages/ebayui-core
-npm run build -w packages/evo-marko
-npm run build -w packages/ebayui-core-react
-npm run build -w packages/evo-react
+pnpm --filter ./packages/skin run build
+pnpm --filter ./packages/ebayui-core run build
+pnpm --filter ./packages/evo-marko run build
+pnpm --filter ./packages/ebayui-core-react run build
+pnpm --filter ./packages/evo-react run build
 
 # Test specific package
-npm test -w packages/ebayui-core
+pnpm --filter ./packages/ebayui-core test
 
 # Test one component (path is relative to the package)
-npm test -w packages/evo-marko -- src/tags/evo-button
-npm test -w packages/evo-react -- src/button
+pnpm --filter ./packages/evo-marko test src/tags/evo-button
+pnpm --filter ./packages/evo-react test src/button
 
 # Update visual snapshots (Marko packages)
-npm run update-snapshots -w packages/ebayui-core
+pnpm --filter ./packages/ebayui-core run update-snapshots
 
 # Start Storybook (per package)
-npm run storybook -w packages/skin
-npm run storybook -w packages/ebayui-core
-npm run storybook -w packages/ebayui-core-react
+pnpm --filter ./packages/skin run storybook
+pnpm --filter ./packages/ebayui-core run storybook
+pnpm --filter ./packages/ebayui-core-react run storybook
 ```
 
 ## Test File Locations & Patterns

@@ -1,0 +1,125 @@
+<div class="guides-landing-content">
+  <newsletter-banner month="March" year=2026/>
+  <p>
+    Accordion headers can now include a leading icon, and opening or closing a
+    panel no longer makes its contents jump during the animation. React’s three
+    tip components also move to Floating UI for positioning.
+    <a href="https://github.com/eBay/evo-web/pull/535">#535</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/552">#552</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/566">#566</a>
+  </p>
+  <div class="section-title">
+    <div class="section-title__title-container">
+      <h2 class="section-title__title">Accordion headers and icons</h2>
+    </div>
+  </div>
+  <p>
+    Use the leading icon slot to put an icon beside the accordion label. Skin
+    adjusts the transition as the panel opens and closes. A separate icon fix
+    corrects mismatched SVG identifiers and view boxes so affected icons draw in
+    the intended bounds.
+    <a href="https://github.com/eBay/evo-web/pull/535">#535</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/552">#552</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/569">#569</a>
+  </p>
+  <div class="section-title">
+    <div class="section-title__title-container">
+      <h2 class="section-title__title">Video and popover fixes</h2>
+    </div>
+  </div>
+  <p>
+    Starting a video no longer forces it into fullscreen. The play and pause
+    controls also handle a missing reference without throwing an error.
+    <a href="https://github.com/eBay/evo-web/pull/545">#545</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/547">#547</a>
+  </p>
+  <p>
+    In legacy React, tooltips, infotips and tourtips use Floating UI. The legacy
+    Marko core package waits for the positioning library to finish loading
+    before calling it. Its Marko peer dependency changes from
+    <code class="highlight">^5.31.12</code> to
+    <code class="highlight">^5.38.29</code>. <a href="https://github.com/eBay/evo-web/pull/566">
+      #566
+    </a> <a href="https://github.com/eBay/evo-web/pull/560">#560</a> <a href="https://github.com/eBay/evo-web/pull/553">#553</a>
+  </p>
+  <div class="section-title">
+    <div class="section-title__title-container">
+      <h2 class="section-title__title">Storybook and localization</h2>
+    </div>
+  </div>
+  <p>
+    The Marko Storybook descriptions now identify accessibility strings that
+    need localization. When you supply a label such as the text for a close
+    button, the example calls out that the text should be in the reader’s
+    language. The Evo Marko stories were reorganized across components, and the
+    legacy React stories gained documentation and corrected examples.
+    <a href="https://github.com/eBay/evo-web/pull/555">#555</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/534">#534</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/575">#575</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/584">#584</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/589">#589</a>
+  </p>
+  <p>
+    The native dialog styling, Evo React icons and React bar chart also merged
+    in March. Their package releases followed in April.
+    <a href="https://github.com/eBay/evo-web/pull/506">#506</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/563">#563</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/588">#588</a>
+  </p>
+  <div class="section-title">
+    <div class="section-title__title-container">
+      <h2 class="section-title__title">Package releases</h2>
+    </div>
+  </div>
+  <h3>@ebay/ebayui-core</h3>
+  <ul>
+    <li>
+      <a href="https://github.com/eBay/evo-web/blob/ad17000f70c6a92992af762d6dadb177ea4dc768/packages/ebayui-core/CHANGELOG.md#1660">
+        @ebay/ebayui-core 16.6.0 release notes
+      </a>
+      · March 18, 2026
+    </li>
+    <li>
+      <a href="https://github.com/eBay/evo-web/blob/ee0a8c8bcf7f101adb700a2580062a261e6cffb0/packages/ebayui-core/CHANGELOG.md#1653">
+        @ebay/ebayui-core 16.5.3 release notes
+      </a>
+      · March 11, 2026
+    </li>
+    <li>
+      <a href="https://github.com/eBay/evo-web/blob/eda022568bfc956dc18b7dca12858688fe749cd9/packages/ebayui-core/CHANGELOG.md#1652">
+        @ebay/ebayui-core 16.5.2 release notes
+      </a>
+      · March 3, 2026
+    </li>
+    <li>
+      <a href="https://github.com/eBay/evo-web/blob/a917a0a9d26dd3958a8e0ccb032e1ab1e9cc57bc/packages/ebayui-core/CHANGELOG.md#1651">
+        @ebay/ebayui-core 16.5.1 release notes
+      </a>
+      · March 2, 2026
+    </li>
+  </ul>
+  <h3>@ebay/skin</h3>
+  <ul>
+    <li>
+      <a href="https://github.com/eBay/evo-web/blob/ad17000f70c6a92992af762d6dadb177ea4dc768/packages/skin/CHANGELOG.md#19230">
+        @ebay/skin 19.23.0 release notes
+      </a>
+      · March 18, 2026
+    </li>
+  </ul>
+  <h3>@ebay/ui-core-react</h3>
+  <ul>
+    <li>
+      <a href="https://github.com/eBay/evo-web/blob/ad17000f70c6a92992af762d6dadb177ea4dc768/packages/ebayui-core-react/CHANGELOG.md#940">
+        @ebay/ui-core-react 9.4.0 release notes
+      </a>
+      · March 18, 2026
+    </li>
+    <li>
+      <a href="https://github.com/eBay/evo-web/blob/a917a0a9d26dd3958a8e0ccb032e1ab1e9cc57bc/packages/ebayui-core-react/CHANGELOG.md#931">
+        @ebay/ui-core-react 9.3.1 release notes
+      </a>
+      · March 2, 2026
+    </li>
+  </ul>
+</div>

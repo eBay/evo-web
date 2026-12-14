@@ -140,7 +140,7 @@ export const disabledIcon = () => `
 export const disabledIconColored = () => `
 <button type="button" class="toggle-button toggle-button--gallery-layout" aria-pressed="false" disabled>
     <span class="toggle-button__icon">
-        <svg aria-hidden="true" class="icon icon--32-colored" height="64" width="64">
+        <svg aria-hidden="true" class="icon icon--32-colored" height="32" width="50">
             <use href="#icon-mastercard-32-colored"></use>
         </svg>
     </span>

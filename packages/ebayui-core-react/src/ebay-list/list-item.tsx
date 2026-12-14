@@ -20,7 +20,12 @@ const EbayListItem: FC<EbayListItemProps> = ({
     onClick,
     ...rest
 }) => {
-    if (separator) return <hr />;
+    if (separator)
+        return (
+            <li>
+                <hr />
+            </li>
+        );
 
     // Find leading and trailing components
     const leadingChild = findComponent(children, EbayListItemLeading);

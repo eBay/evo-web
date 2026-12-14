@@ -96,6 +96,16 @@ const EbayNumberInput: FC<EbayNumberInputProps> = (props) => {
 
     const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>, eventProps: { value: string }) => {
         onKeyDown(e, { value: Number(eventProps.value) });
+
+        const inc = e.key === "ArrowUp" ? 1 : e.key === "ArrowDown" ? -1 : 0;
+        if (inc && !rest.readOnly && !e.defaultPrevented) {
+            const newValue = checkBoundary(inputValue, inc);
+
+            e.preventDefault();
+            e.currentTarget.value = String(newValue);
+            setInputValue(newValue);
+            onInputChange(e as unknown as React.ChangeEvent<HTMLInputElement>, { value: newValue });
+        }
     };
 
     const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>, eventProps: { value: string }) => {
@@ -121,8 +131,6 @@ const EbayNumberInput: FC<EbayNumberInputProps> = (props) => {
         >
             <EbayTextbox
                 {...rest}
-                max={max}
-                min={min}
                 onBlur={handleBlur}
                 onChange={handleInputChange}
                 onFocus={handleFocus}
@@ -130,7 +138,12 @@ const EbayNumberInput: FC<EbayNumberInputProps> = (props) => {
                 onKeyDown={handleKeyDown}
                 onKeyPress={handleKeyPress}
                 onKeyUp={handleKeyUp}
-                type="number"
+                type="text"
+                inputMode="numeric"
+                role="spinbutton"
+                aria-valuenow={inputValue}
+                aria-valuemin={min}
+                aria-valuemax={Number.isFinite(max) ? max : undefined}
                 value={inputValue}
             >
                 <EbayTextboxPrefixIcon>
