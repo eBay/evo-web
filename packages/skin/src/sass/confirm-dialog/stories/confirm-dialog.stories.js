@@ -3,7 +3,7 @@ export default { title: "Skin/Confirm Dialog" };
 export const base = () => `
 <button class="button button--primary dialog-button" data-makeup-for="confirm-dialog-0" type="button">Open Confirm Dialog</button>
 <div aria-labelledby="confirm-dialog-title" aria-modal="true" class="confirm-dialog confirm-dialog--mask-fade" role="dialog" hidden id="confirm-dialog-0">
-    <div class="confirm-dialog__window confirm-dialog__window--fade">
+    <div class="confirm-dialog__window confirm-dialog__window--animate">
         <div class="confirm-dialog__header">
             <h2 id="confirm-dialog-title" class="confirm-dialog__title">Delete Address?</h2>
         </div>
@@ -21,7 +21,7 @@ export const base = () => `
 
 export const textSpacing = () => `
 <div aria-labelledby="confirm-dialog-title" aria-modal="true" class="confirm-dialog confirm-dialog--mask-fade demo-a11y-text-spacing" role="dialog">
-    <div class="confirm-dialog__window confirm-dialog__window--fade">
+    <div class="confirm-dialog__window confirm-dialog__window--animate">
         <div class="confirm-dialog__header">
             <h2 id="confirm-dialog-title" class="confirm-dialog__title">Delete Address?</h2>
         </div>
@@ -38,7 +38,7 @@ export const textSpacing = () => `
 
 export const baseWithHeaderOverflow = () => `
 <div aria-labelledby="confirm-dialog-title" aria-modal="true" class="confirm-dialog confirm-dialog--mask-fade" role="dialog">
-    <div class="confirm-dialog__window confirm-dialog__window--fade">
+    <div class="confirm-dialog__window confirm-dialog__window--animate">
         <div class="confirm-dialog__header">
             <h2 id="confirm-dialog-title" class="confirm-dialog__title">This title is long enough that it needs to wrap into multiple lines. No dialog header should ever be this long.</h2>
         </div>

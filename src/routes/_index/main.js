@@ -268,7 +268,9 @@ document.querySelectorAll(".dialog-button").forEach(function (el) {
   } else if (dialogClassList.contains("lightbox-dialog--input")) {
     dialogWidget = new InputDialog(dialogEl);
   } else if (dialogClassList.contains("snackbar-dialog")) {
-    dialogWidget = new SnackbarDialog(dialogEl);
+    dialogWidget = new SnackbarDialog(dialogEl, {
+      closeButtonSelector: ".snackbar-dialog__close",
+    });
   } else if (dialogClassList.contains("toast-dialog")) {
     dialogWidget = new ToastDialog(dialogEl);
   } else if (dialogClassList.contains("panel-dialog")) {

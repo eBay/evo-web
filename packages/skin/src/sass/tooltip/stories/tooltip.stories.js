@@ -7,8 +7,8 @@ export const collapsed = () => `
             <use href="#icon-settings-24"></use>
         </svg>
     </button>
-    <div class="tooltip__overlay" id="tooltip-0" role="tooltip" style="bottom: calc(100% + 12px); left: 0">
-        <span class="tooltip__pointer tooltip__pointer--bottom-left"></span>
+    <div class="tooltip__overlay" id="tooltip-0" role="tooltip" style="top: 48px; left: 4px">
+        <span class="tooltip__pointer tooltip__pointer--top-left"></span>
         <div class="tooltip__mask">
             <div class="tooltip__cell">
                 <div class="tooltip__content">

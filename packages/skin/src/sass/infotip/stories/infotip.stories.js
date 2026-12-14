@@ -15,7 +15,7 @@ export const collapsed = () => `
                     <h3 class="infotip__heading">Infotip</h3>
                     <p>Here's a tip to help you be successful at your task.</p>
                 </span>
-                <button class="icon-button infotip__close" type="button" aria-label="Dismiss infotip">
+                <button class="icon-button icon-button--transparent infotip__close" type="button" aria-label="Dismiss infotip">
                     <svg class="icon icon--16" height="24" width="24" aria-hidden="true">
                         <use href="#icon-close-16"></use>
                     </svg>
