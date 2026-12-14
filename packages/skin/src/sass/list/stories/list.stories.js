@@ -272,7 +272,7 @@ export const withDivider = () => `
                 <span class="list__body"> Item 1 </span>
             </div>
         </li>
-        <hr />
+        <li><hr /></li>
         <li>
             <div>
                 <span class="list__leading">
@@ -303,7 +303,7 @@ export const withDivider = () => `
                 <span class="list__body"> Item 4 </span>
             </div>
         </li>
-        <hr />
+        <li><hr /></li>
         <li>
             <div>
                 <span class="list__leading">

@@ -1,8 +1,9 @@
 import { symbol } from "./symbol";
-
-import type { Input as IconInput } from "../../component-browser";
+import type { Input as IconInput } from "../../index.marko";
 export type Input = Omit<IconInput, `_${string}`>;
 <ebay-icon
+    width="84"
+    height="16"
     ...input
     _name="psa-vault-16-colored"
     _size="16-colored"

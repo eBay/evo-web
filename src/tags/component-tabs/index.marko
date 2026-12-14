@@ -91,13 +91,15 @@ export interface Input {
           <li class="navigation-tabs__item">
             <a href=componentUrls?.marko target="_blank">
               Marko Storybook
-              <span
-                class=badgeClass
-                role="img"
-                aria-label=`Marko version ${dsComponent?.markoVersion || ""}`
-              >
-                ${dsComponent?.markoVersion || ""}
-              </span>
+              <if=dsComponent?.markoVersion>
+                <span
+                  class=badgeClass
+                  role="img"
+                  aria-label=`Marko version ${dsComponent.markoVersion}`
+                >
+                  ${dsComponent.markoVersion}
+                </span>
+              </if>
               <svg
                 class="icon icon--16"
                 height="16"
@@ -113,13 +115,15 @@ export interface Input {
           <li class="navigation-tabs__item">
             <a href=componentUrls?.react target="_blank">
               React Storybook
-              <span
-                class=badgeClass
-                role="img"
-                aria-label=`React version ${dsComponent?.reactVersion || ""}`
-              >
-                ${dsComponent?.reactVersion || ""}
-              </span>
+              <if=dsComponent?.reactVersion>
+                <span
+                  class=badgeClass
+                  role="img"
+                  aria-label=`React version ${dsComponent.reactVersion}`
+                >
+                  ${dsComponent.reactVersion}
+                </span>
+              </if>
               <svg
                 class="icon icon--16"
                 height="16"

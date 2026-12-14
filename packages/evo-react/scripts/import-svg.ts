@@ -38,6 +38,16 @@ function camelCased(str: string): string {
     .replace(/-([a-z])/g, (_, char) => char.toUpperCase());
 }
 
+// Without a natural size, Skin's `width: fit-content` on colored icons is 0 in Safari.
+function getSizeAttrs(id: string, viewBox = ""): string {
+  if (!id.endsWith("-colored")) return "";
+  const [, , width, height] = viewBox.trim().split(/[\s,]+/);
+  if (!(Number(width) > 0 && Number(height) > 0)) {
+    throw new Error(`Colored icon "${id}" has no usable viewBox`);
+  }
+  return ` width="${width}" height="${height}"`;
+}
+
 function saveIconComponents(svgFile: string): void {
   const svgSymbols = parseSVG(svgFile);
   const symbolsData = svgSymbols
@@ -47,6 +57,7 @@ function saveIconComponents(svgFile: string): void {
       symbolId: symbol.attributes.id,
       content: stringify(symbol),
       type: "icon",
+      viewBox: symbol.attributes.viewBox as string | undefined,
     }));
 
   // Clean up old icons
@@ -89,7 +100,7 @@ import type { EvoIconComponentProps } from "./types";
 const SYMBOL = \`${data.content}\`;
 
 export function ${iconComponentName}(props: EvoIconComponentProps) {
-  return <EvoIcon {...props} __name="${iconNameCamelCase}" __symbol={SYMBOL}${data.symbolId === `icon-${data.id}` ? "" : ` __symbolId="${data.symbolId}"`} />;
+  return <EvoIcon${getSizeAttrs(data.id, data.viewBox)} {...props} __name="${iconNameCamelCase}" __symbol={SYMBOL}${data.symbolId === `icon-${data.id}` ? "" : ` __symbolId="${data.symbolId}"`} />;
 }
 `;
 

@@ -121,8 +121,14 @@ import { urls } from "../../../../data";
     with the size associated with each icon.
   </p>
   <p>
-    For colored icons use <code>icon--24-colored</code> These will set the
-    height, and the width will align with the aspect ratio
+    For colored icons use <code>icon--24-colored</code>. These set the height, and
+    the width follows the icon's aspect ratio.
+  </p>
+  <p>
+    Give each colored icon <code>width</code> and <code>height</code> attributes
+    matching its <code>viewBox</code>, so every browser knows that ratio. For example,
+    <code>icon-mastercard-24-colored</code> has a <code>0 0 38 24</code> viewBox,
+    so use <code>width="38" height="24"</code>.
   </p>
 
   <p>
@@ -233,7 +239,7 @@ import { urls } from "../../../../data";
         aria-label="Disabled icon example"
         class="icon icon--24-colored icon--disabled"
         height="24"
-        width="24"
+        width="38"
         role="img"
       >
         <icon-symbol name="mastercard-24-colored"/>
@@ -242,7 +248,7 @@ import { urls } from "../../../../data";
   </div>
 
   <highlight-code type="html">
-    <svg class="icon icon--24-colored icon--disabled" height="24" width="24">
+    <svg class="icon icon--24-colored icon--disabled" height="24" width="38">
       <use href="#icon-mastercard-24-colored"/>
     </svg>
   </highlight-code>

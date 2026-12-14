@@ -32,9 +32,9 @@ This section includes information on system requirements, running the local serv
 ### System Requirements
 
 - [Node.js](https://nodejs.org/en/) (v18+ preferred)
-- Preferably yarn (`npm i -g yarn`), but npm should work as well
+- [pnpm](https://pnpm.io/installation)
 
-Clone this repo to your local environment then run `yarn` or `npm i` to install all dependencies.
+Clone this repo to your local environment then run `pnpm install` to install all dependencies.
 
 ### Local Server with Storybook
 

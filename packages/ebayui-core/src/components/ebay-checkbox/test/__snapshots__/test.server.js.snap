@@ -26,15 +26,13 @@ exports[`passes through additional html attributes 2`] = `
     class="checkbox__icon"
     hidden=""
   >
-    <!--M#s0-5-0-->
     <svg
       aria-hidden="true"
       class="checkbox__unchecked"
-      data-marko-key="@svg s0-5-0"
-      focusable="false"
     >
+      <!--M#s0-5-0-1-->
       <defs
-        data-marko-key="@defs s0-5-0"
+        data-marko-key="@defs s0-5-0-1"
       >
         <symbol
           id="icon-checkbox-unchecked-18"
@@ -45,20 +43,18 @@ exports[`passes through additional html attributes 2`] = `
           />
         </symbol>
       </defs>
+      <!--M/-->
       <use
         href="#icon-checkbox-unchecked-18"
       />
     </svg>
-    <!--M/-->
-    <!--M#s0-6-0-->
     <svg
       aria-hidden="true"
       class="checkbox__checked"
-      data-marko-key="@svg s0-6-0"
-      focusable="false"
     >
+      <!--M#s0-6-0-1-->
       <defs
-        data-marko-key="@defs s0-6-0"
+        data-marko-key="@defs s0-6-0-1"
       >
         <symbol
           id="icon-checkbox-checked-18"
@@ -69,11 +65,11 @@ exports[`passes through additional html attributes 2`] = `
           />
         </symbol>
       </defs>
+      <!--M/-->
       <use
         href="#icon-checkbox-checked-18"
       />
     </svg>
-    <!--M/-->
   </span>
 </span>
 `;
@@ -108,15 +104,13 @@ exports[`renders default checkbox 2`] = `
     class="checkbox__icon"
     hidden=""
   >
-    <!--M#s0-5-0-->
     <svg
       aria-hidden="true"
       class="checkbox__unchecked"
-      data-marko-key="@svg s0-5-0"
-      focusable="false"
     >
+      <!--M#s0-5-0-1-->
       <defs
-        data-marko-key="@defs s0-5-0"
+        data-marko-key="@defs s0-5-0-1"
       >
         <symbol
           id="icon-checkbox-unchecked-18"
@@ -127,20 +121,18 @@ exports[`renders default checkbox 2`] = `
           />
         </symbol>
       </defs>
+      <!--M/-->
       <use
         href="#icon-checkbox-unchecked-18"
       />
     </svg>
-    <!--M/-->
-    <!--M#s0-6-0-->
     <svg
       aria-hidden="true"
       class="checkbox__checked"
-      data-marko-key="@svg s0-6-0"
-      focusable="false"
     >
+      <!--M#s0-6-0-1-->
       <defs
-        data-marko-key="@defs s0-6-0"
+        data-marko-key="@defs s0-6-0-1"
       >
         <symbol
           id="icon-checkbox-checked-18"
@@ -151,11 +143,11 @@ exports[`renders default checkbox 2`] = `
           />
         </symbol>
       </defs>
+      <!--M/-->
       <use
         href="#icon-checkbox-checked-18"
       />
     </svg>
-    <!--M/-->
   </span>
 </span>
 `;

@@ -1,5 +1,31 @@
 # @evo-web/marko
 
+## 0.10.2
+
+### Patch Changes
+
+- [#1175](https://github.com/eBay/evo-web/pull/1175) [`0b8748d`](https://github.com/eBay/evo-web/commit/0b8748d80661a9554fab19aaae0bc60d0f49331c) Thanks [@LuLaValva](https://github.com/LuLaValva)! - Colored icons now get `width` and `height` attributes from their symbol's `viewBox`, so their width follows their aspect ratio, as Skin documents for `icon--{size}-colored`. Previously they rendered 0px wide in Safari; in Chrome the icon looked right but sat in a 300px-wide box, which now shrinks to the icon's real width.
+  
+  In `@evo-web/react`, colored icons also use the `icon--{size}-colored` class instead of the square `icon--{size}`, so they change from a square box to their real width (a 24px Afterpay icon goes from 24px to 38px wide), and the `EvoVideo` play button goes from 64×32px to 64×64px, matching `@ebay/ebayui-core`.
+
+## 0.10.1
+
+### Patch Changes
+
+- [#1172](https://github.com/eBay/evo-web/pull/1172) [`47d0ea1`](https://github.com/eBay/evo-web/commit/47d0ea1a3846108ac3405671796f482d4708636f) Thanks [@LuLaValva](https://github.com/LuLaValva)! - Remove the internal `type` input from `evo-badge`/`EvoBadge` (and the `BadgeType` export from `@evo-web/react/badge`). The badge now accepts `role`, defaulting to `"img"`; pass `null` to render it without a role.
+
+- [#1123](https://github.com/eBay/evo-web/pull/1123) [`3dec11d`](https://github.com/eBay/evo-web/commit/3dec11d852b39a0df42403e9264603c73603658c) Thanks [@LuLaValva](https://github.com/LuLaValva)! - Add disabled state styles to filter-chip (default, selected, anchor, expressive and menu). The hover, focus and pressed state layer no longer applies to disabled anchors (no `href`, or `aria-disabled="true"`) in any component. evo-marko and evo-react filter chips use `aria-pressed` instead of `aria-selected` for their selected state, matching Skin.
+
+- [#1131](https://github.com/eBay/evo-web/pull/1131) [`63b4c13`](https://github.com/eBay/evo-web/commit/63b4c1352c8d4802ab4d68956ab115e548702cbd) Thanks [@LuLaValva](https://github.com/LuLaValva)! - Date inputs and the calendar read date order, separators and the first day of the week from `Intl` instead of a bundled CLDR snapshot, and placeholders use the initials of the localized part names.
+
+- [#1163](https://github.com/eBay/evo-web/pull/1163) [`8504dfd`](https://github.com/eBay/evo-web/commit/8504dfd9eed90eb8ed052af330d3dbc421bacc08) Thanks [@HenriqueLimas](https://github.com/HenriqueLimas)! - list: render the separator as `<li><hr></li>` instead of a bare `hr` inside the `ul`, which was invalid HTML and failed the axe `list` rule.
+
+- [#1118](https://github.com/eBay/evo-web/pull/1118) [`72c0e06`](https://github.com/eBay/evo-web/commit/72c0e069c903189032df6b59cf774d353bc09da8) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - fix(evo-menu): type each `<@group>` by its own `selected`, a value for a single selection or an array for several, so a group's `selected` can be bound (`selected:=value`) and its `selectedChange` receives the same kind of value.
+
+- [#1150](https://github.com/eBay/evo-web/pull/1150) [`1126475`](https://github.com/eBay/evo-web/commit/11264751c561dfd6d2fbfcec15f0a6e929e46df2) Thanks [@LuLaValva](https://github.com/LuLaValva)! - number-input: render `<input type="text" inputmode="numeric" role="spinbutton">` with `aria-valuenow`/`aria-valuemin`/`aria-valuemax` instead of `type="number"` with `min`/`max`, so typed characters that aren't part of a whole number (such as a trailing period) are dropped. ArrowUp/ArrowDown still step the value. The input's DOM `value` is unchanged, but code that selects `input[type="number"]` or relies on native `min`/`max` validation needs updating.
+
+- [#1118](https://github.com/eBay/evo-web/pull/1118) [`72c0e06`](https://github.com/eBay/evo-web/commit/72c0e069c903189032df6b59cf774d353bc09da8) Thanks [@DylanPiercey](https://github.com/DylanPiercey)! - Each component's types ship as `index.d.marko.ts` beside its template, in place of `index.d.marko`. A project type checking against them needs `@marko/language-tools` 2.9 or later (`@marko/type-check` 3.3 or later, or a current Marko VS Code extension); `@evo-web/marko`'s generic components (eg `evo-listbox-button`) also need marko 6.5 or later. The `marko` peer range rises to `^5.43.0` for `@ebay/ebayui-core` and `^5.43.0 || ^6.5.0` for `@evo-web/marko`, the first versions whose types these declarations name.
+
 ## 0.10.0
 
 ### Minor Changes

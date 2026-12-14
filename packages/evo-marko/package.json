@@ -1,6 +1,6 @@
 {
   "name": "@evo-web/marko",
-  "version": "0.10.0",
+  "version": "0.10.2",
   "description": "Collection of core eBay components; considered to be the building blocks for all composite structures, pages & apps.",
   "keywords": [
     "marko-components",
@@ -66,11 +66,12 @@
     "shaka-player": "5.0.2"
   },
   "devDependencies": {
-    "@evo-web/storybook-addon-theme": "*",
-    "marko": "^6.3.35"
+    "@ebay/skin": "workspace:^",
+    "@evo-web/storybook-addon-theme": "workspace:*",
+    "marko": "^6.5.1"
   },
   "peerDependencies": {
     "@ebay/skin": "^19.2.0",
-    "marko": "5 - 6"
+    "marko": "^5.43.0 || ^6.5.0"
   }
 }

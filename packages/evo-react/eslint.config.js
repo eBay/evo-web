@@ -45,6 +45,7 @@ export default tseslint.config(
 
     rules: {
       "no-console": ["error", { allow: ["error", "warn"] }],
+      "jsx-a11y/aria-role": ["error", { ignoreNonDOM: true }],
       "jsx-a11y/no-autofocus": ["error", { ignoreNonDOM: true }],
       "react/no-unknown-property": ["error", { ignore: ["closedby"] }],
       "react/prop-types": "off",

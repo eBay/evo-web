@@ -45,6 +45,6 @@ export type NativeIconButtonProps = Omit<ComponentProps<"button">, "ref"> &
 
 export type EvoIconButtonProps = AnchorIconButtonProps | NativeIconButtonProps;
 
-// `type` is always "icon" and `a11yText` is always null for icon-button badges
+// `role` and `a11yText` are always null for icon-button badges
 // (the button's a11yText covers screen reader context, matching the evo-marko pattern).
-export type EvoIconButtonBadgeProps = Omit<EvoBadgeProps, "type" | "a11yText">;
+export type EvoIconButtonBadgeProps = Omit<EvoBadgeProps, "role" | "a11yText">;
