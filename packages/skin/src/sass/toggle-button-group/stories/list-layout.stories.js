@@ -773,9 +773,9 @@ export const withIcons = () => `
                     <span class="toggle-button__icon">
                         <svg
                             aria-hidden="true"
-                            class="icon icon--visa-32-colored"
-                            height="3"
-                            width="3"
+                            class="icon icon--32-colored"
+                            height="32"
+                            width="50"
                         >
                             <use href="#icon-visa-32-colored"></use>
                         </svg>
@@ -793,9 +793,9 @@ export const withIcons = () => `
                     <span class="toggle-button__icon">
                         <svg
                             aria-hidden="true"
-                            class="icon icon--paypal-32-colored"
-                            height="3"
-                            width="3"
+                            class="icon icon--32-colored"
+                            height="32"
+                            width="50"
                         >
                             <use href="#icon-paypal-32-colored"></use>
                         </svg>
@@ -813,9 +813,9 @@ export const withIcons = () => `
                     <span class="toggle-button__icon">
                         <svg
                             aria-hidden="true"
-                            class="icon icon--mastercard-32-colored"
-                            height="3"
-                            width="3"
+                            class="icon icon--32-colored"
+                            height="32"
+                            width="50"
                         >
                             <use href="#icon-mastercard-32-colored"></use>
                         </svg>

@@ -24,11 +24,11 @@ export const nav = () => `
 <nav aria-labelledby="nav-link-heading">
     <h4 id="nav-link-heading" style="margin: 0 0 8px 0">Navigation</h4>
     <ul style="list-style-type: none; margin: 0; padding: 0">
-        <li style="margin-bottom: 8px"><a class="nav-link" href="#link1">Link 1</a></li>
-        <li style="margin-bottom: 8px"><a class="nav-link" href="#link2">Link 2</a></li>
-        <li style="margin-bottom: 8px"><a class="nav-link" href="#link3">Link 3</a></li>
-        <li style="margin-bottom: 8px"><a class="nav-link" href="#link4">Link 4</a></li>
-        <li style="margin-bottom: 8px"><a class="nav-link" href="#link5">Link 5</a></li>
+        <li style="margin-bottom: 8px"><a class="nav-link" href="#">Link 1</a></li>
+        <li style="margin-bottom: 8px"><a class="nav-link" href="#">Link 2</a></li>
+        <li style="margin-bottom: 8px"><a class="nav-link" href="#">Link 3</a></li>
+        <li style="margin-bottom: 8px"><a class="nav-link" href="#">Link 4</a></li>
+        <li style="margin-bottom: 8px"><a class="nav-link" href="#">Link 5</a></li>
     </ul>
 </nav>
 `;
