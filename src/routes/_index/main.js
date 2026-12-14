@@ -811,6 +811,19 @@ document.querySelectorAll(".toggle-button").forEach(function (elToggleButton) {
   });
 });
 
+// VIDEO POPOVER
+document
+  .querySelectorAll(
+    ".video__popover-container > .video__control[aria-expanded]",
+  )
+  .forEach(function (elControl) {
+    elControl.addEventListener("click", function () {
+      const isExpanded = this.getAttribute("aria-expanded") === "true";
+
+      this.setAttribute("aria-expanded", !isExpanded);
+    });
+  });
+
 // TOGGLE-BUTTON-GROUP
 (function () {
   const sSelectorButtonGroups = ".toggle-button-group",

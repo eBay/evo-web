@@ -52,7 +52,6 @@ const scrubber = `<span class="video__timestamp" aria-hidden="true">0:29</span>
             value="0.35"
             style="--value-percent: 35%"
             aria-label="Seek"
-            aria-valuetext="0:29"
         >
         <span class="video__timestamp">1:23</span>`;
 
@@ -164,7 +163,6 @@ export const volumePopover = () => `
                     value="0.8"
                     style="--value-percent: 80%"
                     aria-label="Volume"
-                    aria-valuetext="80%"
                 >
             </div>
         </span>
