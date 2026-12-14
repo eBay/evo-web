@@ -21,15 +21,12 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: pnpm/setup@v3
         with:
-          node-version: 'lts/*'
-
-      - name: Install dependencies
-        run: npm ci
+          runtime: node@lts
+          require-lockfile: true
 
       - name: Run Percy (All - Auto-approve)
         env:
           PERCY_TOKEN: ${{ secrets.PERCY_TOKEN }}
-        run: npm run snapshots:all -w packages/skin
+        run: pnpm --filter ./packages/skin run snapshots:all

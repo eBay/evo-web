@@ -13,7 +13,11 @@
   <component-demo component="list" variant="action"/>
 
   <h3 id="list-with-divider">List with dividers</h3>
-  <p>To add a divider, add a <code>hr</code> element after the list item.</p>
+  <p>
+    To add a divider, add an <code>li</code> containing an <code>hr</code>
+    element after the list item. Placing the <code>hr</code> directly inside the
+    <code>ul</code> is invalid HTML and is deprecated.
+  </p>
   <component-demo component="list" variant="withDivider"/>
 
   <h3 id="list-variable-width">List with variable width</h3>

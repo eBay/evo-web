@@ -72,7 +72,7 @@ export const filled = () => `
 `;
 
 export const complexDisabled = () => `
-<svg aria-label="Disabled icon example" class="icon icon--24-colored icon--disabled" height="24" width="24" role="img">
+<svg aria-label="Disabled icon example" class="icon icon--24-colored icon--disabled" height="24" width="38" role="img">
     <use href="#icon-mastercard-24-colored"></use>
 </svg>
 `;

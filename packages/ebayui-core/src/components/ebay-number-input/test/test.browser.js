@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, it, expect } from "vitest";
 import { composeStories } from "@storybook/marko";
 import { render, cleanup, waitFor, fireEvent } from "@marko/testing-library";
+import { userEvent } from "vitest/browser";
 import * as stories from "../number-input.stories";
 
 const { Default, withDelete } = composeStories(stories);
@@ -62,6 +63,34 @@ describe("given an number input textbox", () => {
                 expect(component.emitted("decrement")).has.length(0);
             });
         });
+    });
+});
+
+describe("given an number input textbox when typing", () => {
+    it("drops text that isn't part of a whole number", async () => {
+        component = await render(Default, { value: 1 });
+        const input = component.getByLabelText("Enter a number");
+        await userEvent.click(input);
+
+        await userEvent.keyboard("{ArrowRight}.5");
+
+        await waitFor(() => expect(input.value).toBe("15"));
+    });
+
+    it("steps with the arrow keys unless keydown is canceled", async () => {
+        component = await render(Default, { value: 2 });
+        const input = component.getByRole("spinbutton");
+        await userEvent.click(input);
+
+        await userEvent.keyboard("{ArrowUp}{ArrowUp}{ArrowDown}");
+        await waitFor(() => expect(input.value).toBe("3"));
+        expect(component.emitted("change").at(-1)[0].value).toBe(3);
+
+        component.instance.on("keydown", ({ originalEvent }) => {
+            if (originalEvent.shiftKey) originalEvent.preventDefault();
+        });
+        await userEvent.keyboard("{Shift>}{ArrowDown}{/Shift}{ArrowUp}");
+        await waitFor(() => expect(input.value).toBe("4"));
     });
 });
 

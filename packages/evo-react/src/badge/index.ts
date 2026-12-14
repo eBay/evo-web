@@ -1,2 +1,2 @@
 export { EvoBadge } from "./badge";
-export type { EvoBadgeProps, BadgeType } from "./types";
+export type { EvoBadgeProps } from "./types";

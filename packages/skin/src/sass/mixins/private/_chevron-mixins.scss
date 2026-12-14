@@ -1,0 +1,32 @@
+// Transitions run only on state changes, so the bounce never plays on page load.
+@mixin bounce-property() {
+    @property --chevron-bounce-progress {
+        inherits: false;
+        initial-value: 0;
+        syntax: "<number>";
+    }
+}
+
+// The curve reaches progress 0.5 at 40% of the duration, so the bounce bottoms
+// out at 100ms in both directions, and the flip lands there.
+@mixin bounce($flip-property) {
+    --chevron-bounce-progress: 0;
+
+    transition:
+        --chevron-bounce-progress var(--motion-duration-medium-1)
+            cubic-bezier(0.675, 0.825, 0.1, 0.225),
+        $flip-property 0s calc(var(--motion-duration-medium-1) * 0.4);
+    translate: 0
+        calc(
+            sin(var(--chevron-bounce-progress) * 180deg) *
+                sin(var(--chevron-bounce-progress) * 180deg) * 4px
+        );
+
+    @media (prefers-reduced-motion) {
+        transition: none;
+    }
+}
+
+@mixin bounce-open() {
+    --chevron-bounce-progress: 1;
+}
