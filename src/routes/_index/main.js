@@ -340,6 +340,7 @@ class ProgressBarExpressive {
 document
   .querySelectorAll(".progress-bar-expressive-messages-example")
   .forEach(function (widgetEl) {
+    widgetEl.querySelector('[role="status"]')?.setAttribute("aria-live", "off");
     const expressiveProgressBar = new ProgressBarExpressive(widgetEl, [
       "Hang tight.",
       "We're finishing your order.",
@@ -811,6 +812,19 @@ document.querySelectorAll(".toggle-button").forEach(function (elToggleButton) {
     this.setAttribute("aria-pressed", !isToggled);
   });
 });
+
+// VIDEO POPOVER
+document
+  .querySelectorAll(
+    ".video__popover-container > .video__control[aria-expanded]",
+  )
+  .forEach(function (elControl) {
+    elControl.addEventListener("click", function () {
+      const isExpanded = this.getAttribute("aria-expanded") === "true";
+
+      this.setAttribute("aria-expanded", !isExpanded);
+    });
+  });
 
 // TOGGLE-BUTTON-GROUP
 (function () {
