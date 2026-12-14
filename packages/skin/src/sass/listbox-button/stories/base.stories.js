@@ -417,7 +417,7 @@ export const floatingLabelUnselected = () => `
         aria-haspopup="listbox"
     >
         <span class="button__cell">
-            <span class="button__floating-label">Color</span>
+            <span class="button__floating-label button__floating-label--inline">Color</span>
             <span class="button__text"></span>
             <svg
                 class="icon icon--12"
