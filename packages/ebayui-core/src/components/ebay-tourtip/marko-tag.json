@@ -38,6 +38,7 @@
         ]
     },
     "@no-shift": "boolean",
+    "@shift-padding": "number",
     "@strategy": {
         "enum": ["absolute", "fixed"]
     },

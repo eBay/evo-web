@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { composeStories } from "@storybook/marko";
 import { cleanup, fireEvent, render, waitFor } from "@marko/testing-library";
+import { userEvent } from "vitest/browser";
 import * as stories from "../number-input.stories";
 import AriaLabelledby from "./aria-labelledby.marko";
 
@@ -23,7 +24,7 @@ describe("evo-number-input", () => {
     await fireEvent.click(increment);
 
     await waitFor(() => {
-      expect(component.getByLabelText("Enter a number")).toHaveValue(1);
+      expect(component.getByLabelText("Enter a number")).toHaveValue("1");
       expect(component.getByText(/Current value is 1/)).toBeInTheDocument();
     });
   });
@@ -35,9 +36,38 @@ describe("evo-number-input", () => {
     await fireEvent.input(input, { target: { value: "7" } });
 
     await waitFor(() => {
-      expect(input).toHaveValue(7);
+      expect(input).toHaveValue("7");
       expect(component.getByText(/Current value is 7/)).toBeInTheDocument();
     });
+  });
+
+  it("drops typed text that isn't part of a whole number", async () => {
+    const component = await render(Default, { value: 1 });
+    const input = component.getByLabelText("Enter a number");
+    await userEvent.click(input);
+
+    await userEvent.keyboard("{ArrowRight}.5");
+
+    await waitFor(() => expect(input).toHaveValue("15"));
+  });
+
+  it("steps with the arrow keys unless keydown is canceled", async () => {
+    const component = await render(Default, {
+      value: 2,
+      onKeyDown(e: KeyboardEvent) {
+        if (e.shiftKey) e.preventDefault();
+      },
+    });
+    const input = component.getByRole("spinbutton");
+    await userEvent.click(input);
+
+    await userEvent.keyboard("{ArrowUp}");
+    await waitFor(() => expect(input).toHaveAttribute("aria-valuenow", "3"));
+    await userEvent.keyboard("{ArrowDown}");
+    await waitFor(() => expect(input).toHaveValue("2"));
+
+    await userEvent.keyboard("{Shift>}{ArrowDown}{/Shift}{ArrowUp}");
+    await waitFor(() => expect(input).toHaveValue("3"));
   });
 
   it("shows delete at a configured minimum", async () => {
@@ -79,7 +109,7 @@ describe("evo-number-input", () => {
       expect(deleteButton).toBeDisabled();
 
       increment.click();
-      expect(input).toHaveValue(1);
+      expect(input).toHaveValue("1");
     },
   );
 });

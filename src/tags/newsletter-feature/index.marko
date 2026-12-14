@@ -1,0 +1,39 @@
+import { urls } from "../../data/common";
+import { latestNewsletter as issue } from "../../data/newsletters";
+import "./style.scss";
+
+export interface Input {
+  homepage?: boolean;
+}
+
+<const/issueUrl=`${urls.newsletter}/${issue.slug}`>
+<section class="newsletter-feature" aria-labelledby="latest-issue-title">
+  <div>
+    <p class="newsletter-feature__edition small-text secondary-text">
+      ${input.homepage ? "What’s new in Evo Web" : "Latest issue"}${" "}
+      <span aria-hidden="true">/</span> ${issue.label}
+    </p>
+    <h2 id="latest-issue-title">${issue.headline}</h2>
+    <p class="newsletter-feature__summary">
+      ${input.homepage ? (issue.homeSummary ?? issue.summary) : issue.summary}
+    </p>
+    <a class="button-link button-link--tertiary" href=issueUrl>
+      Read the ${issue.label.split(" ")[0]} issue
+    </a>
+  </div>
+  <if=input.homepage && issue.demo === "segmented-buttons">
+    <div class="newsletter-feature__aside">
+      <newsletter-segmented-preview/>
+    </div>
+  </if>
+  <else if=issue.topics?.length>
+    <div class="newsletter-feature__aside">
+      <h3>Also in this issue</h3>
+      <ul class="newsletter-feature__topics">
+        <for|topic| of=issue.topics>
+          <li><a href=`${issueUrl}#${topic.id}`>${topic.title}</a></li>
+        </for>
+      </ul>
+    </div>
+  </else>
+</section>

@@ -233,11 +233,6 @@
   },
   "details": {
     "component": "details",
-    "ds-component": {
-      "name": "expansion",
-      "url": "https://playbook.ebay.com/design-system/components/expansion",
-      "version": "1.2"
-    },
     "submodules": ["icon"],
     "cssStorybookPath": "/story/skin-details--closed",
     "markoStorybookPath": "/docs/navigation-disclosure-ebay-details--documentation",

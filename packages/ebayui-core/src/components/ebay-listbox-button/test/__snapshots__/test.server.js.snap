@@ -26,7 +26,6 @@ exports[`listbox button > renders basic version 1`] = `
         [36m<svg[39m
           [33maria-hidden[39m=[32m"true"[39m
           [33mclass[39m=[32m"icon icon--16"[39m
-          [33mfocusable[39m=[32m"false"[39m
         [36m>[39m
           [36m<defs>[39m
             [36m<symbol[39m
@@ -61,7 +60,6 @@ exports[`listbox button > renders basic version 1`] = `
         [36m<svg[39m
           [33maria-hidden[39m=[32m"true"[39m
           [33mclass[39m=[32m"icon icon--16"[39m
-          [33mfocusable[39m=[32m"false"[39m
         [36m>[39m
           [36m<defs>[39m
             [36m<symbol[39m
@@ -92,7 +90,6 @@ exports[`listbox button > renders basic version 1`] = `
         [36m<svg[39m
           [33maria-hidden[39m=[32m"true"[39m
           [33mclass[39m=[32m"icon icon--16"[39m
-          [33mfocusable[39m=[32m"false"[39m
         [36m>[39m
           [36m<use[39m
             [33mhref[39m=[32m"#icon-tick-16"[39m
@@ -111,7 +108,6 @@ exports[`listbox button > renders basic version 1`] = `
         [36m<svg[39m
           [33maria-hidden[39m=[32m"true"[39m
           [33mclass[39m=[32m"icon icon--16"[39m
-          [33mfocusable[39m=[32m"false"[39m
         [36m>[39m
           [36m<use[39m
             [33mhref[39m=[32m"#icon-tick-16"[39m
@@ -163,7 +159,6 @@ exports[`listbox button > renders fluid layout 1`] = `
         [36m<svg[39m
           [33maria-hidden[39m=[32m"true"[39m
           [33mclass[39m=[32m"icon icon--16"[39m
-          [33mfocusable[39m=[32m"false"[39m
         [36m>[39m
           [36m<defs>[39m
             [36m<symbol[39m
@@ -198,7 +193,6 @@ exports[`listbox button > renders fluid layout 1`] = `
         [36m<svg[39m
           [33maria-hidden[39m=[32m"true"[39m
           [33mclass[39m=[32m"icon icon--16"[39m
-          [33mfocusable[39m=[32m"false"[39m
         [36m>[39m
           [36m<defs>[39m
             [36m<symbol[39m
@@ -229,7 +223,6 @@ exports[`listbox button > renders fluid layout 1`] = `
         [36m<svg[39m
           [33maria-hidden[39m=[32m"true"[39m
           [33mclass[39m=[32m"icon icon--16"[39m
-          [33mfocusable[39m=[32m"false"[39m
         [36m>[39m
           [36m<use[39m
             [33mhref[39m=[32m"#icon-tick-16"[39m
@@ -248,7 +241,6 @@ exports[`listbox button > renders fluid layout 1`] = `
         [36m<svg[39m
           [33maria-hidden[39m=[32m"true"[39m
           [33mclass[39m=[32m"icon icon--16"[39m
-          [33mfocusable[39m=[32m"false"[39m
         [36m>[39m
           [36m<use[39m
             [33mhref[39m=[32m"#icon-tick-16"[39m
@@ -300,7 +292,6 @@ exports[`listbox button > renders truncated layout 1`] = `
         [36m<svg[39m
           [33maria-hidden[39m=[32m"true"[39m
           [33mclass[39m=[32m"icon icon--16"[39m
-          [33mfocusable[39m=[32m"false"[39m
         [36m>[39m
           [36m<defs>[39m
             [36m<symbol[39m
@@ -335,7 +326,6 @@ exports[`listbox button > renders truncated layout 1`] = `
         [36m<svg[39m
           [33maria-hidden[39m=[32m"true"[39m
           [33mclass[39m=[32m"icon icon--16"[39m
-          [33mfocusable[39m=[32m"false"[39m
         [36m>[39m
           [36m<defs>[39m
             [36m<symbol[39m
@@ -366,7 +356,6 @@ exports[`listbox button > renders truncated layout 1`] = `
         [36m<svg[39m
           [33maria-hidden[39m=[32m"true"[39m
           [33mclass[39m=[32m"icon icon--16"[39m
-          [33mfocusable[39m=[32m"false"[39m
         [36m>[39m
           [36m<use[39m
             [33mhref[39m=[32m"#icon-tick-16"[39m
@@ -385,7 +374,6 @@ exports[`listbox button > renders truncated layout 1`] = `
         [36m<svg[39m
           [33maria-hidden[39m=[32m"true"[39m
           [33mclass[39m=[32m"icon icon--16"[39m
-          [33mfocusable[39m=[32m"false"[39m
         [36m>[39m
           [36m<use[39m
             [33mhref[39m=[32m"#icon-tick-16"[39m
@@ -438,7 +426,6 @@ exports[`listbox button > renders with description 1`] = `
         [36m<svg[39m
           [33maria-hidden[39m=[32m"true"[39m
           [33mclass[39m=[32m"icon icon--16"[39m
-          [33mfocusable[39m=[32m"false"[39m
         [36m>[39m
           [36m<defs>[39m
             [36m<symbol[39m
@@ -484,7 +471,6 @@ exports[`listbox button > renders with description 1`] = `
         [36m<svg[39m
           [33maria-hidden[39m=[32m"true"[39m
           [33mclass[39m=[32m"icon icon--16"[39m
-          [33mfocusable[39m=[32m"false"[39m
         [36m>[39m
           [36m<defs>[39m
             [36m<symbol[39m
@@ -520,7 +506,6 @@ exports[`listbox button > renders with description 1`] = `
         [36m<svg[39m
           [33maria-hidden[39m=[32m"true"[39m
           [33mclass[39m=[32m"icon icon--16"[39m
-          [33mfocusable[39m=[32m"false"[39m
         [36m>[39m
           [36m<use[39m
             [33mhref[39m=[32m"#icon-tick-16"[39m
@@ -544,7 +529,6 @@ exports[`listbox button > renders with description 1`] = `
         [36m<svg[39m
           [33maria-hidden[39m=[32m"true"[39m
           [33mclass[39m=[32m"icon icon--16"[39m
-          [33mfocusable[39m=[32m"false"[39m
         [36m>[39m
           [36m<use[39m
             [33mhref[39m=[32m"#icon-tick-16"[39m
@@ -598,7 +582,6 @@ exports[`listbox button > renders with error 1`] = `
           [36m<svg[39m
             [33maria-hidden[39m=[32m"true"[39m
             [33mclass[39m=[32m"icon icon--16"[39m
-            [33mfocusable[39m=[32m"false"[39m
           [36m>[39m
             [36m<defs>[39m
               [36m<symbol[39m
@@ -639,7 +622,6 @@ exports[`listbox button > renders with error 1`] = `
           [36m<svg[39m
             [33maria-hidden[39m=[32m"true"[39m
             [33mclass[39m=[32m"icon icon--16"[39m
-            [33mfocusable[39m=[32m"false"[39m
           [36m>[39m
             [36m<defs>[39m
               [36m<symbol[39m
@@ -670,7 +652,6 @@ exports[`listbox button > renders with error 1`] = `
           [36m<svg[39m
             [33maria-hidden[39m=[32m"true"[39m
             [33mclass[39m=[32m"icon icon--16"[39m
-            [33mfocusable[39m=[32m"false"[39m
           [36m>[39m
             [36m<use[39m
               [33mhref[39m=[32m"#icon-tick-16"[39m
@@ -689,7 +670,6 @@ exports[`listbox button > renders with error 1`] = `
           [36m<svg[39m
             [33maria-hidden[39m=[32m"true"[39m
             [33mclass[39m=[32m"icon icon--16"[39m
-            [33mfocusable[39m=[32m"false"[39m
           [36m>[39m
             [36m<use[39m
               [33mhref[39m=[32m"#icon-tick-16"[39m
@@ -721,11 +701,9 @@ exports[`listbox button > renders with error 1`] = `
       [36m<svg[39m
         [33maria-hidden[39m=[32m"true"[39m
         [33mclass[39m=[32m"icon icon--16"[39m
-        [33mdata-marko-key[39m=[32m"@svg s0-3-0"[39m
-        [33mfocusable[39m=[32m"false"[39m
       [36m>[39m
         [36m<defs[39m
-          [33mdata-marko-key[39m=[32m"@defs s0-3-0"[39m
+          [33mdata-marko-key[39m=[32m"@defs s0-3-0-1"[39m
         [36m>[39m
           [36m<symbol[39m
             [33mid[39m=[32m"icon-attention-filled-16"[39m
@@ -769,7 +747,6 @@ exports[`listbox button > renders with floating label 1`] = `
         [36m<svg[39m
           [33maria-hidden[39m=[32m"true"[39m
           [33mclass[39m=[32m"icon icon--16"[39m
-          [33mfocusable[39m=[32m"false"[39m
         [36m>[39m
           [36m<defs>[39m
             [36m<symbol[39m
@@ -804,7 +781,6 @@ exports[`listbox button > renders with floating label 1`] = `
         [36m<svg[39m
           [33maria-hidden[39m=[32m"true"[39m
           [33mclass[39m=[32m"icon icon--16"[39m
-          [33mfocusable[39m=[32m"false"[39m
         [36m>[39m
           [36m<defs>[39m
             [36m<symbol[39m
@@ -835,7 +811,6 @@ exports[`listbox button > renders with floating label 1`] = `
         [36m<svg[39m
           [33maria-hidden[39m=[32m"true"[39m
           [33mclass[39m=[32m"icon icon--16"[39m
-          [33mfocusable[39m=[32m"false"[39m
         [36m>[39m
           [36m<use[39m
             [33mhref[39m=[32m"#icon-tick-16"[39m
@@ -854,7 +829,6 @@ exports[`listbox button > renders with floating label 1`] = `
         [36m<svg[39m
           [33maria-hidden[39m=[32m"true"[39m
           [33mclass[39m=[32m"icon icon--16"[39m
-          [33mfocusable[39m=[32m"false"[39m
         [36m>[39m
           [36m<use[39m
             [33mhref[39m=[32m"#icon-tick-16"[39m
@@ -906,7 +880,6 @@ exports[`listbox button > renders with form 1`] = `
         [36m<svg[39m
           [33maria-hidden[39m=[32m"true"[39m
           [33mclass[39m=[32m"icon icon--16"[39m
-          [33mfocusable[39m=[32m"false"[39m
         [36m>[39m
           [36m<defs>[39m
             [36m<symbol[39m
@@ -941,7 +914,6 @@ exports[`listbox button > renders with form 1`] = `
         [36m<svg[39m
           [33maria-hidden[39m=[32m"true"[39m
           [33mclass[39m=[32m"icon icon--16"[39m
-          [33mfocusable[39m=[32m"false"[39m
         [36m>[39m
           [36m<defs>[39m
             [36m<symbol[39m
@@ -972,7 +944,6 @@ exports[`listbox button > renders with form 1`] = `
         [36m<svg[39m
           [33maria-hidden[39m=[32m"true"[39m
           [33mclass[39m=[32m"icon icon--16"[39m
-          [33mfocusable[39m=[32m"false"[39m
         [36m>[39m
           [36m<use[39m
             [33mhref[39m=[32m"#icon-tick-16"[39m
@@ -991,7 +962,6 @@ exports[`listbox button > renders with form 1`] = `
         [36m<svg[39m
           [33maria-hidden[39m=[32m"true"[39m
           [33mclass[39m=[32m"icon icon--16"[39m
-          [33mfocusable[39m=[32m"false"[39m
         [36m>[39m
           [36m<use[39m
             [33mhref[39m=[32m"#icon-tick-16"[39m
@@ -1045,7 +1015,6 @@ exports[`listbox button > renders with prefix id 1`] = `
         [36m<svg[39m
           [33maria-hidden[39m=[32m"true"[39m
           [33mclass[39m=[32m"icon icon--16"[39m
-          [33mfocusable[39m=[32m"false"[39m
         [36m>[39m
           [36m<defs>[39m
             [36m<symbol[39m
@@ -1080,7 +1049,6 @@ exports[`listbox button > renders with prefix id 1`] = `
         [36m<svg[39m
           [33maria-hidden[39m=[32m"true"[39m
           [33mclass[39m=[32m"icon icon--16"[39m
-          [33mfocusable[39m=[32m"false"[39m
         [36m>[39m
           [36m<defs>[39m
             [36m<symbol[39m
@@ -1111,7 +1079,6 @@ exports[`listbox button > renders with prefix id 1`] = `
         [36m<svg[39m
           [33maria-hidden[39m=[32m"true"[39m
           [33mclass[39m=[32m"icon icon--16"[39m
-          [33mfocusable[39m=[32m"false"[39m
         [36m>[39m
           [36m<use[39m
             [33mhref[39m=[32m"#icon-tick-16"[39m
@@ -1130,7 +1097,6 @@ exports[`listbox button > renders with prefix id 1`] = `
         [36m<svg[39m
           [33maria-hidden[39m=[32m"true"[39m
           [33mclass[39m=[32m"icon icon--16"[39m
-          [33mfocusable[39m=[32m"false"[39m
         [36m>[39m
           [36m<use[39m
             [33mhref[39m=[32m"#icon-tick-16"[39m
@@ -1182,7 +1148,6 @@ exports[`listbox button > renders with prefix label 1`] = `
         [36m<svg[39m
           [33maria-hidden[39m=[32m"true"[39m
           [33mclass[39m=[32m"icon icon--16"[39m
-          [33mfocusable[39m=[32m"false"[39m
         [36m>[39m
           [36m<defs>[39m
             [36m<symbol[39m
@@ -1217,7 +1182,6 @@ exports[`listbox button > renders with prefix label 1`] = `
         [36m<svg[39m
           [33maria-hidden[39m=[32m"true"[39m
           [33mclass[39m=[32m"icon icon--16"[39m
-          [33mfocusable[39m=[32m"false"[39m
         [36m>[39m
           [36m<defs>[39m
             [36m<symbol[39m
@@ -1248,7 +1212,6 @@ exports[`listbox button > renders with prefix label 1`] = `
         [36m<svg[39m
           [33maria-hidden[39m=[32m"true"[39m
           [33mclass[39m=[32m"icon icon--16"[39m
-          [33mfocusable[39m=[32m"false"[39m
         [36m>[39m
           [36m<use[39m
             [33mhref[39m=[32m"#icon-tick-16"[39m
@@ -1267,7 +1230,6 @@ exports[`listbox button > renders with prefix label 1`] = `
         [36m<svg[39m
           [33maria-hidden[39m=[32m"true"[39m
           [33mclass[39m=[32m"icon icon--16"[39m
-          [33mfocusable[39m=[32m"false"[39m
         [36m>[39m
           [36m<use[39m
             [33mhref[39m=[32m"#icon-tick-16"[39m
@@ -1320,7 +1282,6 @@ exports[`listbox button > renders with second item selected 1`] = `
         [36m<svg[39m
           [33maria-hidden[39m=[32m"true"[39m
           [33mclass[39m=[32m"icon icon--16"[39m
-          [33mfocusable[39m=[32m"false"[39m
         [36m>[39m
           [36m<defs>[39m
             [36m<symbol[39m
@@ -1355,7 +1316,6 @@ exports[`listbox button > renders with second item selected 1`] = `
         [36m<svg[39m
           [33maria-hidden[39m=[32m"true"[39m
           [33mclass[39m=[32m"icon icon--16"[39m
-          [33mfocusable[39m=[32m"false"[39m
         [36m>[39m
           [36m<defs>[39m
             [36m<symbol[39m
@@ -1386,7 +1346,6 @@ exports[`listbox button > renders with second item selected 1`] = `
         [36m<svg[39m
           [33maria-hidden[39m=[32m"true"[39m
           [33mclass[39m=[32m"icon icon--16"[39m
-          [33mfocusable[39m=[32m"false"[39m
         [36m>[39m
           [36m<use[39m
             [33mhref[39m=[32m"#icon-tick-16"[39m
@@ -1405,7 +1364,6 @@ exports[`listbox button > renders with second item selected 1`] = `
         [36m<svg[39m
           [33maria-hidden[39m=[32m"true"[39m
           [33mclass[39m=[32m"icon icon--16"[39m
-          [33mfocusable[39m=[32m"false"[39m
         [36m>[39m
           [36m<use[39m
             [33mhref[39m=[32m"#icon-tick-16"[39m
@@ -1457,7 +1415,6 @@ exports[`listbox button > renders with strategy=fixed 1`] = `
         [36m<svg[39m
           [33maria-hidden[39m=[32m"true"[39m
           [33mclass[39m=[32m"icon icon--16"[39m
-          [33mfocusable[39m=[32m"false"[39m
         [36m>[39m
           [36m<defs>[39m
             [36m<symbol[39m
@@ -1492,7 +1449,6 @@ exports[`listbox button > renders with strategy=fixed 1`] = `
         [36m<svg[39m
           [33maria-hidden[39m=[32m"true"[39m
           [33mclass[39m=[32m"icon icon--16"[39m
-          [33mfocusable[39m=[32m"false"[39m
         [36m>[39m
           [36m<defs>[39m
             [36m<symbol[39m
@@ -1523,7 +1479,6 @@ exports[`listbox button > renders with strategy=fixed 1`] = `
         [36m<svg[39m
           [33maria-hidden[39m=[32m"true"[39m
           [33mclass[39m=[32m"icon icon--16"[39m
-          [33mfocusable[39m=[32m"false"[39m
         [36m>[39m
           [36m<use[39m
             [33mhref[39m=[32m"#icon-tick-16"[39m
@@ -1542,7 +1497,6 @@ exports[`listbox button > renders with strategy=fixed 1`] = `
         [36m<svg[39m
           [33maria-hidden[39m=[32m"true"[39m
           [33mclass[39m=[32m"icon icon--16"[39m
-          [33mfocusable[39m=[32m"false"[39m
         [36m>[39m
           [36m<use[39m
             [33mhref[39m=[32m"#icon-tick-16"[39m

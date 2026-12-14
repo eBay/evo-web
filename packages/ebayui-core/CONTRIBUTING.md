@@ -20,7 +20,7 @@ This section includes information on system requirements, running the local serv
 
 - [Node.js](https://nodejs.org/en/)
 
-Clone this repo to your local environment then run `npm i` to install all dependencies.
+Clone this repo to your local environment then run `pnpm install` to install all dependencies.
 
 ### Local Server
 

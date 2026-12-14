@@ -1,3 +1,6 @@
+// Lets the emitted .d.ts name Marko's global HTML attribute types under pnpm's strict node_modules.
+import type {} from "@marko/runtime-tags/tags-html";
+
 export interface MenuItem extends Omit<Marko.HTML.Button, `on${string}`> {
     href?: string;
     value?: string;

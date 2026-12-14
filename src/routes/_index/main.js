@@ -268,7 +268,9 @@ document.querySelectorAll(".dialog-button").forEach(function (el) {
   } else if (dialogClassList.contains("lightbox-dialog--input")) {
     dialogWidget = new InputDialog(dialogEl);
   } else if (dialogClassList.contains("snackbar-dialog")) {
-    dialogWidget = new SnackbarDialog(dialogEl);
+    dialogWidget = new SnackbarDialog(dialogEl, {
+      closeButtonSelector: ".snackbar-dialog__close",
+    });
   } else if (dialogClassList.contains("toast-dialog")) {
     dialogWidget = new ToastDialog(dialogEl);
   } else if (dialogClassList.contains("panel-dialog")) {
@@ -338,6 +340,7 @@ class ProgressBarExpressive {
 document
   .querySelectorAll(".progress-bar-expressive-messages-example")
   .forEach(function (widgetEl) {
+    widgetEl.querySelector('[role="status"]')?.setAttribute("aria-live", "off");
     const expressiveProgressBar = new ProgressBarExpressive(widgetEl, [
       "Hang tight.",
       "We're finishing your order.",
@@ -782,7 +785,7 @@ document.querySelectorAll("input.switch__control").forEach(function (widgetEl) {
 
 // SWITCH - ARIA/JAVASCRIPT VERSION
 document
-  .querySelectorAll(".switch:not(.switch--form)")
+  .querySelectorAll(".switch:has(> span.switch__control)")
   .forEach(function (widgetEl) {
     pageWidgets.push(
       new Switch(widgetEl, {
@@ -809,6 +812,19 @@ document.querySelectorAll(".toggle-button").forEach(function (elToggleButton) {
     this.setAttribute("aria-pressed", !isToggled);
   });
 });
+
+// VIDEO POPOVER
+document
+  .querySelectorAll(
+    ".video__popover-container > .video__control[aria-expanded]",
+  )
+  .forEach(function (elControl) {
+    elControl.addEventListener("click", function () {
+      const isExpanded = this.getAttribute("aria-expanded") === "true";
+
+      this.setAttribute("aria-expanded", !isExpanded);
+    });
+  });
 
 // TOGGLE-BUTTON-GROUP
 (function () {

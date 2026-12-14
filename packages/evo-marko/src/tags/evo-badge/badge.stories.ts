@@ -24,12 +24,6 @@ export default {
       control: "number",
       description: "Used as the number to be placed in the badge",
     },
-    type: {
-      type: "string",
-      options: ["menu", "icon"],
-      control: "inline-radio",
-      description: "The badge type",
-    },
     a11yText: {
       type: { name: "string", required: true },
       control: "text",
