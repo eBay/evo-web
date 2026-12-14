@@ -13,14 +13,13 @@ exports[`ccd > passes through additional html attributes 1`] = `
   <div
     class="ccd__description-figure"
   >
-    <!--M#s0-0-4-0-->
     <svg
       aria-hidden="true"
       class="ccd__top-icon icon icon--ccd-top"
-      data-marko-key="@svg s0-0-4-0"
     >
+      <!--M#s0-0-4-0-1-->
       <defs
-        data-marko-key="@defs s0-0-4-0"
+        data-marko-key="@defs s0-0-4-0-1"
       >
         <symbol
           fill="none"
@@ -41,11 +40,11 @@ exports[`ccd > passes through additional html attributes 1`] = `
           />
         </symbol>
       </defs>
+      <!--M/-->
       <use
         href="#icon-ccd-top"
       />
     </svg>
-    <!--M/-->
     <div
       class="ccd__body"
     >
@@ -73,14 +72,13 @@ exports[`ccd > passes through additional html attributes 2`] = `
   <div
     class="ccd__description-figure"
   >
-    <!--M#s0-0-4-0-->
     <svg
       aria-hidden="true"
       class="ccd__top-icon icon icon--ccd-top"
-      data-marko-key="@svg s0-0-4-0"
     >
+      <!--M#s0-0-4-0-1-->
       <defs
-        data-marko-key="@defs s0-0-4-0"
+        data-marko-key="@defs s0-0-4-0-1"
       >
         <symbol
           fill="none"
@@ -101,11 +99,11 @@ exports[`ccd > passes through additional html attributes 2`] = `
           />
         </symbol>
       </defs>
+      <!--M/-->
       <use
         href="#icon-ccd-top"
       />
     </svg>
-    <!--M/-->
     <div
       class="ccd__body"
     >
@@ -130,10 +128,9 @@ exports[`ccd > renders ccd with charger included 1`] = `
     [36m<svg[39m
       [33maria-hidden[39m=[32m"true"[39m
       [33mclass[39m=[32m"ccd__charger-icon icon icon--ccd-charger-included"[39m
-      [33mdata-marko-key[39m=[32m"@svg s0-0-1-0"[39m
     [36m>[39m
       [36m<defs[39m
-        [33mdata-marko-key[39m=[32m"@defs s0-0-1-0"[39m
+        [33mdata-marko-key[39m=[32m"@defs s0-0-1-0-1"[39m
       [36m>[39m
         [36m<symbol[39m
           [33mid[39m=[32m"icon-ccd-charger-included"[39m
@@ -156,10 +153,9 @@ exports[`ccd > renders ccd with charger included 1`] = `
       [36m<svg[39m
         [33maria-hidden[39m=[32m"true"[39m
         [33mclass[39m=[32m"ccd__top-icon icon icon--ccd-top"[39m
-        [33mdata-marko-key[39m=[32m"@svg s0-0-4-0"[39m
       [36m>[39m
         [36m<defs[39m
-          [33mdata-marko-key[39m=[32m"@defs s0-0-4-0"[39m
+          [33mdata-marko-key[39m=[32m"@defs s0-0-4-0-1"[39m
         [36m>[39m
           [36m<symbol[39m
             [33mfill[39m=[32m"none"[39m
@@ -209,10 +205,9 @@ exports[`ccd > renders ccd with charger included and usbpd 1`] = `
     [36m<svg[39m
       [33maria-hidden[39m=[32m"true"[39m
       [33mclass[39m=[32m"ccd__charger-icon icon icon--ccd-charger-included"[39m
-      [33mdata-marko-key[39m=[32m"@svg s0-0-1-0"[39m
     [36m>[39m
       [36m<defs[39m
-        [33mdata-marko-key[39m=[32m"@defs s0-0-1-0"[39m
+        [33mdata-marko-key[39m=[32m"@defs s0-0-1-0-1"[39m
       [36m>[39m
         [36m<symbol[39m
           [33mid[39m=[32m"icon-ccd-charger-included"[39m
@@ -235,10 +230,9 @@ exports[`ccd > renders ccd with charger included and usbpd 1`] = `
       [36m<svg[39m
         [33maria-hidden[39m=[32m"true"[39m
         [33mclass[39m=[32m"ccd__top-icon icon icon--ccd-top"[39m
-        [33mdata-marko-key[39m=[32m"@svg s0-0-4-0"[39m
       [36m>[39m
         [36m<defs[39m
-          [33mdata-marko-key[39m=[32m"@defs s0-0-4-0"[39m
+          [33mdata-marko-key[39m=[32m"@defs s0-0-4-0-1"[39m
         [36m>[39m
           [36m<symbol[39m
             [33mfill[39m=[32m"none"[39m
@@ -291,10 +285,9 @@ exports[`ccd > renders ccd with charger not included 1`] = `
     [36m<svg[39m
       [33maria-hidden[39m=[32m"true"[39m
       [33mclass[39m=[32m"ccd__charger-icon icon icon--ccd-charger-not-included"[39m
-      [33mdata-marko-key[39m=[32m"@svg s0-0-2-0"[39m
     [36m>[39m
       [36m<defs[39m
-        [33mdata-marko-key[39m=[32m"@defs s0-0-2-0"[39m
+        [33mdata-marko-key[39m=[32m"@defs s0-0-2-0-1"[39m
       [36m>[39m
         [36m<symbol[39m
           [33mid[39m=[32m"icon-ccd-charger-not-included"[39m
@@ -317,10 +310,9 @@ exports[`ccd > renders ccd with charger not included 1`] = `
       [36m<svg[39m
         [33maria-hidden[39m=[32m"true"[39m
         [33mclass[39m=[32m"ccd__top-icon icon icon--ccd-top"[39m
-        [33mdata-marko-key[39m=[32m"@svg s0-0-4-0"[39m
       [36m>[39m
         [36m<defs[39m
-          [33mdata-marko-key[39m=[32m"@defs s0-0-4-0"[39m
+          [33mdata-marko-key[39m=[32m"@defs s0-0-4-0-1"[39m
         [36m>[39m
           [36m<symbol[39m
             [33mfill[39m=[32m"none"[39m
@@ -370,10 +362,9 @@ exports[`ccd > renders ccd with custom a11y 1`] = `
     [36m<svg[39m
       [33maria-hidden[39m=[32m"true"[39m
       [33mclass[39m=[32m"ccd__charger-icon icon icon--ccd-charger-included"[39m
-      [33mdata-marko-key[39m=[32m"@svg s0-0-1-0"[39m
     [36m>[39m
       [36m<defs[39m
-        [33mdata-marko-key[39m=[32m"@defs s0-0-1-0"[39m
+        [33mdata-marko-key[39m=[32m"@defs s0-0-1-0-1"[39m
       [36m>[39m
         [36m<symbol[39m
           [33mid[39m=[32m"icon-ccd-charger-included"[39m
@@ -396,10 +387,9 @@ exports[`ccd > renders ccd with custom a11y 1`] = `
       [36m<svg[39m
         [33maria-hidden[39m=[32m"true"[39m
         [33mclass[39m=[32m"ccd__top-icon icon icon--ccd-top"[39m
-        [33mdata-marko-key[39m=[32m"@svg s0-0-4-0"[39m
       [36m>[39m
         [36m<defs[39m
-          [33mdata-marko-key[39m=[32m"@defs s0-0-4-0"[39m
+          [33mdata-marko-key[39m=[32m"@defs s0-0-4-0-1"[39m
         [36m>[39m
           [36m<symbol[39m
             [33mfill[39m=[32m"none"[39m
@@ -455,10 +445,9 @@ exports[`ccd > renders ccd with usbpd included 1`] = `
       [36m<svg[39m
         [33maria-hidden[39m=[32m"true"[39m
         [33mclass[39m=[32m"ccd__top-icon icon icon--ccd-top"[39m
-        [33mdata-marko-key[39m=[32m"@svg s0-0-4-0"[39m
       [36m>[39m
         [36m<defs[39m
-          [33mdata-marko-key[39m=[32m"@defs s0-0-4-0"[39m
+          [33mdata-marko-key[39m=[32m"@defs s0-0-4-0-1"[39m
         [36m>[39m
           [36m<symbol[39m
             [33mfill[39m=[32m"none"[39m
@@ -514,10 +503,9 @@ exports[`ccd > renders default ccd 1`] = `
       [36m<svg[39m
         [33maria-hidden[39m=[32m"true"[39m
         [33mclass[39m=[32m"ccd__top-icon icon icon--ccd-top"[39m
-        [33mdata-marko-key[39m=[32m"@svg s0-0-4-0"[39m
       [36m>[39m
         [36m<defs[39m
-          [33mdata-marko-key[39m=[32m"@defs s0-0-4-0"[39m
+          [33mdata-marko-key[39m=[32m"@defs s0-0-4-0-1"[39m
         [36m>[39m
           [36m<symbol[39m
             [33mfill[39m=[32m"none"[39m
@@ -577,10 +565,9 @@ exports[`ccd > renders with no min and max but with charger included 1`] = `
     [36m<svg[39m
       [33maria-hidden[39m=[32m"true"[39m
       [33mclass[39m=[32m"ccd__charger-icon icon icon--ccd-charger-included"[39m
-      [33mdata-marko-key[39m=[32m"@svg s0-0-1-0"[39m
     [36m>[39m
       [36m<defs[39m
-        [33mdata-marko-key[39m=[32m"@defs s0-0-1-0"[39m
+        [33mdata-marko-key[39m=[32m"@defs s0-0-1-0-1"[39m
       [36m>[39m
         [36m<symbol[39m
           [33mid[39m=[32m"icon-ccd-charger-included"[39m
@@ -611,10 +598,9 @@ exports[`ccd > renders with no min and max but with no charger included 1`] = `
     [36m<svg[39m
       [33maria-hidden[39m=[32m"true"[39m
       [33mclass[39m=[32m"ccd__charger-icon icon icon--ccd-charger-not-included"[39m
-      [33mdata-marko-key[39m=[32m"@svg s0-0-2-0"[39m
     [36m>[39m
       [36m<defs[39m
-        [33mdata-marko-key[39m=[32m"@defs s0-0-2-0"[39m
+        [33mdata-marko-key[39m=[32m"@defs s0-0-2-0-1"[39m
       [36m>[39m
         [36m<symbol[39m
           [33mid[39m=[32m"icon-ccd-charger-not-included"[39m
