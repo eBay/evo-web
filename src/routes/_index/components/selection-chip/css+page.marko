@@ -2,8 +2,8 @@
   <h1>Selection Chip CSS Component</h1>
 
   <p>
-    A selection chip is an ARIA toggle button that applies or unapplies its
-    value to a section of a form or application.
+    A selection chip is a <code>button</code> that uses the
+    <code>aria-pressed</code> state to convey whether its value is applied.
   </p>
 
   <p>
@@ -18,11 +18,11 @@
           class="selection-chip__trailing icon icon--12"
           width="13"
           height="12"
+          aria-hidden="true"
         >
           <icon-symbol name="close-12"/>
         </svg>
       </button>
-      <span style="margin-right: 8px;"/>
     </div>
   </div>
   <highlight-code type="html">
@@ -32,6 +32,7 @@
         class="selection-chip__trailing icon icon--12"
         width="13"
         height="12"
+        aria-hidden="true"
       >
         <use href="#icon-close-12"/>
       </svg>
