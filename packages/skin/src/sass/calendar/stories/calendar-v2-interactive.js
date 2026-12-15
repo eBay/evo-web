@@ -483,3 +483,13 @@ export function createCalendar({
         },
     };
 }
+
+/**
+ * Storybook re-renders a story's static markup when a control changes without
+ * rerunning `play`, so the prototype is attached after every render instead.
+ */
+export const hydrateEveryRender = (hydrate) => (storyFn, context) => {
+    const html = storyFn();
+    setTimeout(() => hydrate(context));
+    return html;
+};

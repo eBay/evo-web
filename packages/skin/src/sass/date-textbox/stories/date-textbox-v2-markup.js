@@ -1,9 +1,9 @@
 import { icon } from "../../calendar/stories/calendar-v2-markup.js";
 
 const partSpecs = {
-    month: { mask: "MM", length: 2, min: 1, max: 12 },
-    day: { mask: "DD", length: 2, min: 1, max: 31 },
-    year: { mask: "YYYY", length: 4, min: 1, max: 9999 },
+    month: { mask: "MM", length: 2 },
+    day: { mask: "DD", length: 2 },
+    year: { mask: "YYYY", length: 4 },
 };
 
 export const dateFormat = (locale = "en-US") => {
@@ -16,102 +16,101 @@ export const dateFormat = (locale = "en-US") => {
         .filter(({ type }) => type in partSpecs)
         .map(({ type }) => type);
     const separator = parts.find(({ type }) => type === "literal").value.trim();
-    const masks = order.map((type) => partSpecs[type].mask);
     return {
         order,
         separator,
-        masks,
-        pattern: masks.join(separator),
-        part: (index) => ({
-            type: order[index % 3],
-            ...partSpecs[order[index % 3]],
-        }),
+        lengths: order.map((type) => partSpecs[type].length),
+        pattern: order.map((type) => partSpecs[type].mask).join(separator),
     };
 };
 
-export const separator = (text) =>
-    `<span class="date-textbox__separator" aria-hidden="true">${text}</span>`;
+export const formatHelper = (format) => `Use format ${format.pattern}`;
 
-const segmentName = (type, index, range) => {
-    if (!range) return type[0].toUpperCase() + type.slice(1);
-    return `${index < 3 ? "Start" : "End"} ${type}`;
-};
+export const helperMarkup = ({ id, text, invalid }) =>
+    `<span class="date-textbox__helper" id="${id}-helper">${invalid ? icon("attention-filled") : ""}${text}</span>`;
 
-const segment = (
-    { text, placeholder, active },
+const fieldMarkup = (
+    { label, value = "" },
     index,
-    { focus, format, range },
+    { id, layout, format, invalid, disabled, readonly, toggle },
 ) => {
-    const classes = ["date-textbox__segment"];
-    if (placeholder) classes.push("date-textbox__segment--placeholder");
-    if (active) classes.push("date-textbox__segment--active");
-    const { type, min, max } = format.part(index);
-    const valueAttrs = placeholder
-        ? 'aria-valuetext="Empty"'
-        : `aria-valuenow="${Number(text.replace(/\D/g, "")) || 0}" aria-valuetext="${text}"`;
-    const tabindex = index === focus ? 0 : -1;
+    const inputId = `${id}-input-${index}`;
+    const labelEl = `<label class="date-textbox__label" for="${inputId}">${label}</label>`;
+    const boxClasses = ["textbox"];
+    if (invalid) boxClasses.push("textbox--invalid");
+    if (disabled) boxClasses.push("textbox--disabled");
+    if (readonly) boxClasses.push("textbox--readonly");
+    const inputAttrs = [
+        `class="date-textbox__input"`,
+        `id="${inputId}"`,
+        `type="text"`,
+        `inputmode="numeric"`,
+        `autocomplete="off"`,
+        `placeholder="${format.pattern}"`,
+        `value="${value}"`,
+        `aria-describedby="${id}-helper"`,
+        `data-index="${index}"`,
+    ];
+    if (invalid) inputAttrs.push('aria-invalid="true"');
+    if (disabled) inputAttrs.push("disabled");
+    if (readonly) inputAttrs.push("readonly");
 
-    return `<span class="${classes.join(" ")}" role="spinbutton" data-segment="${index}" aria-label="${segmentName(type, index, range)}" aria-valuemin="${min}" aria-valuemax="${max}" ${valueAttrs} tabindex="${tabindex}">${text}</span>`;
+    return `
+        <span class="date-textbox__field">
+            ${layout === "stacked" ? labelEl : ""}
+            <span class="${boxClasses.join(" ")}">
+                <span class="date-textbox__content">
+                    ${layout === "floating" ? labelEl : ""}
+                    <input ${inputAttrs.join(" ")}>
+                </span>${
+                    toggle
+                        ? `
+                <button class="icon-button icon-button--small" type="button" data-action="toggle" aria-label="${toggle}" aria-haspopup="dialog" aria-expanded="false"${disabled || readonly ? " disabled" : ""}>${icon("calendar")}</button>`
+                        : ""
+                }
+            </span>
+        </span>`;
 };
 
-const segmentedDate = (segments, offset, options) => `
-                <span class="date-textbox__date">${segments
-                    .slice(offset, offset + 3)
-                    .map((s, i) => segment(s, offset + i, options))
-                    .join(separator(options.format.separator))}</span>`;
-
-export const segmentsMarkup = (
-    segments,
-    { labelId, describedBy, focus = 0, format },
-) => {
-    const options = { focus, format, range: segments.length > 3 };
-    return `<span class="date-textbox__value" role="group" aria-labelledby="${labelId}"${describedBy ? ` aria-describedby="${describedBy}"` : ""}>${segmentedDate(segments, 0, options)}${
-        options.range
-            ? `${separator("—")}${segmentedDate(segments, 3, options)}`
-            : ""
-    }
-            </span>`;
-};
-
-export const textValueMarkup = (
-    dates,
-    { labelId, placeholder, describedBy, format },
-) => {
-    const partClass = placeholder
-        ? ' class="date-textbox__segment--placeholder"'
-        : "";
-    const text = dates
-        .map(
-            (parts) =>
-                `<span class="date-textbox__date">${parts
-                    .map((part) => `<span${partClass}>${part}</span>`)
-                    .join(separator(format.separator))}</span>`,
-        )
-        .join(separator("—"));
-    return `<span class="date-textbox__value" tabindex="0" role="group" aria-labelledby="${labelId}"${describedBy ? ` aria-describedby="${describedBy}"` : ""}>${text}</span>`;
-};
-
-export const dateField = ({ id, label, size, layout, valueHtml, helper }) => {
+/**
+ * `fields` holds one entry for a single date, or two (start, end) for a
+ * range. The calendar button sits in the last field.
+ */
+export const dateField = ({
+    id,
+    fields,
+    size,
+    layout,
+    format,
+    invalid = [],
+    error,
+    disabled,
+    readonly,
+}) => {
     const rootClasses = ["date-textbox", "date-textbox--v2"];
     if (size === "medium") rootClasses.push("date-textbox--medium");
     if (layout === "stacked") rootClasses.push("date-textbox--stacked");
-
-    const labelEl = `<span class="date-textbox__label" id="${id}-label">${label}</span>`;
+    const range = fields.length > 1;
+    const showError = Boolean(error) && invalid.some(Boolean);
 
     return `
 <span class="${rootClasses.join(" ")}">
-    ${layout === "stacked" ? labelEl : ""}
-    <span class="textbox">
-        <span class="date-textbox__content">
-            ${layout === "floating" ? labelEl : ""}
-            ${valueHtml}
-        </span>
-        <button class="icon-button icon-button--small" type="button" data-action="toggle" aria-label="Open calendar" aria-haspopup="dialog" aria-expanded="false">${icon("calendar")}</button>
-    </span>${
-        helper
-            ? `
-    <span class="date-textbox__helper" id="${id}-helper">${helper}</span>`
-            : ""
-    }
+    <span class="date-textbox__fields">${fields
+        .map((field, index) =>
+            fieldMarkup(field, index, {
+                id,
+                layout,
+                format,
+                invalid: invalid[index],
+                disabled,
+                readonly,
+                toggle:
+                    index === fields.length - 1 &&
+                    (range ? "Choose dates" : "Choose date"),
+            }),
+        )
+        .join("")}
+    </span>
+    ${helperMarkup({ id, text: showError ? error : formatHelper(format), invalid: showError })}
 </span>`;
 };

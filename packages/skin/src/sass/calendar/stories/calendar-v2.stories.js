@@ -1,4 +1,7 @@
-import { createCalendar } from "./calendar-v2-interactive.js";
+import {
+    createCalendar,
+    hydrateEveryRender,
+} from "./calendar-v2-interactive.js";
 import {
     calendarDay,
     calendarMonth,
@@ -95,9 +98,11 @@ const story = ({ view, layout }) => {
         view,
     });
     const render = (args) => staticCalendar(options(args));
-    render.play = ({ canvasElement, args }) => {
-        canvasElement.replaceChildren(interactiveCalendar(options(args)));
-    };
+    render.decorators = [
+        hydrateEveryRender(({ canvasElement, args }) => {
+            canvasElement.replaceChildren(interactiveCalendar(options(args)));
+        }),
+    ];
     return render;
 };
 

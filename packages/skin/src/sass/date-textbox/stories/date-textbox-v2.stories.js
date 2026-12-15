@@ -1,9 +1,6 @@
+import { hydrateEveryRender } from "../../calendar/stories/calendar-v2-interactive.js";
 import { createDatePicker } from "./date-textbox-v2-interactive.js";
-import {
-    dateField,
-    dateFormat,
-    textValueMarkup,
-} from "./date-textbox-v2-markup.js";
+import { dateField, dateFormat } from "./date-textbox-v2-markup.js";
 
 const localeNames = {
     "en-US": "English (US): MM/DD/YYYY, weeks start Sunday",
@@ -14,11 +11,12 @@ const localeNames = {
 
 const defaults = {
     label: "Time period",
+    startLabel: "Start",
+    endLabel: "End",
     type: "single",
     calendarLayout: "double",
     size: "large",
     layout: "floating",
-    helperText: true,
     locale: "en-US",
 };
 
@@ -29,12 +27,23 @@ export default {
         label: {
             type: { name: "string", required: true },
             control: "text",
-            description: "Field label. Always required",
+            description: "Field label for a single date. Always required",
+        },
+        startLabel: {
+            type: { name: "string", required: true },
+            control: "text",
+            description: "Label of the first field in range mode",
+        },
+        endLabel: {
+            type: { name: "string", required: true },
+            control: "text",
+            description: "Label of the second field in range mode",
         },
         type: {
             control: "inline-radio",
             options: ["single", "range"],
-            description: "One date, or a start and end date in one field",
+            description:
+                "One date, or a start and end date in two fields. The calendar button sits in the last field",
         },
         calendarLayout: {
             control: "inline-radio",
@@ -48,10 +57,10 @@ export default {
             options: ["floating", "stacked"],
             description: "Label inside the field, or above it",
         },
-        helperText: {
-            control: "boolean",
+        error: {
+            control: "text",
             description:
-                "Show the expected date format below the field. An error message replaces it",
+                "Message shown when a typed date is invalid. It replaces the format helper text. Defaults to the format helper text",
         },
         locale: {
             control: "select",
@@ -63,29 +72,22 @@ export default {
     },
 };
 
-const label = (args) => args.label?.trim() || defaults.label;
+const text = (value, fallback) => value?.trim() || fallback;
 
-const staticField = (args, locale) => {
-    const id = `date-textbox-v2-${locale}`;
-    const format = dateFormat(locale);
-    const helper = args.helperText ? format.pattern : "";
-    return dateField({
-        id,
-        label: label(args),
+const staticField = (args, locale) =>
+    dateField({
+        id: `date-textbox-v2-${locale}`,
+        fields:
+            args.type === "range"
+                ? [
+                      { label: text(args.startLabel, defaults.startLabel) },
+                      { label: text(args.endLabel, defaults.endLabel) },
+                  ]
+                : [{ label: text(args.label, defaults.label) }],
         size: args.size,
         layout: args.layout,
-        helper,
-        valueHtml: textValueMarkup(
-            Array(args.type === "range" ? 2 : 1).fill(format.masks),
-            {
-                labelId: `${id}-label`,
-                placeholder: true,
-                describedBy: helper ? `${id}-helper` : null,
-                format,
-            },
-        ),
+        format: dateFormat(locale),
     });
-};
 
 const picker = (args, locale) =>
     createDatePicker({
@@ -93,9 +95,11 @@ const picker = (args, locale) =>
         layout: args.calendarLayout,
         size: args.size,
         labelLayout: args.layout,
-        label: label(args),
+        label: text(args.label, defaults.label),
+        startLabel: text(args.startLabel, defaults.startLabel),
+        endLabel: text(args.endLabel, defaults.endLabel),
         locale,
-        showHelperText: args.helperText,
+        error: args.error?.trim(),
     });
 
 const localeCaption = (locale) =>
@@ -105,11 +109,13 @@ export const interactive = (args) => {
     const options = { ...defaults, ...args };
     return `<div style="min-height: 560px">${staticField(options, options.locale)}</div>`;
 };
-interactive.play = ({ canvasElement, args }) => {
-    const options = { ...defaults, ...args };
-    const wrapper = canvasElement.firstElementChild;
-    wrapper.replaceChildren(picker(options, options.locale));
-};
+interactive.decorators = [
+    hydrateEveryRender(({ canvasElement, args }) => {
+        const options = { ...defaults, ...args };
+        const wrapper = canvasElement.firstElementChild;
+        wrapper.replaceChildren(picker(options, options.locale));
+    }),
+];
 
 const localeList = Object.keys(localeNames);
 
@@ -122,10 +128,14 @@ export const locales = (args) => {
         )
         .join("")}</div>`;
 };
-locales.play = ({ canvasElement, args }) => {
-    const options = { ...defaults, ...args };
-    canvasElement.querySelectorAll("[data-locale]").forEach((cell) => {
-        cell.lastElementChild.replaceWith(picker(options, cell.dataset.locale));
-    });
-};
+locales.decorators = [
+    hydrateEveryRender(({ canvasElement, args }) => {
+        const options = { ...defaults, ...args };
+        canvasElement.querySelectorAll("[data-locale]").forEach((cell) => {
+            cell.lastElementChild.replaceWith(
+                picker(options, cell.dataset.locale),
+            );
+        });
+    }),
+];
 locales.parameters = { controls: { exclude: ["locale"] } };
