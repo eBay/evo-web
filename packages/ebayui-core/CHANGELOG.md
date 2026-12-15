@@ -1,5 +1,17 @@
 # eBayUI-Core Changelog
 
+## 16.22.0
+
+### Minor Changes
+
+- [#1181](https://github.com/eBay/evo-web/pull/1181) [`87261ff`](https://github.com/eBay/evo-web/commit/87261ffc276cd88965c553bfb431c02b4c0d2674) Thanks [@patrickufer](https://github.com/patrickufer)! - Add a `shift-padding` option to `ebay-tourtip` for setting the minimum distance from the clipping boundary when shifting is enabled.
+
+### Patch Changes
+
+- [#1175](https://github.com/eBay/evo-web/pull/1175) [`0b8748d`](https://github.com/eBay/evo-web/commit/0b8748d80661a9554fab19aaae0bc60d0f49331c) Thanks [@LuLaValva](https://github.com/LuLaValva)! - Colored icons now get `width` and `height` attributes from their symbol's `viewBox`, so their width follows their aspect ratio, as Skin documents for `icon--{size}-colored`. Previously they rendered 0px wide in Safari; in Chrome the icon looked right but sat in a 300px-wide box, which now shrinks to the icon's real width.
+  
+  In `@evo-web/react`, colored icons also use the `icon--{size}-colored` class instead of the square `icon--{size}`, so they change from a square box to their real width (a 24px Afterpay icon goes from 24px to 38px wide), and the `EvoVideo` play button goes from 64×32px to 64×64px, matching `@ebay/ebayui-core`.
+
 ## 16.21.0
 
 ### Minor Changes

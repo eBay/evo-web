@@ -6,32 +6,29 @@
   "license": "MIT",
   "author": "",
   "main": "index.js",
-  "workspaces": [
-    "packages/*"
-  ],
   "scripts": {
-    "build": "npm run lint && npm run build -w packages/skin && npm run test:site && concurrently --kill-others-on-fail \"mtc\" \"npm run build -w packages/ebayui-core\" \"npm run build -w packages/evo-marko\" \"npm run build -w packages/ebayui-core-react\" \"npm run build -w packages/evo-react\" \"npm run build -w packages/evo-storybook-addon-theme\"",
+    "build": "pnpm run lint && pnpm --recursive run build && pnpm run test:site && mtc",
     "build:ci": "CI=true && npm run build",
-    "build:icons": "npm run build:icons -w packages/skin && npm run importSVG -w packages/ebayui-core && npm run importSVG -w packages/evo-marko && npm run update-icons -w packages/ebayui-core-react && npm run update-icons -w packages/evo-react",
+    "build:icons": "pnpm --filter ./packages/skin run build:icons && pnpm --filter ./packages/ebayui-core run importSVG && pnpm --filter ./packages/evo-marko run importSVG && pnpm --filter ./packages/ebayui-core-react run update-icons && pnpm --filter ./packages/evo-react run update-icons",
     "change": "changeset add",
     "codegen:scaffold": "tsx scripts/codegen/generate-component-scaffold.ts",
     "codegen:spec-to-manifest": "tsx scripts/codegen/spec-to-manifest.ts",
     "codegen:update-metadata": "tsx scripts/codegen/update-component-metadata.ts",
     "codegen:validate-manifest": "tsx scripts/codegen/validate-manifest.ts",
     "deploy": "copyfiles src/data/component-metadata.json public/ -u 2 && npm run deploy:build && npm run deploy:copy-site",
-    "deploy:build": "concurrently --kill-others-on-fail \"marko-run build -o ./_site\" \"npm run deploy -w packages/skin\" \"npm run deploy -w packages/ebayui-core\" \"npm run deploy -w packages/evo-marko\" \"npm run deploy -w packages/ebayui-core-react\" \"npm run deploy -w packages/evo-react\"",
+    "deploy:build": "concurrently --kill-others-on-fail \"marko-run build -o ./_site\" \"pnpm --filter ./packages/skin run deploy\" \"pnpm --filter ./packages/ebayui-core run deploy\" \"pnpm --filter ./packages/evo-marko run deploy\" \"pnpm --filter ./packages/ebayui-core-react run deploy\" \"pnpm --filter ./packages/evo-react run deploy\"",
     "deploy:copy-site": "copyfiles packages/skin/_site/public _site/public/skin-storybook -u 4 && copyfiles packages/ebayui-core/_site _site/public/ebayui-core -u 3 && copyfiles packages/evo-marko/_site _site/public/marko -u 3 && copyfiles packages/ebayui-core-react/_site _site/public/ebayui-core-react -u 3 && copyfiles packages/evo-react/_site _site/public/react -u 3",
-    "postinstall": "patch-package && npx playwright install --with-deps chromium",
-    "lint": "npm run lint:root && npm run lint --workspaces --if-present",
+    "postinstall": "npx playwright install --with-deps chromium",
+    "lint": "pnpm run lint:root && pnpm --recursive --if-present run lint",
     "lint:root": "stylelint src --config .stylelintrc",
     "prepare": "husky",
-    "release": "npm run release --ws --if-present && changeset publish",
+    "release": "pnpm --recursive --workspace-concurrency=1 --if-present run release && changeset publish",
     "start": "marko-run dev",
-    "start:all": "concurrently --kill-others-on-fail \"marko-run dev\"  \"npm run storybook -w packages/skin\" \"npm run storybook -w packages/ebayui-core\" \"npm run storybook -w packages/ebayui-core-react\"",
-    "test": "npm run test --ws",
+    "start:all": "concurrently --kill-others-on-fail \"marko-run dev\"  \"pnpm --filter ./packages/skin run storybook\" \"pnpm --filter ./packages/ebayui-core run storybook\" \"pnpm --filter ./packages/ebayui-core-react run storybook\"",
+    "test": "pnpm --recursive --workspace-concurrency=1 run test",
     "test:site": "vitest run src/data/__tests__",
-    "update-snapshots": "npm run update-snapshots --ws --if-present",
-    "version": "npm run version --ws --if-present && changeset version && npm i --package-lock-only && git add -A packages"
+    "update-snapshots": "pnpm --recursive --workspace-concurrency=1 --if-present run update-snapshots",
+    "version": "pnpm --recursive --workspace-concurrency=1 --if-present run version && changeset version && pnpm install --lockfile-only && git add -A packages"
   },
   "commitlint": {
     "extends": "@commitlint/config-conventional"
@@ -46,11 +43,6 @@
   "browserslist": [
     "extends @ebay/browserslist-config"
   ],
-  "overrides": {
-    "vitest-browser-react": {
-      "vitest": "$vitest"
-    }
-  },
   "devDependencies": {
     "@actions/core": "^3.0.1",
     "@babel/core": "^8.0.1",
@@ -69,7 +61,7 @@
     "@docsearch/js": "^5.0.4",
     "@ebay/browserslist-config": "^2.15.0",
     "@ebay/design-tokens": "^2.4.3",
-    "@ebay/skin": "^19.40.0",
+    "@ebay/skin": "workspace:^",
     "@eslint/js": "^9.39.5",
     "@floating-ui/dom": "^1.8.0",
     "@marko-tags/subscribe": "npm:noist@^1.0.0",
@@ -96,6 +88,8 @@
     "@testing-library/react": "^16",
     "@testing-library/user-event": "^14",
     "@types/markdown-it": "^14.2.0",
+    "@types/mdx": "^2.0.13",
+    "@types/node": "^25.2.1",
     "@types/prismjs": "^1.26.6",
     "@types/react": "^19",
     "@types/react-dom": "^19",
@@ -161,7 +155,6 @@
     "markdown-it": "^15.0.1",
     "marko": "^6.5.1",
     "native-copyfiles": "^2.0.4",
-    "patch-package": "^8.0.1",
     "playwright": "^1.62.1",
     "postcss": "^8.5.28",
     "postcss-cli": "^11.0.1",
@@ -196,5 +189,6 @@
     "vitest-browser-react": "^2.2.0",
     "xmlserializer": "^0.6.1",
     "yargs": "^18.1.0"
-  }
+  },
+  "packageManager": "pnpm@12.14.0"
 }

@@ -7,7 +7,7 @@ export const disabled = () =>
     `<button class="link-button" disabled type="button">Button</button>`;
 
 export const legal = () =>
-    `<button class="link-button legal-link" type="button">Button</button>`;
+    `<button class="link-button legal-link" type="button">Privacy Policy</button>`;
 
 export const RTL = () => `
 <div dir="rtl">

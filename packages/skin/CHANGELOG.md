@@ -1,5 +1,13 @@
 # Skin Changelog
 
+## 19.40.2
+
+### Patch Changes
+
+- [#1183](https://github.com/eBay/evo-web/pull/1183) [`e9c1fc9`](https://github.com/eBay/evo-web/commit/e9c1fc96fed6a133198fef7dfa8d6db98fc08810) Thanks [@LuLaValva](https://github.com/LuLaValva)! - Fixes to the `carousel` module: paddles no longer take clicks or taps while invisible, paddle chevrons of any size point the right way in right-to-left layouts, the playback control moves to the bottom-left corner there, the fade on a continuous carousel's trailing edge is on the left there instead of over the first item, and the scrollbar, which was black at 40% opacity, now uses `--color-border-medium` so it shows in dark mode.
+
+- [#1140](https://github.com/eBay/evo-web/pull/1140) [`361500e`](https://github.com/eBay/evo-web/commit/361500e1da5868dfe2703426207b38aa3e143bb8) Thanks [@LuLaValva](https://github.com/LuLaValva)! - The filter-chip menu and accordion chevrons now bounce down and back on every open and close, flipping at the lowest point, and never on page load. With reduced motion they flip without bouncing. The accordion no longer needs `accordion--animated`.
+
 ## 19.40.1
 
 ### Patch Changes
