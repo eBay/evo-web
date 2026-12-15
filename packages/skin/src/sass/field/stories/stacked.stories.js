@@ -432,7 +432,7 @@ export const listboxButtonError = () => `
                 </span>
             </button>
             <div class="listbox-button__listbox">
-                <div class="listbox-button__options" role="listbox">
+                <div class="listbox-button__options" role="listbox" aria-label="Color">
                     <div class="listbox-button__option" role="option">
                         <span class="listbox-button__value">Red</span>
                         <svg class="icon icon--16" height="10" width="14">

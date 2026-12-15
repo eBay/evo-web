@@ -284,8 +284,8 @@ export const base = () => `
 `;
 
 export const disabled = () => `
-<span class="date-textbox textbox--disabled">
-    <span class="textbox">
+<span class="date-textbox">
+    <span class="textbox textbox--disabled">
         <input aria-label="Date Textbox demo" class="textbox__control" placeholder="YYYY-MM-DD" type="text" disabled />
         <button class="icon-button icon-button--transparent" type="button" aria-label="Calendar" disabled>
             <svg aria-hidden="true" class="icon icon--24" width="16" height="16">

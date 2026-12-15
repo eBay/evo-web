@@ -4,11 +4,10 @@ export const Default = () => `
   <span class="phone-input">
     <span class="listbox-button listbox-button--form">
       <button class="button button--form button--split-start" aria-expanded="false" aria-haspopup="listbox" type="button"
-        data-listbox-button-prefix="Country: ">
+        data-listbox-button-prefix="Country: " aria-label="Country: United States of America">
         <span class="button__cell">
           <span class="button__text">
-            <span class="fflag fflag--us" data-country-code="1"
-              aria-label="Country: United States of America (+1)">
+            <span class="fflag fflag--us" data-country-code="1">
             </span>
           </span>
           <svg class="icon icon--12" focusable="false" height="10" width="14" aria-hidden="true">
@@ -87,11 +86,10 @@ export const Large = () => `
   <span class="phone-input phone-input--large">
     <span class="listbox-button listbox-button--form">
       <button class="button button--form button--split-start button--large button--large-fixed-height" aria-expanded="false" aria-haspopup="listbox" type="button"
-        data-listbox-button-prefix="Country: ">
+        data-listbox-button-prefix="Country: " aria-label="Country: United States of America">
         <span class="button__cell">
           <span class="button__text">
-            <span class="fflag fflag--us" data-country-code="1"
-              aria-label="Country: United States of America (+1)">
+            <span class="fflag fflag--us" data-country-code="1">
             </span>
           </span>
           <svg class="icon icon--12" focusable="false" height="10" width="14" aria-hidden="true">
@@ -170,11 +168,10 @@ export const ReadOnly = () => `
   <span class="phone-input phone-input--readonly">
     <span class="listbox-button listbox-button--form">
       <button class="button button--form button--split-start" aria-expanded="false" aria-haspopup="listbox" type="button"
-        data-listbox-button-prefix="Country: " disabled>
+        data-listbox-button-prefix="Country: " aria-label="Country: United States of America" disabled>
         <span class="button__cell">
           <span class="button__text">
-            <span class="fflag fflag--us" data-country-code="1"
-              aria-label="Country: United States of America (+1)">
+            <span class="fflag fflag--us" data-country-code="1">
             </span>
           </span>
           <svg class="icon icon--12" focusable="false" height="10" width="14" aria-hidden="true">
@@ -253,11 +250,11 @@ export const Disabled = () => `
   <span class="phone-input phone-input--disabled">
     <span class="listbox-button listbox-button--form">
       <button class="button button--form button--split-start" aria-expanded="false" aria-haspopup="listbox" type="button"
-        data-listbox-button-prefix="Country: " disabled>
+        data-listbox-button-prefix="Country: " aria-label="Country: United States of America" disabled>
         <span class="button__cell">
           <span class="button__text">
             <span class="fflag fflag--us"
-              data-country-code="1" aria-label="Country: United States of America (+1)">
+              data-country-code="1">
             </span>
           </span>
           <svg class="icon icon--12" focusable="false" height="10" width="14" aria-hidden="true">
@@ -336,11 +333,10 @@ export const Error = () => `
   <span class="phone-input phone-input--error">
     <span class="listbox-button listbox-button--form listbox-button--error">
       <button class="button button--form button--split-start" aria-expanded="false" aria-haspopup="listbox" type="button"
-        data-listbox-button-prefix="Country: ">
+        data-listbox-button-prefix="Country: " aria-label="Country: United States of America">
         <span class="button__cell">
           <span class="button__text">
-            <span class="fflag fflag--us" data-country-code="1"
-              aria-label="Country: United States of America (+1)">
+            <span class="fflag fflag--us" data-country-code="1">
             </span>
           </span>
           <svg class="icon icon--12" focusable="false" height="10" width="14" aria-hidden="true">
@@ -419,11 +415,10 @@ export const Fluid = () => `
   <span class="phone-input phone-input--fluid">
     <span class="listbox-button listbox-button--form">
       <button class="button button--form button--split-start" aria-expanded="false" aria-haspopup="listbox" type="button"
-        data-listbox-button-prefix="Country: ">
+        data-listbox-button-prefix="Country: " aria-label="Country: United States of America">
         <span class="button__cell">
           <span class="button__text">
-            <span class="fflag fflag--us" data-country-code="1"
-              aria-label="Country: United States of America (+1)">
+            <span class="fflag fflag--us" data-country-code="1">
             </span>
           </span>
           <svg class="icon icon--12" focusable="false" height="10" width="14" aria-hidden="true">
@@ -503,11 +498,10 @@ export const RTL = () => `
     <span class="phone-input">
       <span class="listbox-button listbox-button--form">
         <button class="button button--form button--split-start" aria-expanded="false" aria-haspopup="listbox" type="button"
-          data-listbox-button-prefix="Country: ">
+          data-listbox-button-prefix="Country: " aria-label="Country: United States of America">
           <span class="button__cell">
             <span class="button__text">
-              <span class="fflag fflag--us" data-country-code="1"
-                aria-label="Country: United States of America (+1)">
+              <span class="fflag fflag--us" data-country-code="1">
               </span>
             </span>
             <svg class="icon icon--12" focusable="false" height="10" width="14" aria-hidden="true">
