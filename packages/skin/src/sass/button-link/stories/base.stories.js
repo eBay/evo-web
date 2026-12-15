@@ -6,7 +6,7 @@ export const textOnly = () =>
 export const iconAndText = () => `
 <a class="button-link" href="http://www.ebay.com">
     <span class="button-link__cell">
-        <svg class="icon icon--16" width="16" height="16"><use href="#icon-settings-16"></use></svg>
+        <svg class="icon icon--16" width="16" height="16" aria-hidden="true"><use href="#icon-settings-16"></use></svg>
         <span>Button Link</span>
     </span>
 </a>
@@ -15,7 +15,7 @@ export const iconAndText = () => `
 export const disabled = () => `
 <a class="button-link">
     <span class="button-link__cell">
-        <svg class="icon icon--16" width="16" height="16"><use href="#icon-settings-16"></use></svg>
+        <svg class="icon icon--16" width="16" height="16" aria-hidden="true"><use href="#icon-settings-16"></use></svg>
         <span>Button Link</span>
     </span>
 </a>

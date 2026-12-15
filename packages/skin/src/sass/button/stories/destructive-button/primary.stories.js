@@ -6,7 +6,7 @@ export const textOnly = () =>
 export const iconAndText = () => `
 <button type="button" class="button button--primary button--destructive">
     <span class="button__cell">
-        <svg class="icon icon--16" width="16" height="16"><use href="#icon-close-16"></use></svg>
+        <svg class="icon icon--16" width="16" height="16" aria-hidden="true"><use href="#icon-close-16"></use></svg>
         <span>Destructive Button</span>
     </span>
 </button>
@@ -19,7 +19,7 @@ export const disabled = () => `
 export const disabledWithIcon = () => `
 <button type="button" class="button button--primary button--destructive" disabled>
     <span class="button__cell">
-        <svg class="icon icon--16" width="16" height="16"><use href="#icon-close-16"></use></svg>
+        <svg class="icon icon--16" width="16" height="16" aria-hidden="true"><use href="#icon-close-16"></use></svg>
         <span>Destructive Button</span>
     </span>
 </button>

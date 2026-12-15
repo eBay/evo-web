@@ -11,14 +11,14 @@ export const titleOnly = () => `
             </button>
         </li>
         <li>
-            <button type="button" class="toggle-button toggle-button--list-layout" aria-pressed="false">
+            <button type="button" class="toggle-button toggle-button--list-layout" aria-pressed="true">
                 <span class="toggle-button__content">
                     <span class="toggle-button__title">Title</span>
                 </span>
             </button>
         </li>
         <li>
-            <button type="button" class="toggle-button toggle-button--list-layout" aria-pressed="false">
+            <button type="button" class="toggle-button toggle-button--list-layout" aria-pressed="true">
                 <span class="toggle-button__content">
                     <span class="toggle-button__title">Title</span>
                 </span>
@@ -54,7 +54,7 @@ export const titleSubtitle = () => `
             </button>
         </li>
         <li>
-            <button type="button" class="toggle-button toggle-button--list-layout" aria-pressed="false">
+            <button type="button" class="toggle-button toggle-button--list-layout" aria-pressed="true">
                 <span class="toggle-button__content">
                     <span class="toggle-button__title">Title</span>
                     <span class="toggle-button__subtitle">Subtitle</span>
@@ -62,7 +62,7 @@ export const titleSubtitle = () => `
             </button>
         </li>
         <li>
-            <button type="button" class="toggle-button toggle-button--list-layout" aria-pressed="false">
+            <button type="button" class="toggle-button toggle-button--list-layout" aria-pressed="true">
                 <span class="toggle-button__content">
                     <span class="toggle-button__title">Title</span>
                     <span class="toggle-button__subtitle">Subtitle</span>

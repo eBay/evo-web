@@ -34,11 +34,11 @@ export const nav = () => `
 `;
 
 export const legal = () => `
-<a class="legal-link" href="https://www.ebay.com/urw/ZTE-AXON-7-Mini-32GB-Ion-Gold-Unlocked-Smartphone/product-reviews/230215749?_itm=222972816761">Link</a>
+<a class="legal-link" href="https://www.ebay.com">Terms &amp; Conditions</a>
 `;
 
 export const legalFake = () =>
-    `<button class="fake-link legal-link" type="button">Button</button>`;
+    `<button class="fake-link legal-link" type="button">Privacy Policy</button>`;
 
 export const textSpacing = () => `
 <a class="action-link demo-a11y-text-spacing" href="https://www.ebay.com/?r=17">Text Spacing</a>

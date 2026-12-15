@@ -61,17 +61,17 @@ export const baseDisabled = () => `
 `;
 
 export const primary = () => `
-<a aria-label="loading" class="icon-link icon-link--large icon-link--primary" href="https://www.ebay.com">
+<a aria-label="Save" class="icon-link icon-link--large icon-link--primary" href="https://www.ebay.com">
     <svg class="icon icon--24" width="16" height="16" aria-hidden="true">
         <use href="#icon-heart-24"></use>
     </svg>
 </a>
-<a aria-label="loading" class="icon-link icon-link--primary" href="https://www.ebay.com">
+<a aria-label="Save" class="icon-link icon-link--primary" href="https://www.ebay.com">
     <svg class="icon icon--20" width="16" height="16" aria-hidden="true">
         <use href="#icon-heart-20"></use>
     </svg>
 </a>
-<a aria-label="loading" class="icon-link icon-link--small icon-link--primary" href="https://www.ebay.com">
+<a aria-label="Save" class="icon-link icon-link--small icon-link--primary" href="https://www.ebay.com">
     <svg class="icon icon--16" width="16" height="16" aria-hidden="true">
         <use href="#icon-heart-16"></use>
     </svg>

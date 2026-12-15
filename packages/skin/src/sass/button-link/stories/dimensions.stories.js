@@ -3,7 +3,7 @@ export default { title: "Skin/Button Link/Dimensions" };
 export const large = () => `
 <a class="button-link button-link--large" href="http://www.ebay.com">
     <span class="button-link__cell">
-        <svg class="icon icon--16" width="16" height="16"><use href="#icon-settings-16"></use></svg>
+        <svg class="icon icon--16" width="16" height="16" aria-hidden="true"><use href="#icon-settings-16"></use></svg>
         <span>Button Link</span>
     </span>
 </a>
@@ -33,7 +33,7 @@ export const fixedWidthAndHeightTruncated = () => `
 export const small = () => `
 <a class="button-link button-link--small" href="http://www.ebay.com">
     <span class="button-link__cell">
-        <svg class="icon icon--16" width="16" height="16"><use href="#icon-settings-16"></use></svg>
+        <svg class="icon icon--16" width="16" height="16" aria-hidden="true"><use href="#icon-settings-16"></use></svg>
         <span>Button Link</span>
     </span>
 </a>
