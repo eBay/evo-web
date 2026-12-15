@@ -686,7 +686,7 @@ document
       buttonLabelSelector: ".button__text",
       buttonValueType: "icon",
       listboxOptionIconSelector: ".fflag",
-      listboxOptionAriaLabelSelector: ".listbox-button__value span",
+      listboxOptionAriaLabelSelector: ".listbox-button__value span:not(.fflag)",
     };
 
     pageWidgets.push(new ListboxButton(widgetEl, options));
