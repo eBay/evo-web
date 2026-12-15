@@ -43,7 +43,7 @@ export const base = () => `
 export const withDisabled = () => `
 <span class="filter-menu">
     <div class="filter-menu__items" role="menu">
-        <div class="filter-menu__item" role="menuitemcheckbox" tabindex="0" aria-checked="false" aria-disabled="true">
+        <div class="filter-menu__item" role="menuitemcheckbox" tabindex="-1" aria-checked="false" aria-disabled="true">
             <span class="filter-menu__checkbox">
                 <svg class="icon icon--18 icon--unchecked" height="18" width="18">
                     <use href="#icon-checkbox-unchecked-18"></use>

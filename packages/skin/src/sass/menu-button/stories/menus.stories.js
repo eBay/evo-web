@@ -115,7 +115,7 @@ export const navigationMenu = () => `
     <div class="menu-button__dropdown">
         <div class="navigation-menu">
             <ul class="navigation-menu__items" id="menu-button-nav-content">
-                <li><a class="navigation-menu__item">Summary</a></li>
+                <li><a class="navigation-menu__item" aria-disabled="true">Summary</a></li>
                 <li>
                     <a href="https://www.ebay.com" class="navigation-menu__item" aria-current="page">
                         <span>Purchases</span>

@@ -7,9 +7,9 @@ import { urls } from "../../../../data";
   <p>
     An action menu is an ARIA menu. The <code>action-menu</code> element
     <strong>must</strong> have <code>role="menu"</code> . When the menu opens
-    from a button, point <code>aria-labelledby</code> at that button. Do not add
-    an <code>aria-label</code> : the menu has no on-screen label, and the button
-    that opens it gives the context.
+    from a button, point <code>aria-labelledby</code> at that button. The menu
+    needs no <code>aria-label</code> : the button that opens it gives the
+    context.
   </p>
   <p>
     Each command <strong>must</strong> have a role of <code>menuitem</code> ,
@@ -38,7 +38,9 @@ import { urls } from "../../../../data";
     commands, and <code>HOME</code> and <code>END</code> move to the first and
     last. Typing a character moves focus to the next command that starts with
     it. <code>ENTER</code> or <code>SPACEBAR</code> runs the focused command,
-    toggles a checkbox action, or selects a radio action.
+    toggles a checkbox action, or selects a radio action. <code>TAB</code> and
+    <code>SHIFT+TAB</code> move focus out of the menu instead of visiting each
+    command.
   </p>
   <p>
     When an action menu opens from a trigger, running an enabled command closes
