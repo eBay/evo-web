@@ -1,5 +1,4 @@
-export interface Input extends Omit<Marko.HTML.Span, "role" | "aria-label"> {
-  type?: "menu" | "icon";
+export interface Input extends Omit<Marko.HTML.Span, "aria-label"> {
   number?: number | string;
   /**
    * The `aria-label` of the badge
@@ -12,13 +11,11 @@ export interface Input extends Omit<Marko.HTML.Span, "role" | "aria-label"> {
 }
 <const/{
   class: inputClass,
-  type,
+  role = "img",
   number,
   a11yText = number ? `${number} notifications` : "notification",
   ...htmlInput
 }=input>
-
-<const/role=type !== "icon" && ("img" as const)>
 
 <if=number == undefined>
   <span ...htmlInput aria-label=a11yText role=role class=["badge", inputClass]/>

@@ -1,12 +1,3 @@
-<script>
-  document.querySelectorAll(".accordion").forEach((accordion) => {
-    accordion.querySelectorAll("details").forEach((details) => {
-      details.addEventListener("toggle", () => {
-        accordion.classList.add("accordion--animated");
-      });
-    });
-  });
-</script>
 <div id="accordion-css">
   <h1>Accordion CSS Component</h1>
   <p>
@@ -56,11 +47,6 @@
     The accordion features smooth animations with progressive enhancement when
     expanding and collapsing content sections. This is an experimental feature
     that may not be supported in all browsers.
-  </p>
-  <p>
-    To enable all animations, add <code>accordion--animated</code> class. This
-    should be added after the user interacts with the component in order to
-    prevent animations from triggering when the component is rendered.
   </p>
   <p>
     The accordion uses modern CSS features like

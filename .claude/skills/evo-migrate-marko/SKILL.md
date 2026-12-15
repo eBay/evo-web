@@ -99,7 +99,7 @@ $ var isLarge = size === "large";
 
 // Marko 6 -- <const/> and <let/> tags
 <const/{ class: inputClass, size, ...htmlInput }=input>
-<const/isLarge=(size === "large")>
+<const/isLarge=size === "large">
 ```
 
 Use `<const/>` for immutable values, `<let/>` for mutable state.
@@ -108,20 +108,12 @@ Use `<const/>` for immutable values, `<let/>` for mutable state.
 
 ```marko
 // Marko 5
-<if(condition)>
-  ...
-</if>
-<else-if(condition)>
-  ...
-</else-if>
+<if(condition)>...</if>
+<else-if(condition)>...</else-if>
 <else>...</else>
 // Marko 6
-<if=condition>
-  ...
-</if>
-<else-if=condition>
-  ...
-</else-if>
+<if=condition>...</if>
+<else-if=condition>...</else-if>
 <else>...</else>
 ```
 
@@ -130,11 +122,9 @@ Use `<const/>` for immutable values, `<let/>` for mutable state.
 ```marko
 // Marko 5 -- static block + WithNormalizedProps wrapper
 import type { WithNormalizedProps } from "../../global";
-static {
-  interface SomeInput extends Omit<Marko.HTML.Span, `on${string}`> {
-    "my-prop"?: string;
-    "on-change"?: (e: SomeEvent) => void;
-  }
+static interface SomeInput extends Omit<Marko.HTML.Span, `on${string}`> {
+  "my-prop"?: string;
+  "on-change"?: (e: SomeEvent) => void;
 }
 export interface Input extends WithNormalizedProps<SomeInput> {}
 // Marko 6 -- direct export, camelCase props, no event stripping
@@ -321,7 +311,8 @@ The `<evo-roving-tabindex>` tag variable exposes: `onClick(index)`, `onKeyDown(e
   inline=inline
   host=$host
   overlay=$overlay
-  arrow=$arrow/>
+  arrow=$arrow
+/>
 <input/$host>
 <span/$overlay style=expander.floatingStyles>
   <span/$arrow style=expander.arrowStyles/>
@@ -396,7 +387,8 @@ $ var isButton = type === "button";
   disabled=isButton && disabled
   aria-disabled=!isButton && disabled && "true"
   href=!isButton && href
-  type=isButton && type>
+  type=isButton && type
+>
   ...
 </>
 // Marko 6 -- <define> with branch-specific attributes inside each branch
@@ -408,14 +400,13 @@ $ var isButton = type === "button";
   <else>
     <a
       ...rest as Marko.HTML.A
-      href=(disabled ? undefined : href)
-      aria-disabled=disabled && "true"/>
+      href=disabled ? undefined : href
+      aria-disabled=disabled && "true"
+    />
   </else>
 </define>
 // Call site is clean -- only shared attributes
-<ItemTag ...htmlItem class="my-item" aria-current=ariaCurrent>
-  ...
-</ItemTag>
+<ItemTag ...htmlItem class="my-item" aria-current=ariaCurrent>...</ItemTag>
 ```
 
 Key principles:
@@ -546,9 +537,7 @@ import type { Input as {Name}Input } from "../index.marko";
 export interface Input extends {Name}Input {}
 
 <span class="field">
-  <label class="field__label field__label--start" for="my-id">
-    Label
-  </label>
+  <label class="field__label field__label--start" for="my-id">Label</label>
   <evo-{name} ...input id="my-id"/>
 </span>
 ```
@@ -648,4 +637,4 @@ Before finalizing the `Input` interface, compare the Marko 5 props:
 - [ ] Stories use `buildExtensionTemplate()` + `satisfies Meta<Input>`
 - [ ] Tests use `.ts` extension, no `testPassThroughAttributes`, direct `snapshotHTML()` calls
 - [ ] Examples in `examples/` directory with `default.marko`
-- [ ] `npm run build -w packages/evo-marko` passes
+- [ ] `pnpm --filter ./packages/evo-marko run build` passes

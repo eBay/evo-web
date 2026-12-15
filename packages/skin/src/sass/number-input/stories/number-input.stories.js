@@ -6,7 +6,9 @@ export const base = () => `
         <button
             class="icon-button icon-button--small icon-button--transparent number-input__decrement"
             tabindex="-1"
+            aria-hidden="true"
             type="button"
+            disabled
         >
             <svg
                 aria-hidden="true"
@@ -21,12 +23,16 @@ export const base = () => `
         <input
             aria-label="Number input"
             class="textbox__control"
-            type="number"
-            min="0"
+            type="text"
+            inputmode="numeric"
+            role="spinbutton"
+            aria-valuenow="0"
+            aria-valuemin="0"
             value="0"
         >
         <button
             class="icon-button icon-button--small icon-button--transparent number-input__increment"
+            aria-hidden="true"
             type="button"
             tabindex="-1"
         >
@@ -49,7 +55,9 @@ export const fluid = () => `
         <button
             class="icon-button icon-button--small icon-button--transparent number-input__decrement"
             tabindex="-1"
+            aria-hidden="true"
             type="button"
+            disabled
         >
             <svg
                 aria-hidden="true"
@@ -64,12 +72,16 @@ export const fluid = () => `
         <input
             aria-label="Number input"
             class="textbox__control"
-            type="number"
-            min="0"
+            type="text"
+            inputmode="numeric"
+            role="spinbutton"
+            aria-valuenow="0"
+            aria-valuemin="0"
             value="0"
         >
         <button
             class="icon-button icon-button--small icon-button--transparent number-input__increment"
+            aria-hidden="true"
             type="button"
             tabindex="-1"
         >
@@ -92,7 +104,9 @@ export const large = () => `
         <button
             class="icon-button icon-button--small icon-button--transparent number-input__decrement"
             tabindex="-1"
+            aria-hidden="true"
             type="button"
+            disabled
         >
             <svg
                 aria-hidden="true"
@@ -107,12 +121,16 @@ export const large = () => `
         <input
             aria-label="Number input"
             class="textbox__control"
-            type="number"
-            min="0"
+            type="text"
+            inputmode="numeric"
+            role="spinbutton"
+            aria-valuenow="0"
+            aria-valuemin="0"
             value="0"
         >
         <button
             class="icon-button icon-button--small icon-button--transparent number-input__increment"
+            aria-hidden="true"
             type="button"
             tabindex="-1"
         >
@@ -134,6 +152,7 @@ export const withDeleteHidden = () => `
     <span class="textbox">
         <button
             class="icon-button icon-button--small icon-button--transparent number-input__decrement"
+            aria-hidden="true"
             type="button"
             tabindex="-1"
         >
@@ -149,9 +168,12 @@ export const withDeleteHidden = () => `
         <input
             aria-label="Number input"
             class="textbox__control"
-            type="number"
+            type="text"
+            inputmode="numeric"
+            role="spinbutton"
+            aria-valuenow="2"
+            aria-valuemin="1"
             value="2"
-            min="1"
         >
         <button
             class="icon-button icon-button--small icon-button--transparent number-input__delete"
@@ -164,12 +186,13 @@ export const withDeleteHidden = () => `
                 width="24"
                 height="24"
             >
-                <icon-symbol name="delete-24"/>
+                <use href="#icon-delete-24"></use>
             </svg>
         </button>
 
         <button
             class="icon-button icon-button--small icon-button--transparent number-input__increment"
+            aria-hidden="true"
             type="button"
             tabindex="-1"
         >
@@ -191,7 +214,9 @@ export const withDeleteShown = () => `
     <span class="textbox">
         <button
             class="icon-button icon-button--small icon-button--transparent number-input__decrement"
+            aria-hidden="true"
             type="button"
+            disabled
             tabindex="-1"
         >
             <svg
@@ -206,9 +231,12 @@ export const withDeleteShown = () => `
         <input
             aria-label="Number input"
             class="textbox__control"
-            type="number"
+            type="text"
+            inputmode="numeric"
+            role="spinbutton"
+            aria-valuenow="1"
+            aria-valuemin="1"
             value="1"
-            min="1"
         >
         <button
             class="icon-button icon-button--small icon-button--transparent number-input__delete"
@@ -227,6 +255,7 @@ export const withDeleteShown = () => `
 
         <button
             class="icon-button icon-button--small icon-button--transparent number-input__increment"
+            aria-hidden="true"
             type="button"
             tabindex="-1"
         >

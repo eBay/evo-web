@@ -1,0 +1,270 @@
+import { urls } from "../../../data";
+
+<div class="guides-landing-content">
+  <newsletter-banner month="September" year=2026/>
+  <p>
+    React forms can now accept a single date or a date range with a calendar
+    popover. For fields with suggestions, React and Marko now share a combobox
+    API that lets you choose who filters the options.
+    <a href="https://github.com/eBay/evo-web/pull/908">#908</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/911">#911</a>
+  </p>
+  <div class="section-title">
+    <div class="section-title__title-container">
+      <h2 class="section-title__title">
+        Dates, suggestions and progress in React
+      </h2>
+    </div>
+  </div>
+  <p>
+    Use <code class="highlight">EvoDateInput</code> for a single date, or
+    <code class="highlight">EvoDateRangeInputGroup</code> to group the start and
+    end fields. Both support a child calendar popover.
+    <code class="highlight">EvoCalendar</code> also supports read-only
+    selection. In Skin, hovering a day inside a selected range no longer darkens
+    it a second time. Selected days and the current-day indicator use the accent
+    color. <a href="https://github.com/eBay/evo-web/pull/908">#908</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/910">#910</a>
+  </p>
+  <p>
+    <code class="highlight">EvoCombobox</code> filters options automatically by
+    default. Set <code class="highlight">filterMethod=&quot;manual&quot;</code>
+    when your application supplies filtered results, or
+    <code class="highlight">filterMethod=&quot;none&quot;</code> when the
+    options should stay the same as someone types. When upgrading the Marko
+    combobox, replace <code class="highlight">autocomplete</code> with
+    <code class="highlight">filterMethod</code> and remove the
+    <code class="highlight">sticky</code> option.
+    <a href="https://github.com/eBay/evo-web/pull/911">#911</a>
+  </p>
+  <p>
+    Use <code class="highlight">EvoProgressBar</code> for progress with a known
+    value or an indeterminate wait. Give the bar an accessible name.
+    <code class="highlight">EvoProgressBarExpressive</code> adds a sequence of
+    messages and respects reduced-motion preferences.
+    <a href="https://github.com/eBay/evo-web/pull/917">#917</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/934">#934</a>
+  </p>
+  <div class="section-title">
+    <div class="section-title__title-container">
+      <h2 class="section-title__title">Tooltips, menus and cards</h2>
+    </div>
+  </div>
+  <p>
+    React’s <code class="highlight">EvoTooltip</code> uses a button as its
+    default host. The experimental React and Marko tooltips open on hover and
+    focus. Remove <code class="highlight">noHover</code> when upgrading. React’s
+    <code class="highlight">EvoButton</code> now defaults to
+    <code class="highlight">type=&quot;button&quot;</code>, so set <code class="highlight">
+      type=&quot;submit&quot;
+    </code> on buttons that submit a form. <a href="https://github.com/eBay/evo-web/pull/901">#901</a>
+  </p>
+  <p>
+    Opening a Marko menu button from the keyboard moves focus into the menu.
+    Home and End move to the first and last items, Enter or Space activates an
+    item, and Escape or a selection returns focus to the button. Arrow
+    navigation also works when items have no explicit value.
+    <a href="https://github.com/eBay/evo-web/pull/920">#920</a>
+  </p>
+  <p>
+    <strong>
+      If you use <code class="highlight">&lt;evo-card&gt;</code> in Marko,
+      rename its <code class="highlight">&lt;@image&gt;</code> slot to
+      <code class="highlight">&lt;@media&gt;</code>.
+    </strong>
+    Passing just <code class="highlight">src</code> and
+    <code class="highlight">alt</code> still renders an image. Other attributes
+    land on the wrapper, so pass an explicit image child if an attribute belongs
+    on the image itself. You can also supply a video or other media. The legacy
+    <code class="highlight">&lt;ebay-card&gt;</code> accepts
+    <code class="highlight">&lt;@media&gt;</code> and still supports
+    <code class="highlight">&lt;@image&gt;</code>. <a href="https://github.com/eBay/evo-web/pull/899">#899</a>
+  </p>
+  <div class="section-title">
+    <div class="section-title__title-container">
+      <h2 class="section-title__title">Icons and package fixes</h2>
+    </div>
+  </div>
+  <p>
+    Replace the five plain <code class="highlight">live-bag</code> icons with
+    their <code class="highlight">live-broadcast</code> equivalents. The old
+    names already display the broadcast artwork. The three colored play variants
+    are also deprecated, but still display their original artwork and have no
+    colored replacement. Black and white Affirm icons are available in sizes 12,
+    18, 24 and 32. <a href="https://github.com/eBay/evo-web/pull/944">#944</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/954">#954</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/912">#912</a>
+  </p>
+  <p>
+    Standalone filled confirmation, attention and information icons now inherit
+    the surrounding text color. Inline and section notices apply the status
+    color to their own icons. Skin also restores the compact video player’s
+    timestamp styling. For CommonJS consumers of
+    <code class="highlight">@ebay/ebayui-core</code>, version 16.17.1 restores the
+    CommonJS build. <a href="https://github.com/eBay/evo-web/pull/961">#961</a> <a href="https://github.com/eBay/evo-web/pull/936">
+      #936
+    </a> <a href="https://github.com/eBay/evo-web/pull/970">#970</a>
+  </p>
+  <div class="section-title">
+    <div class="section-title__title-container">
+      <h2 class="section-title__title">
+        Documentation and contributor updates
+      </h2>
+    </div>
+  </div>
+  <p>
+    The <a href=`${urls.components}/cta-button`>CTA Button guide</a> is back.
+    The <a href=`${urls.components}/typography/css`>Typography examples</a> now
+    show the actual Skin class names in developer tools and document six text
+    modifiers. The
+    <a href=`${urls.components}/accordion/accessibility`>accordion guide</a>
+    shows how to choose a heading level that fits the surrounding page. You can
+    also look up
+    <a href=`${urls.components}/calendar/css`>calendar navigation</a>, <a href=`${urls.components}/filter-input/accessibility`>
+      filter input accessibility
+    </a>, <a href=`${urls.components}/video/css`>video player markup</a> and
+    <a href=`${urls.components}/inline-notice/css`>warning notices</a>. <a href="https://github.com/eBay/evo-web/pull/1044">
+      #1044
+    </a> <a href="https://github.com/eBay/evo-web/pull/1034">#1034</a> <a href="https://github.com/eBay/evo-web/pull/992">
+      #992
+    </a> <a href="https://github.com/eBay/evo-web/pull/974">#974</a> <a href="https://github.com/eBay/evo-web/pull/978">
+      #978
+    </a> <a href="https://github.com/eBay/evo-web/pull/916">#916</a> <a href="https://github.com/eBay/evo-web/pull/1032">#1032</a>
+  </p>
+  <p>
+    React’s generated API docs and Storybook examples now show component
+    imports, props and usage. A package check tests public TypeScript imports
+    against the packed React library. For contributors, September’s build
+    updates included TypeScript 6, Babel 8 and Vite 8. When contributors update
+    a PR preview, files removed from the build are cleared from the preview too.
+    Storybook now checks which origin sent a channel message. The release
+    workflow also restores GitHub release-note creation after an npm publish.
+    <a href="https://github.com/eBay/evo-web/pull/948">#948</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/949">#949</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/950">#950</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/951">#951</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/922">#922</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/923">#923</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/924">#924</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/926">#926</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/921">#921</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/953">#953</a>${" "}
+    <a href="https://github.com/eBay/evo-web/pull/965">#965</a>
+  </p>
+  <div class="section-title">
+    <div class="section-title__title-container">
+      <h2 class="section-title__title">Package releases</h2>
+    </div>
+  </div>
+  <h3>@ebay/ebayui-core</h3>
+  <ul>
+    <li>
+      <a href="https://github.com/eBay/evo-web/blob/55cf452792e7528bd3e865aebcd41d6e0485a34d/packages/ebayui-core/CHANGELOG.md#16171">
+        @ebay/ebayui-core 16.17.1 release notes
+      </a>
+      · September 21, 2026
+    </li>
+    <li>
+      <a href="https://github.com/eBay/evo-web/blob/7a27aa7a65999e9ee53f372577d76e393ecbc24d/packages/ebayui-core/CHANGELOG.md#16170">
+        @ebay/ebayui-core 16.17.0 release notes
+      </a>
+      · September 18, 2026
+    </li>
+    <li>
+      <a href="https://github.com/eBay/evo-web/blob/7df206eb9010fd786ffdb4a4107ab9d2ce18b6de/packages/ebayui-core/CHANGELOG.md#16160">
+        @ebay/ebayui-core 16.16.0 release notes
+      </a>
+      · September 15, 2026
+    </li>
+    <li>
+      <a href="https://github.com/eBay/evo-web/blob/9b0fd1e5adb3f17a0c4b6ab4dedf4058d5613d47/packages/ebayui-core/CHANGELOG.md#16140">
+        @ebay/ebayui-core 16.14.0 release notes
+      </a>
+      · September 8, 2026
+    </li>
+  </ul>
+  <h3>@ebay/skin</h3>
+  <ul>
+    <li>
+      <a href="https://github.com/eBay/evo-web/blob/7a27aa7a65999e9ee53f372577d76e393ecbc24d/packages/skin/CHANGELOG.md#19360">
+        @ebay/skin 19.36.0 release notes
+      </a>
+      · September 18, 2026
+    </li>
+    <li>
+      <a href="https://github.com/eBay/evo-web/blob/7df206eb9010fd786ffdb4a4107ab9d2ce18b6de/packages/skin/CHANGELOG.md#19350">
+        @ebay/skin 19.35.0 release notes
+      </a>
+      · September 15, 2026
+    </li>
+    <li>
+      <a href="https://github.com/eBay/evo-web/blob/9b0fd1e5adb3f17a0c4b6ab4dedf4058d5613d47/packages/skin/CHANGELOG.md#19340">
+        @ebay/skin 19.34.0 release notes
+      </a>
+      · September 8, 2026
+    </li>
+  </ul>
+  <h3>@ebay/ui-core-react</h3>
+  <ul>
+    <li>
+      <a href="https://github.com/eBay/evo-web/blob/7a27aa7a65999e9ee53f372577d76e393ecbc24d/packages/ebayui-core-react/CHANGELOG.md#9150">
+        @ebay/ui-core-react 9.15.0 release notes
+      </a>
+      · September 18, 2026
+    </li>
+    <li>
+      <a href="https://github.com/eBay/evo-web/blob/7df206eb9010fd786ffdb4a4107ab9d2ce18b6de/packages/ebayui-core-react/CHANGELOG.md#9140">
+        @ebay/ui-core-react 9.14.0 release notes
+      </a>
+      · September 15, 2026
+    </li>
+    <li>
+      <a href="https://github.com/eBay/evo-web/blob/9b0fd1e5adb3f17a0c4b6ab4dedf4058d5613d47/packages/ebayui-core-react/CHANGELOG.md#9130">
+        @ebay/ui-core-react 9.13.0 release notes
+      </a>
+      · September 8, 2026
+    </li>
+  </ul>
+  <h3>@evo-web/marko</h3>
+  <ul>
+    <li>
+      <a href="https://github.com/eBay/evo-web/blob/7a27aa7a65999e9ee53f372577d76e393ecbc24d/packages/evo-marko/CHANGELOG.md#082">
+        @evo-web/marko 0.8.2 release notes
+      </a>
+      · September 18, 2026
+    </li>
+    <li>
+      <a href="https://github.com/eBay/evo-web/blob/7df206eb9010fd786ffdb4a4107ab9d2ce18b6de/packages/evo-marko/CHANGELOG.md#081">
+        @evo-web/marko 0.8.1 release notes
+      </a>
+      · September 15, 2026
+    </li>
+    <li>
+      <a href="https://github.com/eBay/evo-web/blob/9b0fd1e5adb3f17a0c4b6ab4dedf4058d5613d47/packages/evo-marko/CHANGELOG.md#071">
+        @evo-web/marko 0.7.1 release notes
+      </a>
+      · September 8, 2026
+    </li>
+  </ul>
+  <h3>@evo-web/react</h3>
+  <ul>
+    <li>
+      <a href="https://github.com/eBay/evo-web/blob/7a27aa7a65999e9ee53f372577d76e393ecbc24d/packages/evo-react/CHANGELOG.md#047">
+        @evo-web/react 0.4.7 release notes
+      </a>
+      · September 18, 2026
+    </li>
+    <li>
+      <a href="https://github.com/eBay/evo-web/blob/7df206eb9010fd786ffdb4a4107ab9d2ce18b6de/packages/evo-react/CHANGELOG.md#046">
+        @evo-web/react 0.4.6 release notes
+      </a>
+      · September 15, 2026
+    </li>
+    <li>
+      <a href="https://github.com/eBay/evo-web/blob/9b0fd1e5adb3f17a0c4b6ab4dedf4058d5613d47/packages/evo-react/CHANGELOG.md#044">
+        @evo-web/react 0.4.4 release notes
+      </a>
+      · September 8, 2026
+    </li>
+  </ul>
+</div>
