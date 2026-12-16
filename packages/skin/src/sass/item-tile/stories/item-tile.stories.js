@@ -33,7 +33,7 @@ export const galleryView = () => `
                 PUMA Men's Astro Kicks Sneakers
             </a>
             <div class="item-tile__subtitle">
-                Brand new &bull; Size 6
+                Brand new <span aria-hidden="true">&middot;</span> Size 6
             </div>
         </div>
         <div class="item-tile__section-tertiary">
@@ -83,7 +83,7 @@ export const galleryViewLongBody = () => `
                 PUMA Men's Astro Kicks Sneakers
             </a>
             <div class="item-tile__subtitle">
-                Brand new &bull; Size 6
+                Brand new <span aria-hidden="true">&middot;</span> Size 6
             </div>
         </div>
         <div class="item-tile__section-tertiary">
@@ -140,7 +140,7 @@ export const listView = () => `
                 PUMA Men's Astro Kicks Sneakers
             </a>
             <div class="item-tile__subtitle">
-                Brand new &bull; Size 6
+                Brand new <span aria-hidden="true">&middot;</span> Size 6
             </div>
         </div>
         <div class="item-tile__section-tertiary">
