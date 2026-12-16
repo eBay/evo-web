@@ -1,0 +1,12 @@
+import type { Input as FieldsetInput } from "../index.marko";
+export interface Input extends FieldsetInput {}
+
+<evo-fieldset ...input>
+  <@legend>Choose an Option</@legend>
+  <for|n| of=[1, 2, 3]>
+    <evo-field|{ control }|>
+      <evo-checkbox ...control value=n name="checkbox-group" checked=n === 1/>
+      <@label position="end">Option ${n}</@label>
+    </evo-field>
+  </for>
+</evo-fieldset>
