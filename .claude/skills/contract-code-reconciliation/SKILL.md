@@ -131,10 +131,11 @@ overstated or wrong. So:
 
 ### 5. Scope the Skin items
 
-If a PR or branch was given, list its changed files
-(`git diff --name-only origin/main...HEAD`) and mark each Skin item whose
-file is not in that list as _not in the PR's diff_. The PR can still fix it;
-the marker tells the reviewer the diff grows.
+If a PR or branch was given, use that PR's changed-file list, or resolve
+its actual base and head refs and run `git diff --name-only <base>...<head>`.
+Do not assume `origin/main` and the current `HEAD`; ask if the refs cannot
+be determined. Mark each Skin item whose file is absent as _not in the PR's
+diff_. The marker tells the reviewer that fixing the item would grow the diff.
 
 ### 6. Sort the Skin items
 
