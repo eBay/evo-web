@@ -100,10 +100,10 @@ export const buttonsDisabled = () => `
 
 export const badged = () => `
 <span class="fake-menu">
-    <span class="fake-menu__items" role="menu">
-        <a class="fake-menu__item" role="menuitem" href="https://www.ebay.com"><span>Button 1<span class="badge">1</span></span></a>
-        <a class="fake-menu__item" role="menuitem" href="https://www.ebay.com"><span>Button 2<span class="badge">10</span></span></a>
-        <a class="fake-menu__item" role="menuitem" href="https://www.ebay.com"><span>Button 3<span class="badge">99+</span></span></a>
+    <span class="fake-menu__items">
+        <a class="fake-menu__item" href="https://www.ebay.com"><span>Button 1<span class="badge">1</span></span></a>
+        <a class="fake-menu__item" href="https://www.ebay.com"><span>Button 2<span class="badge">10</span></span></a>
+        <a class="fake-menu__item" href="https://www.ebay.com"><span>Button 3<span class="badge">99+</span></span></a>
     </span>
 </span>
 `;
