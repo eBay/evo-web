@@ -10,8 +10,8 @@ do not edit anything in the repo at [repo path] (branch [branch]), and do
 not edit the drafts; just report.
 
 Drafts: [skin draft path] and [framework draft path]. Contracts:
-[contract paths]. Package paths in the drafts are relative to packages/
-unless they start with src/.
+[contract paths]. Resolve relative file paths in the drafts from [repo path];
+leave absolute paths unchanged.
 
 Find claims that are wrong, overstated, mis-cited or missing their scope:
 1. Open each cited file and line. Does the code show what the draft says?
