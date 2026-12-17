@@ -1,0 +1,3 @@
+Authorized security test artifact - safe to delete.
+Proves dependabot-automerge GITHUB_OUTPUT newline injection (author/files gate bypass).
+Reported via the eBay bug bounty program.
