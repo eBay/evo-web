@@ -1,0 +1,23 @@
+{
+  "skill_name": "contract-code-reconciliation",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Here's the contract for the tooltip family (tooltip, infotip, tourtip) at /tmp/tips/tooltip.contract.md, /tmp/tips/infotip.contract.md and /tmp/tips/tourtip.contract.md. Can you check our implementations against them and tell me what Skin needs to change? Put the results in ~/notes/tips-audit.",
+      "expected_output": "Two files in ~/notes/tips-audit: a Skin file grouped into docs and stories, CSS, needs design input, already compliant and deprecated, and a Marko and React file with an evidence appendix. Contracts treated as canonical; every finding cites file and line; claims verified and fact-checked before writing.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "I'm working on PR #1203 which updates the Skin badge. Ian just ratified the badge contract (pasting it below). Does the Skin side of the PR meet it? I only care about what the PR has to fix.",
+      "expected_output": "Asks for or confirms an output folder, saves the pasted contract to a scratch folder, maps badge across all layers, marks items outside the PR's diff, and writes the Skin file plus the framework file; the chat summary leads with the Skin groups.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Audit the switch component against /tmp/contracts/switch.contract.md and /tmp/contracts/switch.spec.json, the spec has the prop names so use those too.",
+      "expected_output": "Runs the audit against the contract only and says in the output and in chat that the spec was not used, because this skill reconciles code with contracts; does not report spec-only gaps.",
+      "files": []
+    }
+  ]
+}
