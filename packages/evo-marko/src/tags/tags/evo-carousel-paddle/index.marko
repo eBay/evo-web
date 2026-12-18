@@ -1,0 +1,52 @@
+export interface Control extends Omit<
+  Marko.HTML.Button,
+  "type" | "aria-label" | "aria-disabled" | "aria-controls"
+> {
+  /**
+   * The `aria-label` of the control
+   *
+   * English default to be overridden is `"Previous slide"` or `"Next slide"`
+   */
+  a11yText?: string;
+}
+export interface Input {
+  control: Marko.AttrTag<Control> | undefined;
+  direction: 1 | -1;
+  disabled?: boolean;
+  listId: string;
+  onPress: () => void;
+}
+
+<const/{
+  a11yText: controlText = input.direction === 1
+    ? "Next slide"
+    : "Previous slide",
+  class: controlClass,
+  onClick,
+  ...buttonInput
+}=input.control || ({} as Control)>
+<button
+  ...buttonInput
+  type="button"
+  aria-label=controlText
+  aria-controls=input.listId
+  aria-disabled=input.disabled && "true"
+  class=[
+    "carousel__control",
+    input.direction === 1
+      ? "carousel__control--next"
+      : "carousel__control--prev",
+    controlClass,
+  ]
+  onClick(e, el) {
+    if (!input.disabled) input.onPress();
+    onClick && onClick(e, el);
+  }
+>
+  <if=input.direction === 1>
+    <evo-icon-chevron-right-16/>
+  </if>
+  <else>
+    <evo-icon-chevron-left-16/>
+  </else>
+</button>
