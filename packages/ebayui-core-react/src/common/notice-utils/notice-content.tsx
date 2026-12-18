@@ -7,9 +7,8 @@ export type NoticeContentProps = {
     children?: ReactNode;
 };
 
-const NoticeContent: FC<NoticeContentProps> = ({ className, type, children }) => {
-    const ContentTag = type === "inline" ? "span" : "div";
-    return <ContentTag className={cx(className, `${type}-notice__main`)}>{children}</ContentTag>;
-};
+const NoticeContent: FC<NoticeContentProps> = ({ className, type, children }) => (
+    <div className={cx(className, `${type}-notice__main`)}>{children}</div>
+);
 
 export default NoticeContent;

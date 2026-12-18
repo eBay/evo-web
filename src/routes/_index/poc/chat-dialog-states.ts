@@ -269,9 +269,9 @@ export const chatDialogStates: ChatDialogState[] = [
       <span class="inline-notice__header">
         <svg class="icon icon--16" role="img" aria-label="Attention"><use href="#icon-attention-filled-16"></use></svg>
       </span>
-      <span class="inline-notice__main">
+      <div class="inline-notice__main">
         <p>Connection lost. Reconnecting. Your messages will send when you are back online.</p>
-      </span>
+      </div>
     </div>
   </div>
   ${log(
