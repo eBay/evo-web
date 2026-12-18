@@ -1,3 +1,5 @@
+@charset "UTF-8";
+
 .item-tile {
     display: grid;
     gap: var(--spacing-200);
@@ -96,6 +98,27 @@
     display: -webkit-box;
     -webkit-line-clamp: 1;
     overflow: hidden;
+}
+
+ul.item-tile__subtitle {
+    margin: 0;
+    padding: 0;
+}
+
+ul.item-tile__subtitle > li {
+    display: inline;
+    display: inline list-item;
+    unicode-bidi: isolate;
+}
+
+ul.item-tile__subtitle > li::marker {
+    content: "";
+    font-size: 0;
+}
+
+ul.item-tile__subtitle > li:not(:last-child):after {
+    content: "·"/"";
+    margin-inline-start: 0.25em;
 }
 
 @media (min-width: 768px) {
