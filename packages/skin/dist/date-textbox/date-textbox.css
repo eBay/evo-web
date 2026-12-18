@@ -37,3 +37,170 @@
         margin-left: 0;
     }
 }
+.date-textbox--v2 {
+    --date-textbox-height: var(--input-large-height);
+    display: inline-flex;
+    flex-direction: column;
+    font: var(--typography-body);
+    position: relative;
+}
+
+.date-textbox--medium {
+    --date-textbox-height: var(--input-default-height);
+}
+
+.date-textbox__fields {
+    display: flex;
+    gap: var(--spacing-100);
+}
+
+.date-textbox__field {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-width: 216px;
+}
+
+.date-textbox__field > .textbox {
+    background-color: var(--color-background-secondary);
+    border-color: var(--color-border-medium);
+    border-radius: var(--radius-form-input);
+    box-sizing: border-box;
+    gap: var(--spacing-100);
+    height: var(--date-textbox-height);
+    padding-inline: var(--spacing-200) var(--spacing-100);
+    width: 100%;
+}
+
+.date-textbox__field
+    > .textbox:hover:not(
+        .textbox--focus,
+        .textbox--disabled,
+        .textbox--readonly,
+        :focus-within
+    ) {
+    background-image: linear-gradient(
+        var(--color-state-layer-hover),
+        var(--color-state-layer-hover)
+    );
+}
+
+.date-textbox__field > .textbox--focus,
+.date-textbox__field
+    > .textbox:focus-within:not(.textbox--readonly, .textbox--disabled) {
+    background-color: var(--color-background-primary);
+    border-color: var(--color-border-strong);
+    box-shadow: none;
+}
+
+.date-textbox__field > .textbox--invalid,
+.date-textbox__field > .textbox.textbox--invalid:focus-within {
+    border-color: var(--color-border-attention);
+}
+
+.date-textbox__field > .textbox--disabled {
+    border-color: var(--color-border-disabled);
+}
+
+.date-textbox__content {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.date-textbox__field > .textbox > .date-textbox__content {
+    margin-inline-start: 0;
+}
+
+.date-textbox__label {
+    color: var(--color-foreground-secondary);
+    font: var(--typography-caption);
+}
+
+.date-textbox--stacked .date-textbox__field > .date-textbox__label {
+    color: var(--color-foreground-primary);
+    font: var(--typography-body);
+    padding-bottom: var(--spacing-50);
+}
+
+.date-textbox__field > .textbox--invalid .date-textbox__label {
+    color: var(--color-foreground-attention);
+}
+
+.date-textbox__field:has(> .textbox--readonly) .date-textbox__label {
+    color: var(--color-foreground-secondary);
+}
+
+.date-textbox__field:has(> .textbox--disabled) .date-textbox__label {
+    color: var(--color-foreground-disabled);
+}
+
+.date-textbox__input {
+    background-color: initial;
+    border: none;
+    color: var(--color-foreground-primary);
+    font: inherit;
+    height: 20px;
+    margin: 0;
+    min-width: 0;
+    outline: none;
+    padding: 0;
+    width: 100%;
+}
+
+.date-textbox__input::placeholder {
+    color: var(--color-foreground-secondary);
+    opacity: 1;
+}
+
+.date-textbox__input:disabled,
+.date-textbox__input:disabled::placeholder {
+    color: var(--color-foreground-disabled);
+}
+
+.date-textbox__field > .textbox button.icon-button {
+    background-color: var(--color-background-secondary);
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.date-textbox__field > .textbox .icon-button > svg {
+    color: var(--color-foreground-primary);
+    fill: var(--color-foreground-primary);
+}
+
+.date-textbox__field > .textbox--disabled .icon-button > svg {
+    color: var(--color-foreground-disabled);
+    fill: var(--color-foreground-disabled);
+}
+
+.date-textbox__helper {
+    align-items: flex-start;
+    color: var(--color-foreground-secondary);
+    display: flex;
+    font: var(--typography-caption);
+    gap: var(--spacing-100);
+    padding-top: var(--spacing-100);
+}
+
+.date-textbox__helper > svg {
+    fill: currentColor;
+    flex-shrink: 0;
+    height: 16px;
+    width: 16px;
+}
+
+.date-textbox--v2:has(.textbox--invalid) > .date-textbox__helper {
+    color: var(--color-foreground-attention);
+}
+
+.date-textbox--v2 .date-textbox__popover {
+    background: none;
+    border-radius: 0;
+    box-shadow: none;
+    margin-left: 0;
+    padding: 0;
+    top: calc(100% + var(--spacing-100));
+    width: max-content;
+}
