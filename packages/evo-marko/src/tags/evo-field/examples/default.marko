@@ -1,0 +1,7 @@
+import type { Input as FieldInput } from "../index.marko";
+export interface Input extends FieldInput {}
+
+<evo-field|{ control }| ...input>
+  <@label>Email address</@label>
+  <evo-input ...control type="email" autocomplete="email"/>
+</evo-field>

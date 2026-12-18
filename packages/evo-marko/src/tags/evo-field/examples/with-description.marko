@@ -1,0 +1,10 @@
+import type { Input as FieldInput } from "../index.marko";
+export interface Input extends FieldInput {}
+
+<evo-field|{ control }| layout="block" required ...input>
+  <@label>Listing title</@label>
+  <@description>
+    Include the brand and model so buyers can find it.
+  </@description>
+  <evo-input ...control/>
+</evo-field>

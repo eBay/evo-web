@@ -1,0 +1,46 @@
+export interface Input extends Marko.HTML.FieldSet {
+  legend?: Marko.AttrTag<Marko.HTML.Legend>;
+  description?: Marko.AttrTag<
+    Marko.HTML.Div & {
+      /**
+       * Makes the description an error, with an icon named by this text, such as
+       * `"Error"`.
+       */
+      a11yErrorText?: string;
+    }
+  >;
+}
+
+<const/{ legend, description, content, ...htmlInput }=input>
+<id/descriptionId=description?.id>
+
+<fieldset aria-describedby=description && descriptionId ...htmlInput>
+  <if=legend>
+    <legend ...legend/>
+  </if>
+  <${content}/>
+  <if=description>
+    <const/{
+      a11yErrorText,
+      class: descriptionClass,
+      content: descriptionContent,
+      ...htmlDescription
+    }=description>
+    <div
+      ...htmlDescription
+      id=descriptionId
+      class=[
+        "field__description",
+        a11yErrorText && "field__description--attention",
+        descriptionClass,
+      ]
+    >
+      <if=a11yErrorText>
+        <evo-icon-attention-filled-16 a11yText=a11yErrorText/>
+      </if>
+      <span>
+        <${descriptionContent}/>
+      </span>
+    </div>
+  </if>
+</fieldset>
