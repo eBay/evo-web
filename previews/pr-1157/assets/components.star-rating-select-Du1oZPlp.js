@@ -1,0 +1,2 @@
+import{S as e,v as t}from"./_DxHs8lr8.js";import"./_C5ZC3Wp1.js";import"./_5gLCXKKC.js";import"./_BV4CBuH7.js";t(`ej0`,e=>document.querySelectorAll(`.star-rating-select`).forEach(function(e){e.addEventListener(`change`,function(t){let n=parseInt(t.target.value)-1;e.querySelectorAll(`input`).forEach(function(e,t){e.classList.toggle(`star-rating-select__control--filled`,t<n)})})})),e();
+//# sourceMappingURL=components.star-rating-select-Du1oZPlp.js.map

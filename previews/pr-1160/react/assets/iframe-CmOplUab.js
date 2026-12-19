@@ -1,0 +1,1 @@
+import{t as e}from"./iframe-DK35AV-k.js";e();
