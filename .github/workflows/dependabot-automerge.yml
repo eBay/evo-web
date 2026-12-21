@@ -56,6 +56,7 @@ jobs:
           jq -e --argjson bot "$DEPENDABOT_ID" '
             ([.files[].filename] == ["pnpm-lock.yaml"]) and
             (.commits | length > 0) and
+            (.total_commits == (.commits | length)) and
             all(.commits[];
               .author.id == $bot and
               .committer.login == "web-flow" and
