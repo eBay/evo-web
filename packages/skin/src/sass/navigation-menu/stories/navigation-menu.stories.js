@@ -51,7 +51,7 @@ export const buttonsSelected = () => `
 <div class="navigation-menu">
     <ul class="navigation-menu__items">
         <li>
-            <button aria-current="page" class="navigation-menu__item">
+            <button class="navigation-menu__item">
                 <span>Button 1</span>
                 <svg class="icon icon--16" height="8" width="8" aria-hidden="true">
                     <use href="#icon-tick-16"></use>
@@ -68,7 +68,7 @@ export const linksDisabled = () => `
 <div class="navigation-menu">
     <ul class="navigation-menu__items">
         <li>
-            <a aria-current="page" class="navigation-menu__item">
+            <a aria-current="page" class="navigation-menu__item" aria-disabled="true">
                 <span>Link 1</span>
                 <svg class="icon icon--16" height="8" width="8" aria-hidden="true">
                     <use href="#icon-tick-16"></use>
@@ -85,7 +85,7 @@ export const buttonsDisabled = () => `
 <div class="navigation-menu">
     <ul class="navigation-menu__items">
         <li>
-            <button aria-current="page" class="navigation-menu__item" disabled>
+            <button class="navigation-menu__item" disabled>
                 <span>Button 1</span>
                 <svg class="icon icon--16" height="8" width="8" aria-hidden="true">
                     <use href="#icon-tick-16"></use>
@@ -99,11 +99,11 @@ export const buttonsDisabled = () => `
 `;
 
 export const badged = () => `
-<span class="navigation-menu">
-    <span class="navigation-menu__items">
-        <a class="navigation-menu__item" href="https://www.ebay.com"><span>Button 1<span class="badge">1</span></span></a>
-        <a class="navigation-menu__item" href="https://www.ebay.com"><span>Button 2<span class="badge">10</span></span></a>
-        <a class="navigation-menu__item" href="https://www.ebay.com"><span>Button 3<span class="badge">99+</span></span></a>
-    </span>
-</span>
+<div class="navigation-menu">
+    <ul class="navigation-menu__items">
+        <li><a class="navigation-menu__item" href="https://www.ebay.com"><span>Button 1<span class="badge">1</span></span></a></li>
+        <li><a class="navigation-menu__item" href="https://www.ebay.com"><span>Button 2<span class="badge">10</span></span></a></li>
+        <li><a class="navigation-menu__item" href="https://www.ebay.com"><span>Button 3<span class="badge">99+</span></span></a></li>
+    </ul>
+</div>
 `;

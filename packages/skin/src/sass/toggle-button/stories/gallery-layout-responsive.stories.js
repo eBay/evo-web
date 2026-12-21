@@ -1,40 +1,40 @@
 export default { title: "Skin/Toggle Button/Gallery Layout Responsive" };
 
 export const smallButtonWithImage = () => `
-<button type="button" class="toggle-button toggle-button--gallery-layout" aria-pressed="false">
+<button type="button" class="toggle-button toggle-button--gallery-layout" aria-pressed="false" style="width: 168px;">
     <span class="toggle-button__image-container">
         <span class="toggle-button__image">
             <img src="https://ir.ebaystatic.com/cr/v/c01/skin/docs/tb-profile-pic.jpg" alt="">
         </span>
     </span>
     <span class="toggle-button__content">
-        <span class="toggle-button__title">Image Button Title</span>
+        <span class="toggle-button__title">Minimum Sized Button</span>
         <span class="toggle-button__subtitle">Image Button Subtitle</span>
     </span>
 </button>
 `;
 
 export const smallButtonWithCSSImageContainBackground = () => `
-<button type="button" class="toggle-button toggle-button--gallery-layout" aria-pressed="false">
+<button type="button" class="toggle-button toggle-button--gallery-layout" aria-pressed="false" style="width: 168px;">
     <span class="toggle-button__image-container">
         <span class="toggle-button__image" style="background-image: url('https://ir.ebaystatic.com/cr/v/c01/skin/docs/tb-profile-pic.jpg'); background-repeat: no-repeat; background-position: center; background-position-y: 20%; background-size: contain;">
         </span>
     </span>
     <span class="toggle-button__content">
-        <span class="toggle-button__title">Image Button Title</span>
+        <span class="toggle-button__title">Minimum Sized Button</span>
         <span class="toggle-button__subtitle">Image Button Subtitle</span>
     </span>
 </button>
 `;
 
 export const smallButtonWithCSSImageCoverBackground = () => `
-<button type="button" class="toggle-button toggle-button--gallery-layout" aria-pressed="false">
+<button type="button" class="toggle-button toggle-button--gallery-layout" aria-pressed="false" style="width: 168px;">
     <span class="toggle-button__image-container">
         <span class="toggle-button__image" style="background-image: url('https://ir.ebaystatic.com/cr/v/c01/skin/docs/tb-profile-pic.jpg'); background-repeat: no-repeat; background-position: center; background-position-y: 20%; background-size: cover;">
         </span>
     </span>
     <span class="toggle-button__content">
-        <span class="toggle-button__title">Image Button Title</span>
+        <span class="toggle-button__title">Minimum Sized Button</span>
         <span class="toggle-button__subtitle">Image Button Subtitle</span>
     </span>
 </button>
@@ -48,7 +48,7 @@ export const mediumButtonWithImage = () => `
         </span>
     </span>
     <span class="toggle-button__content">
-        <span class="toggle-button__title">Image Button Title</span>
+        <span class="toggle-button__title">260px Sized Button</span>
         <span class="toggle-button__subtitle">Image Button Subtitle</span>
     </span>
 </button>
@@ -61,7 +61,7 @@ export const mediumButtonWithCSSImageContainBackground = () => `
         </span>
     </span>
     <span class="toggle-button__content">
-        <span class="toggle-button__title">Image Button Title</span>
+        <span class="toggle-button__title">260px Sized Button</span>
         <span class="toggle-button__subtitle">Image Button Subtitle</span>
     </span>
 </button>
@@ -74,7 +74,7 @@ export const mediumButtonWithCSSImageCoverBackground = () => `
         </span>
     </span>
     <span class="toggle-button__content">
-        <span class="toggle-button__title">Image Button Title</span>
+        <span class="toggle-button__title">260px Sized Button</span>
         <span class="toggle-button__subtitle">Image Button Subtitle</span>
     </span>
 </button>
@@ -88,7 +88,7 @@ export const largeButtonWithImage = () => `
         </span>
     </span>
     <span class="toggle-button__content">
-        <span class="toggle-button__title">Image Button Title</span>
+        <span class="toggle-button__title">342px Sized Button</span>
         <span class="toggle-button__subtitle">Image Button Subtitle</span>
     </span>
 </button>
@@ -101,7 +101,7 @@ export const largeButtonWithCSSImageContainBackground = () => `
         </span>
     </span>
     <span class="toggle-button__content">
-        <span class="toggle-button__title">Image Button Title</span>
+        <span class="toggle-button__title">342px Sized Button</span>
         <span class="toggle-button__subtitle">Image Button Subtitle</span>
     </span>
 </button>
@@ -114,7 +114,7 @@ export const largeButtonWithCSSImageCoverBackground = () => `
         </span>
     </span>
     <span class="toggle-button__content">
-        <span class="toggle-button__title">Image Button Title</span>
+        <span class="toggle-button__title">342px Sized Button</span>
         <span class="toggle-button__subtitle">Image Button Subtitle</span>
     </span>
 </button>
