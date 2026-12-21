@@ -35,9 +35,10 @@ export const galleryView = () => `
                         <a href="https://ebay.com" class="item-tile__title">
                             PUMA Men's Astro Kicks Sneakers
                         </a>
-                        <div class="item-tile__subtitle">
-                            Brand new &bull; Size 6
-                        </div>
+                        <ul class="item-tile__subtitle">
+                            <li>Brand new</li>
+                            <li>Size 6</li>
+                        </ul>
                     </div>
                     <div class="item-tile__section-tertiary">
                         <p>
@@ -84,9 +85,10 @@ export const galleryView = () => `
                         <a href="https://ebay.com" class="item-tile__title">
                             PUMA Men's Astro Kicks Sneakers
                         </a>
-                        <div class="item-tile__subtitle">
-                            Brand new &bull; Size 6
-                        </div>
+                        <ul class="item-tile__subtitle">
+                            <li>Brand new</li>
+                            <li>Size 6</li>
+                        </ul>
                     </div>
                     <div class="item-tile__section-tertiary">
                         <p>
@@ -133,9 +135,10 @@ export const galleryView = () => `
                         <a href="https://ebay.com" class="item-tile__title">
                             PUMA Men's Astro Kicks Sneakers
                         </a>
-                        <!-- <div class="item-tile__subtitle">
-                            Brand new &bull; Size 6
-                        </div> -->
+                        <!-- <ul class="item-tile__subtitle">
+                            <li>Brand new</li>
+                            <li>Size 6</li>
+                        </ul> -->
                     </div>
                     <div class="item-tile__section-tertiary">
                         <p>
@@ -182,9 +185,10 @@ export const galleryView = () => `
                         <a href="https://ebay.com" class="item-tile__title">
                             PUMA Men's Astro Kicks Sneakers with a Really Long Title Testing the Boundaries of the Item Tile
                         </a>
-                        <div class="item-tile__subtitle">
-                            Brand new &bull; Size 6
-                        </div>
+                        <ul class="item-tile__subtitle">
+                            <li>Brand new</li>
+                            <li>Size 6</li>
+                        </ul>
                     </div>
                     <div class="item-tile__section-tertiary">
                         <p>
@@ -231,9 +235,10 @@ export const galleryView = () => `
                         <a href="https://ebay.com" class="item-tile__title">
                             PUMA Men's Astro Kicks Sneakers
                         </a>
-                        <div class="item-tile__subtitle">
-                            Brand new &bull; Size 6
-                        </div>
+                        <ul class="item-tile__subtitle">
+                            <li>Brand new</li>
+                            <li>Size 6</li>
+                        </ul>
                     </div>
                     <div class="item-tile__section-tertiary">
                         <p>
@@ -280,9 +285,10 @@ export const galleryView = () => `
                         <a href="https://ebay.com" class="item-tile__title">
                             PUMA Men's Astro Kicks Sneakers
                         </a>
-                        <div class="item-tile__subtitle">
-                            Brand new &bull; Size 6
-                        </div>
+                        <ul class="item-tile__subtitle">
+                            <li>Brand new</li>
+                            <li>Size 6</li>
+                        </ul>
                     </div>
                     <div class="item-tile__section-tertiary">
                         <p>
@@ -329,9 +335,10 @@ export const galleryView = () => `
                         <a href="https://ebay.com" class="item-tile__title">
                             PUMA Men's Astro Kicks Sneakers
                         </a>
-                        <!-- <div class="item-tile__subtitle">
-                            Brand new &bull; Size 6
-                        </div> -->
+                        <!-- <ul class="item-tile__subtitle">
+                            <li>Brand new</li>
+                            <li>Size 6</li>
+                        </ul> -->
                     </div>
                     <div class="item-tile__section-tertiary">
                         <p>
@@ -378,9 +385,10 @@ export const galleryView = () => `
                         <a href="https://ebay.com" class="item-tile__title">
                             PUMA Men's Astro Kicks Sneakers with a Really Long Title Testing the Boundaries of the Item Tile
                         </a>
-                        <div class="item-tile__subtitle">
-                            Brand new &bull; Size 6
-                        </div>
+                        <ul class="item-tile__subtitle">
+                            <li>Brand new</li>
+                            <li>Size 6</li>
+                        </ul>
                     </div>
                     <div class="item-tile__section-tertiary">
                         <p>
@@ -427,9 +435,10 @@ export const galleryView = () => `
                         <a href="https://ebay.com" class="item-tile__title">
                             PUMA Men's Astro Kicks Sneakers
                         </a>
-                        <div class="item-tile__subtitle">
-                            Brand new &bull; Size 6
-                        </div>
+                        <ul class="item-tile__subtitle">
+                            <li>Brand new</li>
+                            <li>Size 6</li>
+                        </ul>
                     </div>
                     <div class="item-tile__section-tertiary">
                         <p>
@@ -476,9 +485,10 @@ export const galleryView = () => `
                         <a href="https://ebay.com" class="item-tile__title">
                             PUMA Men's Astro Kicks Sneakers
                         </a>
-                        <div class="item-tile__subtitle">
-                            Brand new &bull; Size 6
-                        </div>
+                        <ul class="item-tile__subtitle">
+                            <li>Brand new</li>
+                            <li>Size 6</li>
+                        </ul>
                     </div>
                     <div class="item-tile__section-tertiary">
                         <p>
@@ -525,9 +535,10 @@ export const galleryView = () => `
                         <a href="https://ebay.com" class="item-tile__title">
                             PUMA Men's Astro Kicks Sneakers
                         </a>
-                        <!-- <div class="item-tile__subtitle">
-                            Brand new &bull; Size 6
-                        </div> -->
+                        <!-- <ul class="item-tile__subtitle">
+                            <li>Brand new</li>
+                            <li>Size 6</li>
+                        </ul> -->
                     </div>
                     <div class="item-tile__section-tertiary">
                         <p>
@@ -574,9 +585,10 @@ export const galleryView = () => `
                         <a href="https://ebay.com" class="item-tile__title">
                             PUMA Men's Astro Kicks Sneakers with a Really Long Title Testing the Boundaries of the Item Tile
                         </a>
-                        <div class="item-tile__subtitle">
-                            Brand new &bull; Size 6
-                        </div>
+                        <ul class="item-tile__subtitle">
+                            <li>Brand new</li>
+                            <li>Size 6</li>
+                        </ul>
                     </div>
                     <div class="item-tile__section-tertiary">
                         <p>
@@ -630,9 +642,10 @@ export const galleryViewLongBody = () => `
                         <a href="https://ebay.com" class="item-tile__title">
                             PUMA Men's Astro Kicks Sneakers
                         </a>
-                        <div class="item-tile__subtitle">
-                            Brand new &bull; Size 6
-                        </div>
+                        <ul class="item-tile__subtitle">
+                            <li>Brand new</li>
+                            <li>Size 6</li>
+                        </ul>
                     </div>
                     <div class="item-tile__section-tertiary">
                         <p>
@@ -679,9 +692,10 @@ export const galleryViewLongBody = () => `
                         <a href="https://ebay.com" class="item-tile__title">
                             PUMA Men's Astro Kicks Sneakers
                         </a>
-                        <div class="item-tile__subtitle">
-                            Brand new &bull; Size 6
-                        </div>
+                        <ul class="item-tile__subtitle">
+                            <li>Brand new</li>
+                            <li>Size 6</li>
+                        </ul>
                     </div>
                     <div class="item-tile__section-tertiary">
                         <p>
@@ -735,9 +749,10 @@ export const galleryViewLongBody = () => `
                         <a href="https://ebay.com" class="item-tile__title">
                             PUMA Men's Astro Kicks Sneakers
                         </a>
-                        <!-- <div class="item-tile__subtitle">
-                            Brand new &bull; Size 6
-                        </div> -->
+                        <!-- <ul class="item-tile__subtitle">
+                            <li>Brand new</li>
+                            <li>Size 6</li>
+                        </ul> -->
                     </div>
                     <div class="item-tile__section-tertiary">
                         <p>
@@ -845,9 +860,10 @@ export const galleryViewLongBody = () => `
                         <a href="https://ebay.com" class="item-tile__title">
                             PUMA Men's Astro Kicks Sneakers
                         </a>
-                        <div class="item-tile__subtitle">
-                            Brand new &bull; Size 6
-                        </div>
+                        <ul class="item-tile__subtitle">
+                            <li>Brand new</li>
+                            <li>Size 6</li>
+                        </ul>
                     </div>
                     <div class="item-tile__section-tertiary">
                         <p>
@@ -894,9 +910,10 @@ export const galleryViewLongBody = () => `
                         <a href="https://ebay.com" class="item-tile__title">
                             PUMA Men's Astro Kicks Sneakers
                         </a>
-                        <div class="item-tile__subtitle">
-                            Brand new &bull; Size 6
-                        </div>
+                        <ul class="item-tile__subtitle">
+                            <li>Brand new</li>
+                            <li>Size 6</li>
+                        </ul>
                     </div>
                     <div class="item-tile__section-tertiary">
                         <p>
@@ -943,9 +960,10 @@ export const galleryViewLongBody = () => `
                         <a href="https://ebay.com" class="item-tile__title">
                             PUMA Men's Astro Kicks Sneakers
                         </a>
-                        <!-- <div class="item-tile__subtitle">
-                            Brand new &bull; Size 6
-                        </div> -->
+                        <!-- <ul class="item-tile__subtitle">
+                            <li>Brand new</li>
+                            <li>Size 6</li>
+                        </ul> -->
                     </div>
                     <div class="item-tile__section-tertiary">
                         <p>
@@ -992,9 +1010,10 @@ export const galleryViewLongBody = () => `
                         <a href="https://ebay.com" class="item-tile__title">
                             PUMA Men's Astro Kicks Sneakers with a Really Long Title Testing the Boundaries of the Item Tile
                         </a>
-                        <div class="item-tile__subtitle">
-                            Brand new &bull; Size 6
-                        </div>
+                        <ul class="item-tile__subtitle">
+                            <li>Brand new</li>
+                            <li>Size 6</li>
+                        </ul>
                     </div>
                     <div class="item-tile__section-tertiary">
                         <p>
@@ -1041,9 +1060,10 @@ export const galleryViewLongBody = () => `
                         <a href="https://ebay.com" class="item-tile__title">
                             PUMA Men's Astro Kicks Sneakers
                         </a>
-                        <div class="item-tile__subtitle">
-                            Brand new &bull; Size 6
-                        </div>
+                        <ul class="item-tile__subtitle">
+                            <li>Brand new</li>
+                            <li>Size 6</li>
+                        </ul>
                     </div>
                     <div class="item-tile__section-tertiary">
                         <p>
@@ -1090,9 +1110,10 @@ export const galleryViewLongBody = () => `
                         <a href="https://ebay.com" class="item-tile__title">
                             PUMA Men's Astro Kicks Sneakers
                         </a>
-                        <div class="item-tile__subtitle">
-                            Brand new &bull; Size 6
-                        </div>
+                        <ul class="item-tile__subtitle">
+                            <li>Brand new</li>
+                            <li>Size 6</li>
+                        </ul>
                     </div>
                     <div class="item-tile__section-tertiary">
                         <p>
@@ -1139,9 +1160,10 @@ export const galleryViewLongBody = () => `
                         <a href="https://ebay.com" class="item-tile__title">
                             PUMA Men's Astro Kicks Sneakers
                         </a>
-                        <!-- <div class="item-tile__subtitle">
-                            Brand new &bull; Size 6
-                        </div> -->
+                        <!-- <ul class="item-tile__subtitle">
+                            <li>Brand new</li>
+                            <li>Size 6</li>
+                        </ul> -->
                     </div>
                     <div class="item-tile__section-tertiary">
                         <p>
@@ -1188,9 +1210,10 @@ export const galleryViewLongBody = () => `
                         <a href="https://ebay.com" class="item-tile__title">
                             PUMA Men's Astro Kicks Sneakers with a Really Long Title Testing the Boundaries of the Item Tile
                         </a>
-                        <div class="item-tile__subtitle">
-                            Brand new &bull; Size 6
-                        </div>
+                        <ul class="item-tile__subtitle">
+                            <li>Brand new</li>
+                            <li>Size 6</li>
+                        </ul>
                     </div>
                     <div class="item-tile__section-tertiary">
                         <p>
@@ -1244,9 +1267,10 @@ export const listView = () => `
                         <a href="https://ebay.com" class="item-tile__title">
                             PUMA Men's Astro Kicks Sneakers
                         </a>
-                        <div class="item-tile__subtitle">
-                            Brand new &bull; Size 6
-                        </div>
+                        <ul class="item-tile__subtitle">
+                            <li>Brand new</li>
+                            <li>Size 6</li>
+                        </ul>
                     </div>
                     <div class="item-tile__section-tertiary">
                         <p>
@@ -1293,9 +1317,10 @@ export const listView = () => `
                         <a href="https://ebay.com" class="item-tile__title">
                             PUMA Men's Astro Kicks Sneakers
                         </a>
-                        <div class="item-tile__subtitle">
-                            Brand new &bull; Size 6
-                        </div>
+                        <ul class="item-tile__subtitle">
+                            <li>Brand new</li>
+                            <li>Size 6</li>
+                        </ul>
                     </div>
                     <div class="item-tile__section-tertiary">
                         <p>
@@ -1342,9 +1367,10 @@ export const listView = () => `
                         <a href="https://ebay.com" class="item-tile__title">
                             PUMA Men's Astro Kicks Sneakers
                         </a>
-                        <!-- <div class="item-tile__subtitle">
-                            Brand new &bull; Size 6
-                        </div> -->
+                        <!-- <ul class="item-tile__subtitle">
+                            <li>Brand new</li>
+                            <li>Size 6</li>
+                        </ul> -->
                     </div>
                     <div class="item-tile__section-tertiary">
                         <p>
@@ -1391,9 +1417,10 @@ export const listView = () => `
                         <a href="https://ebay.com" class="item-tile__title">
                             PUMA Men's Astro Kicks Sneakers with a Really Long Title Testing the Boundaries of the Item Tile
                         </a>
-                        <div class="item-tile__subtitle">
-                            Brand new &bull; Size 6
-                        </div>
+                        <ul class="item-tile__subtitle">
+                            <li>Brand new</li>
+                            <li>Size 6</li>
+                        </ul>
                     </div>
                     <div class="item-tile__section-tertiary">
                         <p>
@@ -1440,9 +1467,10 @@ export const listView = () => `
                         <a href="https://ebay.com" class="item-tile__title">
                             PUMA Men's Astro Kicks Sneakers
                         </a>
-                        <div class="item-tile__subtitle">
-                            Brand new &bull; Size 6
-                        </div>
+                        <ul class="item-tile__subtitle">
+                            <li>Brand new</li>
+                            <li>Size 6</li>
+                        </ul>
                     </div>
                     <div class="item-tile__section-tertiary">
                         <p>
@@ -1489,9 +1517,10 @@ export const listView = () => `
                         <a href="https://ebay.com" class="item-tile__title">
                             PUMA Men's Astro Kicks Sneakers
                         </a>
-                        <div class="item-tile__subtitle">
-                            Brand new &bull; Size 6
-                        </div>
+                        <ul class="item-tile__subtitle">
+                            <li>Brand new</li>
+                            <li>Size 6</li>
+                        </ul>
                     </div>
                     <div class="item-tile__section-tertiary">
                         <p>
@@ -1538,9 +1567,10 @@ export const listView = () => `
                         <a href="https://ebay.com" class="item-tile__title">
                             PUMA Men's Astro Kicks Sneakers
                         </a>
-                        <!-- <div class="item-tile__subtitle">
-                            Brand new &bull; Size 6
-                        </div> -->
+                        <!-- <ul class="item-tile__subtitle">
+                            <li>Brand new</li>
+                            <li>Size 6</li>
+                        </ul> -->
                     </div>
                     <div class="item-tile__section-tertiary">
                         <p>
@@ -1587,9 +1617,10 @@ export const listView = () => `
                         <a href="https://ebay.com" class="item-tile__title">
                             PUMA Men's Astro Kicks Sneakers with a Really Long Title Testing the Boundaries of the Item Tile
                         </a>
-                        <div class="item-tile__subtitle">
-                            Brand new &bull; Size 6
-                        </div>
+                        <ul class="item-tile__subtitle">
+                            <li>Brand new</li>
+                            <li>Size 6</li>
+                        </ul>
                     </div>
                     <div class="item-tile__section-tertiary">
                         <p>
@@ -1636,9 +1667,10 @@ export const listView = () => `
                         <a href="https://ebay.com" class="item-tile__title">
                             PUMA Men's Astro Kicks Sneakers
                         </a>
-                        <div class="item-tile__subtitle">
-                            Brand new &bull; Size 6
-                        </div>
+                        <ul class="item-tile__subtitle">
+                            <li>Brand new</li>
+                            <li>Size 6</li>
+                        </ul>
                     </div>
                     <div class="item-tile__section-tertiary">
                         <p>
@@ -1685,9 +1717,10 @@ export const listView = () => `
                         <a href="https://ebay.com" class="item-tile__title">
                             PUMA Men's Astro Kicks Sneakers
                         </a>
-                        <div class="item-tile__subtitle">
-                            Brand new &bull; Size 6
-                        </div>
+                        <ul class="item-tile__subtitle">
+                            <li>Brand new</li>
+                            <li>Size 6</li>
+                        </ul>
                     </div>
                     <div class="item-tile__section-tertiary">
                         <p>
@@ -1734,9 +1767,10 @@ export const listView = () => `
                         <a href="https://ebay.com" class="item-tile__title">
                             PUMA Men's Astro Kicks Sneakers
                         </a>
-                        <!-- <div class="item-tile__subtitle">
-                            Brand new &bull; Size 6
-                        </div> -->
+                        <!-- <ul class="item-tile__subtitle">
+                            <li>Brand new</li>
+                            <li>Size 6</li>
+                        </ul> -->
                     </div>
                     <div class="item-tile__section-tertiary">
                         <p>
@@ -1783,9 +1817,10 @@ export const listView = () => `
                         <a href="https://ebay.com" class="item-tile__title">
                             PUMA Men's Astro Kicks Sneakers with a Really Long Title Testing the Boundaries of the Item Tile
                         </a>
-                        <div class="item-tile__subtitle">
-                            Brand new &bull; Size 6
-                        </div>
+                        <ul class="item-tile__subtitle">
+                            <li>Brand new</li>
+                            <li>Size 6</li>
+                        </ul>
                     </div>
                     <div class="item-tile__section-tertiary">
                         <p>

@@ -106,6 +106,27 @@
     overflow: hidden;
 }
 
+ul.item-tile__subtitle {
+    margin: 0;
+    padding: 0;
+}
+
+ul.item-tile__subtitle > li {
+    display: inline;
+    display: inline list-item;
+    unicode-bidi: isolate;
+}
+
+ul.item-tile__subtitle > li::marker {
+    content: "";
+    font-size: 0;
+}
+
+ul.item-tile__subtitle > li:not(:last-child)::after {
+    content: "\00b7" / "";
+    margin-inline-start: 0.25em;
+}
+
 @media (min-width: 768px) {
     .item-tile__body {
         grid-template-rows: 25px 70px 1fr;
