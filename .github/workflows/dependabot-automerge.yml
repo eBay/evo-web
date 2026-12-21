@@ -5,10 +5,18 @@ on:
     workflows: ["evo-web CI"]
     types: [completed]
 
+permissions: {}
+
 jobs:
   automerge:
-    # Only proceed if CI passed and the workflow was triggered by a pull request
-    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'pull_request'
+    # The run's actor is whoever pushed the commit CI ran on, unlike the PR author,
+    # so a human push to a Dependabot branch turns auto-merge off for that PR.
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.actor.id == 49699333 &&
+      github.event.workflow_run.triggering_actor.id == 49699333 &&
+      github.event.workflow_run.head_repository.id == github.event.workflow_run.repository.id
     concurrency:
       group: dependabot-automerge-${{ github.event.workflow_run.head_sha }}
       cancel-in-progress: true
@@ -18,54 +26,48 @@ jobs:
       contents: write
 
     steps:
-      - name: Get PR number for this workflow run
-        id: get-pr
+      - name: Approve and merge lockfile-only Dependabot updates
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
           HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
-          # Prefer PR number from the workflow_run payload when available
-          PR_NUMBER="${{ github.event.workflow_run.pull_requests[0].number }}"
-          
-          # Fallback: search all open PRs (with pagination) for matching HEAD_SHA
-          if [ -z "$PR_NUMBER" ]; then
-            PR_NUMBER=$(gh api repos/${{ github.repository }}/pulls --paginate \
-              --jq ".[] | select(.head.sha == \"$HEAD_SHA\") | .number" | head -1)
-          fi
-          
-          echo "pr_number=$PR_NUMBER" >> $GITHUB_OUTPUT
+          set -euo pipefail
+          DEPENDABOT_ID=49699333
 
-      - name: Get PR author and changed files
-        id: pr-info
-        if: steps.get-pr.outputs.pr_number != ''
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR_NUMBER: ${{ steps.get-pr.outputs.pr_number }}
-        run: |
-          AUTHOR=$(gh api repos/${{ github.repository }}/pulls/$PR_NUMBER \
-            --jq '.user.login')
-          FILES=$(gh api repos/${{ github.repository }}/pulls/$PR_NUMBER/files \
-            --jq '[.[].filename] | join(" ")')
-          BODY=$(gh api repos/${{ github.repository }}/pulls/$PR_NUMBER \
-            --jq '.body')
-          if echo "$BODY" | grep -qE '(GHSA-[A-Za-z0-9-]+|CVE-[0-9]{4}-[0-9]+|dependabot-automerge-start)'; then
-            IS_SECURITY=true
-          else
-            IS_SECURITY=false
-          fi
-          echo "author=$AUTHOR" >> $GITHUB_OUTPUT
-          echo "files=$FILES" >> $GITHUB_OUTPUT
-          echo "is_security=$IS_SECURITY" >> $GITHUB_OUTPUT
+          PRS=$(gh api "repos/$REPO/commits/$HEAD_SHA/pulls")
+          PR=$(jq -ec --arg sha "$HEAD_SHA" --arg base "$DEFAULT_BRANCH" --argjson bot "$DEPENDABOT_ID" '
+            [.[] | select(
+              .state == "open" and
+              .head.sha == $sha and
+              .head.repo.id == .base.repo.id and
+              .base.ref == $base and
+              .user.id == $bot and
+              (.head.ref | startswith("dependabot/"))
+            )]
+            | if length == 1 then .[0] else error("expected exactly one matching Dependabot PR") end
+          ' <<<"$PRS")
+          PR_NUMBER=$(jq -er '.number' <<<"$PR")
+          BASE_SHA=$(jq -er '.base.sha' <<<"$PR")
 
-      - name: Auto-approve and merge security-only lock file updates
-        if: |
-          steps.pr-info.outputs.author == 'dependabot[bot]' &&
-          steps.pr-info.outputs.files == 'pnpm-lock.yaml' &&
-          steps.pr-info.outputs.is_security == 'true'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR_NUMBER: ${{ steps.get-pr.outputs.pr_number }}
-        run: |
-          gh pr review $PR_NUMBER --approve --repo ${{ github.repository }} \
-            --body "Auto-approving: security patch, pnpm-lock.yaml only."
-          gh pr merge $PR_NUMBER --squash --repo ${{ github.repository }}
+          # Read the diff by commit SHA so later pushes to the branch cannot change what is checked.
+          COMPARE=$(gh api "repos/$REPO/compare/$BASE_SHA...$HEAD_SHA")
+          jq -e --argjson bot "$DEPENDABOT_ID" '
+            ([.files[].filename] == ["pnpm-lock.yaml"]) and
+            (.commits | length > 0) and
+            (.total_commits == (.commits | length)) and
+            all(.commits[];
+              .author.id == $bot and
+              .committer.login == "web-flow" and
+              .commit.verification.verified == true)
+          ' <<<"$COMPARE" >/dev/null || {
+            echo "Not a lockfile-only update made entirely of verified Dependabot commits; leaving PR #$PR_NUMBER for review."
+            exit 0
+          }
+
+          gh api -X POST "repos/$REPO/pulls/$PR_NUMBER/reviews" \
+            -f commit_id="$HEAD_SHA" \
+            -f event=APPROVE \
+            -f body="Auto-approving: Dependabot update to pnpm-lock.yaml only."
+          gh pr merge "$PR_NUMBER" --squash --repo "$REPO" --match-head-commit "$HEAD_SHA"
