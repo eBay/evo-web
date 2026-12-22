@@ -48,7 +48,10 @@ icon-{name}-{size}.svg           (monochrome)
 icon-{name}-{size}-colored.svg   (multi-color)
 ```
 
-Valid sizes: `12`, `16`, `18`, `20`, `24`, `30`, `32`, `40`, `48`, `64`
+Valid sizes: `12`, `16`, `18`, `20`, `24`, `30`, `32`, `40`, `48`, `64`. Colored icons
+use the same sizes except `40`, which has no `icon--40-colored` class. The size lists in
+`packages/skin/scripts/generate-images.ts`, `packages/ebayui-core/scripts/import-svg.js`
+and `packages/evo-marko/scripts/import-svg.ts` must match this.
 
 Examples: `icon-add-24.svg`, `icon-afterpay-32-colored.svg`
 

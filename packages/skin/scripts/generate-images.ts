@@ -18,7 +18,18 @@ const configFilePath = path.resolve(
 );
 const file = fs.readFileSync(configFilePath, "utf8");
 const config = JSON.parse(file);
-const supportedSizes = ["12", "16", "18", "20", "24", "32", "48", "64"];
+const supportedSizes = [
+    "12",
+    "16",
+    "18",
+    "20",
+    "24",
+    "30",
+    "32",
+    "40",
+    "48",
+    "64",
+];
 
 async function getFiles(dir) {
     const dirents = await fs.promises.readdir(dir, { withFileTypes: true });
