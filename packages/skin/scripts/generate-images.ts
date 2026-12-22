@@ -189,11 +189,16 @@ class GenerateImages {
             throw new Error(`No <svg> element found in ${filename}`);
         }
 
-        const [, , width, height] = (symbol.getAttribute("viewBox") ?? "")
+        const viewBox = (symbol.getAttribute("viewBox") ?? "")
             .trim()
             .split(/[\s,]+/);
+        const [, , width, height] = viewBox;
 
-        if (!(Number(width) > 0 && Number(height) > 0)) {
+        if (
+            viewBox.length !== 4 ||
+            !viewBox.every((value) => Number.isFinite(Number(value))) ||
+            !(Number(width) > 0 && Number(height) > 0)
+        ) {
             throw new Error(`Icon "${filename}" has no usable viewBox`);
         }
 
