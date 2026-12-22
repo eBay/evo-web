@@ -47,11 +47,7 @@ import {
 
 let progressBarInterval;
 
-const logEvent = (e) => {
-  // makeup-menu still dispatches select for aria-disabled items
-  if (e.detail?.el?.getAttribute?.("aria-disabled") === "true") return;
-  console.log(e.type, e.detail); // eslint-disable-line no-console
-};
+const logEvent = (e) => console.log(e.type, e.detail); // eslint-disable-line no-console
 
 // Originally inspired by  David Walsh (https://davidwalsh.name/javascript-debounce-function)
 
@@ -873,23 +869,19 @@ document.querySelectorAll(".action-menu").forEach(function (widgetEl) {
   widgetEl.addEventListener("makeup-menu-change", logEvent);
 });
 
-document
-  .querySelectorAll(
-    "button.filter-chip[aria-pressed], button.selection-chip[aria-pressed]",
-  )
-  .forEach(function (chipEl) {
-    const block = chipEl.classList.contains("filter-chip")
-      ? "filter-chip"
-      : "selection-chip";
-    setTimeout(() => chipEl.classList.add(`${block}--animated`));
-    chipEl.addEventListener("click", function () {
-      if (chipEl.disabled) return;
-      chipEl.setAttribute(
-        "aria-pressed",
-        String(chipEl.getAttribute("aria-pressed") !== "true"),
-      );
+// FILTER CHIP, SELECTION CHIP
+["filter-chip", "selection-chip"].forEach(function (block) {
+  document
+    .querySelectorAll(`button.${block}[aria-pressed]`)
+    .forEach(function (chipEl) {
+      chipEl.addEventListener("click", function () {
+        const isPressed = chipEl.getAttribute("aria-pressed") === "true";
+
+        chipEl.classList.add(`${block}--animated`);
+        chipEl.setAttribute("aria-pressed", String(!isPressed));
+      });
     });
-  });
+});
 
 document.querySelectorAll(".filter-menu").forEach(function (widgetEl) {
   const menuEl = widgetEl.querySelector('[role="menu"]');
