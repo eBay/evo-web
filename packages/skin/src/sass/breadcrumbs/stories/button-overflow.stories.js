@@ -1,8 +1,8 @@
 export default { title: "Skin/Breadcrumbs/Buttons/Overflow" };
 
 export const minimum = () => `
-<nav aria-labelledby="breadcrumbs-heading" class="breadcrumbs breadcrumb--overflow" role="navigation">
-    <h2 id="breadcrumbs-heading" class="clipped">You are here</h2>
+<nav aria-labelledby="breadcrumbs-heading-button-overflow-1" class="breadcrumbs breadcrumb--overflow" role="navigation">
+    <h2 id="breadcrumbs-heading-button-overflow-1" class="clipped">You are here</h2>
     <ul>
         <li>
             <button>ebay</button>
@@ -47,8 +47,8 @@ export const minimum = () => `
 `;
 
 export const collapsed = () => `
-<nav aria-labelledby="breadcrumbs-heading" class="breadcrumbs breadcrumb--overflow" role="navigation">
-    <h2 id="breadcrumbs-heading" class="clipped">You are here</h2>
+<nav aria-labelledby="breadcrumbs-heading-button-overflow-2" class="breadcrumbs breadcrumb--overflow" role="navigation">
+    <h2 id="breadcrumbs-heading-button-overflow-2" class="clipped">You are here</h2>
     <ul>
         <li>
             <button>ebay</button>
@@ -99,8 +99,8 @@ export const collapsed = () => `
 `;
 
 export const expanded = () => `
-<nav aria-labelledby="breadcrumbs-heading" class="breadcrumbs breadcrumb--overflow" role="navigation">
-    <h2 id="breadcrumbs-heading" class="clipped">You are here</h2>
+<nav aria-labelledby="breadcrumbs-heading-button-overflow-3" class="breadcrumbs breadcrumb--overflow" role="navigation">
+    <h2 id="breadcrumbs-heading-button-overflow-3" class="clipped">You are here</h2>
     <ul>
         <li>
             <button>ebay</button>
@@ -150,8 +150,8 @@ export const expanded = () => `
 `;
 
 export const textSpacing = () => `
-<nav aria-labelledby="breadcrumbs-heading" class="breadcrumbs breadcrumb--overflow demo-a11y-text-spacing" role="navigation">
-    <h2 id="breadcrumbs-heading" class="clipped">You are here</h2>
+<nav aria-labelledby="breadcrumbs-heading-button-overflow-4" class="breadcrumbs breadcrumb--overflow demo-a11y-text-spacing" role="navigation">
+    <h2 id="breadcrumbs-heading-button-overflow-4" class="clipped">You are here</h2>
     <ul>
         <li>
             <button>ebay</button>

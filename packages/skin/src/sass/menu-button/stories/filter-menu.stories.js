@@ -11,7 +11,7 @@ export const collapsed = () => `
         <span class="filter-chip__text">
             Sport: (+2)
         </span>
-        <svg class="icon icon--12" height="8" width="8" aria-hidden="true">
+        <svg class="icon icon--12" height="12" width="12" aria-hidden="true">
             <use href="#icon-chevron-down-12"></use>
         </svg>
     </button>
@@ -102,7 +102,7 @@ export const checkboxExpanded = () => `
         <span class="filter-chip__text">
             Sport: (+2)
         </span>
-        <svg class="icon icon--12" height="8" width="8" aria-hidden="true">
+        <svg class="icon icon--12" height="12" width="12" aria-hidden="true">
             <use href="#icon-chevron-down-12"></use>
         </svg>
     </button>
@@ -193,7 +193,7 @@ export const checkboxExpandedSelected = () => `
         <span class="filter-chip__text">
             Sport: (+2)
         </span>
-        <svg class="icon icon--12" height="8" width="8" aria-hidden="true">
+        <svg class="icon icon--12" height="12" width="12" aria-hidden="true">
             <use href="#icon-chevron-down-12"></use>
         </svg>
     </button>
@@ -284,7 +284,7 @@ export const radioExpanded = () => `
         <span class="filter-chip__text">
             Sport: (+2)
         </span>
-        <svg class="icon icon--12" height="8" width="8" aria-hidden="true">
+        <svg class="icon icon--12" height="12" width="12" aria-hidden="true">
             <use href="#icon-chevron-down-12"></use>
         </svg>
     </button>
@@ -375,7 +375,7 @@ export const radioExpandedSelected = () => `
         <span class="filter-chip__text">
             Sport: (+2)
         </span>
-        <svg class="icon icon--12" height="8" width="8" aria-hidden="true">
+        <svg class="icon icon--12" height="12" width="12" aria-hidden="true">
             <use href="#icon-chevron-down-12"></use>
         </svg>
     </button>
@@ -466,7 +466,7 @@ export const expandedWithFooter = () => `
         <span class="filter-chip__text">
             Sport: (+2)
         </span>
-        <svg class="icon icon--12" height="8" width="8" aria-hidden="true">
+        <svg class="icon icon--12" height="12" width="12" aria-hidden="true">
             <use href="#icon-chevron-down-12"></use>
         </svg>
     </button>

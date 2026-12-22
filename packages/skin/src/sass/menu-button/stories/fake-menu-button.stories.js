@@ -5,7 +5,7 @@ export const links = () => `
     <button class="button" aria-expanded="true" aria-haspopup="true" type="button">
         <span class="button__cell">
             <span class="button__text">Button</span>
-            <svg class="icon icon--12" height="8" width="8" aria-hidden="true">
+            <svg class="icon icon--12" height="12" width="12" aria-hidden="true">
                 <use href="#icon-chevron-down-12"></use>
             </svg>
         </span>
@@ -35,7 +35,7 @@ export const linksSelected = () => `
     <button class="button" aria-expanded="true" aria-haspopup="true" type="button">
         <span class="button__cell">
             <span class="button__text">Button</span>
-            <svg class="icon icon--12" height="8" width="8" aria-hidden="true">
+            <svg class="icon icon--12" height="12" width="12" aria-hidden="true">
                 <use href="#icon-chevron-down-12"></use>
             </svg>
         </span>
@@ -44,7 +44,7 @@ export const linksSelected = () => `
         <li>
         <a aria-current="page" class="fake-menu-button__item" href="http://www.ebay.com">
             <span>Link 1</span>
-            <svg class="icon icon--16" height="8" width="8" aria-hidden="true">
+            <svg class="icon icon--16" height="16" width="16" aria-hidden="true">
                 <use href="#icon-tick-16"></use>
             </svg>
         </a>
@@ -68,7 +68,7 @@ export const linksDisabled = () => `
     <button class="button" aria-expanded="true" aria-haspopup="true" type="button">
         <span class="button__cell">
             <span class="button__text">Button</span>
-            <svg class="icon icon--12" height="8" width="8" aria-hidden="true">
+            <svg class="icon icon--12" height="12" width="12" aria-hidden="true">
                 <use href="#icon-chevron-down-12"></use>
             </svg>
         </span>
@@ -77,7 +77,7 @@ export const linksDisabled = () => `
         <li>
         <a aria-current="page" class="fake-menu-button__item">
             <span>Link 1</span>
-            <svg class="icon icon--16" height="8" width="8" aria-hidden="true">
+            <svg class="icon icon--16" height="16" width="16" aria-hidden="true">
                 <use href="#icon-tick-16"></use>
             </svg>
         </a>
@@ -101,7 +101,7 @@ export const linksFixedWidth = () => `
     <button class="button" aria-expanded="true" aria-haspopup="true" type="button">
         <span class="button__cell">
             <span class="button__text">Button</span>
-            <svg class="icon icon--12" height="8" width="8" aria-hidden="true">
+            <svg class="icon icon--12" height="12" width="12" aria-hidden="true">
                 <use href="#icon-chevron-down-12"></use>
             </svg>
         </span>

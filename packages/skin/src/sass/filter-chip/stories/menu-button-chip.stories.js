@@ -2,7 +2,7 @@ export default { title: "Skin/Filter Chip/Menu" };
 
 export const collapsed = () => `
 <button class="filter-chip" type="button" aria-expanded="false">
-    <span class="filter-chip__text">Football</span>
+    <span class="filter-chip__text">Sport: -</span>
     <svg class="icon icon--12 filter-chip__trailing" width="13" height="12" aria-hidden="true">
         <use href="#icon-chevron-down-12"/>
     </svg>
@@ -21,6 +21,16 @@ export const expanded = () => `
 export const collapsedSelected = () => `
 <button class="filter-chip filter-chip--selected" type="button" aria-expanded="false">
     <span class="filter-chip__text">Football</span>
+    <svg class="icon icon--12 filter-chip__trailing" width="13" height="12" aria-hidden="true">
+        <use href="#icon-chevron-down-12"/>
+    </svg>
+    <span class="clipped">Filter Applied</span>
+</button>
+`;
+
+export const collapsedSelectedCount = () => `
+<button class="filter-chip filter-chip--selected" type="button" aria-expanded="false">
+    <span class="filter-chip__text">Sport: Football (+3)</span>
     <svg class="icon icon--12 filter-chip__trailing" width="13" height="12" aria-hidden="true">
         <use href="#icon-chevron-down-12"/>
     </svg>

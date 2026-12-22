@@ -5,7 +5,7 @@ export const fixedWidth = () => `
     <button class="button" aria-expanded="true" aria-haspopup="true" type="button">
         <span class="button__cell">
             <span class="button__text">Button</span>
-            <svg class="icon icon--12" height="8" width="8" aria-hidden="true">
+            <svg class="icon icon--12" height="12" width="12" aria-hidden="true">
                 <use href="#icon-chevron-down-12"></use>
             </svg>
         </span>

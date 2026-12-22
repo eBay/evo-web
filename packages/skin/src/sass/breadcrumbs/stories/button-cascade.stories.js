@@ -1,8 +1,8 @@
 export default { title: "Skin/Breadcrumbs/Buttons/Cascade" };
 
 export const color = () => `
-<nav aria-labelledby="breadcrumbs-heading" class="breadcrumbs" role="navigation" style="color: green">
-    <h2 id="breadcrumbs-heading" class="clipped">You are here</h2>
+<nav aria-labelledby="breadcrumbs-heading-button-cascade-1" class="breadcrumbs" role="navigation" style="color: green">
+    <h2 id="breadcrumbs-heading-button-cascade-1" class="clipped">You are here</h2>
     <ul>
         <li>
             <button>ebay</button>
@@ -30,8 +30,8 @@ export const color = () => `
 `;
 
 export const fontSize = () => `
-<nav aria-labelledby="breadcrumbs-heading" class="breadcrumbs" role="navigation" style="font-size: 200%">
-    <h2 id="breadcrumbs-heading" class="clipped">You are here</h2>
+<nav aria-labelledby="breadcrumbs-heading-button-cascade-2" class="breadcrumbs" role="navigation" style="font-size: 200%">
+    <h2 id="breadcrumbs-heading-button-cascade-2" class="clipped">You are here</h2>
     <ul>
         <li>
             <button>ebay</button>
@@ -59,8 +59,8 @@ export const fontSize = () => `
 `;
 
 export const textSpacing = () => `
-<nav aria-labelledby="breadcrumbs-heading" class="breadcrumbs demo-a11y-text-spacing" role="navigation">
-    <h2 id="breadcrumbs-heading" class="clipped">You are here</h2>
+<nav aria-labelledby="breadcrumbs-heading-button-cascade-3" class="breadcrumbs demo-a11y-text-spacing" role="navigation">
+    <h2 id="breadcrumbs-heading-button-cascade-3" class="clipped">You are here</h2>
     <ul>
         <li>
             <button>ebay</button>
@@ -89,8 +89,8 @@ export const textSpacing = () => `
 
 export const RTL = () => `
 <div dir="rtl">
-    <nav aria-labelledby="breadcrumbs-heading" class="breadcrumbs" role="navigation">
-        <h2 id="breadcrumbs-heading" class="clipped">You are here</h2>
+    <nav aria-labelledby="breadcrumbs-heading-button-cascade-4" class="breadcrumbs" role="navigation">
+        <h2 id="breadcrumbs-heading-button-cascade-4" class="clipped">You are here</h2>
         <ul>
             <li>
                 <button>ebay</button>

@@ -200,7 +200,7 @@ export const TableWithAction: StoryFn<typeof EbayTable> = (args) => (
                 <EbayTableCell>{row.seller}</EbayTableCell>
                 <EbayTableCell>{row.item.titleShort}</EbayTableCell>
                 <EbayTableCell>
-                    <EbaySelect borderless defaultValue="newWithoutBox">
+                    <EbaySelect borderless defaultValue="newWithoutBox" aria-label="Condition">
                         <EbaySelectOption value="new">New</EbaySelectOption>
                         <EbaySelectOption value="newWithoutBox">New without box</EbaySelectOption>
                         <EbaySelectOption value="used">Used</EbaySelectOption>

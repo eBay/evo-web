@@ -15,7 +15,7 @@ const buttonTrigger = (id, expanded, extra = "") => `
     <button class="button" type="button" id="${id}-trigger" aria-expanded="${expanded}" aria-controls="${id}"${extra}>
         <span class="button__cell">
             <span class="button__text">My eBay</span>
-            <svg class="icon icon--12" height="8" width="8" aria-hidden="true">
+            <svg class="icon icon--12" height="12" width="12" aria-hidden="true">
                 <use href="#icon-chevron-down-12"></use>
             </svg>
         </span>
@@ -36,20 +36,26 @@ export const disabled = () => `
 </span>
 `;
 
-export const iconButtonTrigger = () => `
+const iconButtonTriggerMarkup = (id, expanded) => `
 <span class="menu-button">
-    <button class="icon-button" type="button" id="menu-button-icon-trigger" aria-label="My eBay" aria-expanded="true" aria-controls="menu-button-icon">
-        <svg class="icon icon--24" aria-hidden="true" width="16" height="16">
+    <button class="icon-button" type="button" id="${id}-trigger" aria-label="My eBay" aria-expanded="${expanded}" aria-controls="${id}">
+        <svg class="icon icon--24" aria-hidden="true" width="24" height="24">
             <use href="#icon-profile-24"></use>
         </svg>
-    </button>${links("menu-button-icon")}
+    </button>${links(id)}
 </span>
 `;
 
-export const reverse = () => `
+export const iconButtonTrigger = () =>
+    iconButtonTriggerMarkup("menu-button-icon", true);
+
+export const iconButtonTriggerCollapsed = () =>
+    iconButtonTriggerMarkup("menu-button-icon-collapsed", false);
+
+const reverseMarkup = (id, expanded) => `
 <div style="display: flex; justify-content: flex-end;">
-    <span class="menu-button">${buttonTrigger("menu-button-reverse", "true")}
-        <div class="menu-button__dropdown menu-button__dropdown--reverse" id="menu-button-reverse">
+    <span class="menu-button">${buttonTrigger(id, expanded)}
+        <div class="menu-button__dropdown menu-button__dropdown--reverse" id="${id}">
             <div class="navigation-menu">
                 <ul class="navigation-menu__items">
                     <li><a href="https://www.ebay.com" class="navigation-menu__item">Purchases</a></li>
@@ -61,3 +67,8 @@ export const reverse = () => `
     </span>
 </div>
 `;
+
+export const reverse = () => reverseMarkup("menu-button-reverse", "true");
+
+export const reverseCollapsed = () =>
+    reverseMarkup("menu-button-reverse-collapsed", "false");
