@@ -23,6 +23,7 @@
 - [ ] I verify the linked issue has been triaged ("Needs Triage" label removed)
 - [ ] I verify all changes are within scope of the linked issue
 - [ ] I added/updated/removed testing (Storybook in Skin) coverage as appropriate
+- [ ] I've updated the agent skills to reflect the code changes
 
 <!-- For CSS changes -->
 
