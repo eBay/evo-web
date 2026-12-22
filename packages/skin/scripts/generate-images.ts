@@ -175,17 +175,16 @@ class GenerateImages {
                 !config.icons.deprecated.some((dep) => dep.name === nameObj.simpleName));
 
         if (!symbol) {
-            console.log("ERROR: no symbol found in " + filename);
-            return;
-        }
-        const sizes = symbol.getAttribute("viewBox");
-
-        if (sizes === null) {
-            console.log("ERROR: viewbox dimensions missing from " + filename);
-            return;
+            throw new Error(`No <svg> element found in ${filename}`);
         }
 
-        const [, , width, height] = sizes.split(" ");
+        const [, , width, height] = (symbol.getAttribute("viewBox") ?? "")
+            .trim()
+            .split(/[\s,]+/);
+
+        if (!(Number(width) > 0 && Number(height) > 0)) {
+            throw new Error(`Icon "${filename}" has no usable viewBox`);
+        }
 
         if (isAllowedInDocs) {
             this.imageList.push({

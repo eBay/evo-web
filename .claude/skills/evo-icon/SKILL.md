@@ -54,8 +54,11 @@ Examples: `icon-add-24.svg`, `icon-afterpay-32-colored.svg`
 
 **SVG requirements:**
 
-- Must have a `viewBox` attribute
-- Must NOT have `width` or `height` attributes (the build strips them, but omitting is cleaner)
+- Must have a `viewBox` whose width and height are positive numbers. `build:icons` fails
+  without one, and so do the four framework generators for `-colored` icons
+- `width` and `height` on the root `<svg>` are fine to leave in a delivered file.
+  `build:icons` removes them from the source and from the sprite symbol. Dimensions are
+  never hand-written: they come from the `viewBox` (see Step 4a)
 - Inner content should be optimized SVG paths — no `<title>`, no `id` on child elements
 - `fill` and `stroke` should use `currentColor` where possible so the CSS color cascade works
 
@@ -95,7 +98,7 @@ cd packages/ebayui-core && npm run importSVG
 **Important:** Steps 3–6 wipe and regenerate the entire icon component directory for each
 package. Do not manually create or edit files in:
 
-- `packages/evo-react/src/evo-icon/icons/`
+- `packages/evo-react/src/icon/icons/`
 - `packages/evo-marko/src/tags/evo-icon/tags/`
 - `packages/ebayui-core-react/src/ebay-icon/icons/`
 - `packages/ebayui-core/src/components/ebay-icon/icons/`
@@ -106,12 +109,19 @@ After the pipeline completes:
 
 1. **Sprite**: confirm `packages/skin/src/svg/icons.svg` contains a `<symbol id="<icon-name>">` entry
 2. **Icons data**: confirm `src/data/icons.json` → `icons.list` contains the new icon
-3. **New React component**: confirm `packages/evo-react/src/evo-icon/icons/evo-icon-<name>.tsx` exists
+3. **New React component**: confirm `packages/evo-react/src/icon/icons/<name>.tsx` exists
 4. **New Marko tag**: confirm `packages/evo-marko/src/tags/evo-icon/tags/evo-icon-<name>.marko` exists
 5. **Legacy React component**: confirm `packages/ebayui-core-react/src/ebay-icon/icons/ebay-icon-<name>.tsx` exists
 6. **Legacy Marko tag**: confirm `packages/ebayui-core/src/components/ebay-icon/icons/ebay-<name>-icon/` directory exists with `symbol.ts` and `index.marko`
 7. **CSS class**: the icon renders via `<svg class="icon icon--{size}">` — no per-icon CSS class needed
-8. **Colored icons**: if the SVG is a `-colored` variant, verify it uses `icon--{size}-colored` class (`width: fit-content`)
+8. **Colored icons**: if the SVG is a `-colored` variant, verify that:
+   - `src/data/icons.json` has `width` and `height` for it matching the `viewBox`, unless
+     it is in `skipDocs` or `deprecated`, which leave it out of `icons.list`
+   - each of the four generated components passes `width` and `height` matching the
+     `viewBox` (for a `0 0 50 32` viewBox, `width="50" height="32"`)
+   - it renders with the `icon--{size}-colored` class (`width: fit-content`). Without the
+     `width` attribute that class renders 0px wide in Safari
+   - any hand-written Skin markup (stories, docs) for it sets the same `width` and `height`
 
 ### Step 5a — Usage reference
 
@@ -120,8 +130,8 @@ Generated components are consumed as:
 **React:**
 
 ```tsx
-import { EvoIconAdd24 } from "@evo-web/react/evo-icon-add-24";
-// Component name: EvoIcon + PascalCase name (e.g. EvoIconAdd24, EvoIconAfterPay32Colored)
+import { EvoIconAdd24 } from "@evo-web/react/icons/add-24";
+// Component name: EvoIcon + PascalCase name (e.g. EvoIconAdd24, EvoIconAfterpay32Colored)
 ```
 
 **Marko:**
@@ -310,7 +320,7 @@ cd packages/ebayui-core && npm run importSVG
 
 1. `packages/skin/src/svg/icons.svg` does NOT contain a `<symbol id="<icon-name>">` entry
 2. `src/data/icons.json` does NOT contain the icon anywhere
-3. `packages/evo-react/src/evo-icon/icons/evo-icon-<name>.tsx` does NOT exist
+3. `packages/evo-react/src/icon/icons/<name>.tsx` does NOT exist
 4. `packages/evo-marko/src/tags/evo-icon/tags/evo-icon-<name>.marko` does NOT exist
 5. `packages/ebayui-core-react/src/ebay-icon/icons/ebay-icon-<name>.tsx` does NOT exist
 6. `packages/ebayui-core/src/components/ebay-icon/icons/ebay-<name>-icon/` does NOT exist
@@ -349,7 +359,10 @@ EbayIcon{Name} (legacy React) or <ebay-{name}-icon/> (legacy Marko) or
   (`icon--24`, `icon--32-colored`). Color inherits from `currentColor`.
 
 - **Colored icons** use `width: fit-content` (aspect-ratio-variable). The CSS class suffix
-  is `-colored` (e.g. `icon--32-colored`).
+  is `-colored` (e.g. `icon--32-colored`). Every rendering of a colored icon carries
+  `width` and `height` matching its `viewBox`: Skin records them in `icons.json` for the
+  docs gallery, and the four generators write them into each component. Consumer-passed
+  values still win.
 
 - **`skipDocs`** hides an icon from the public docs grid but keeps it in the sprite and
   framework components. The value is the full icon name without the `icon-` prefix
