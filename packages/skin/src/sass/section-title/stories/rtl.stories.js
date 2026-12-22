@@ -23,7 +23,7 @@ export const subheading = () => `
 
 export const linked = () => `
 <div dir="rtl">
-    <div class="section-title section-title">
+    <div class="section-title">
         <div class="section-title__title-container">
             <h2 class="section-title__title">Marketing Type Content Title</h2>
         </div>
@@ -34,7 +34,7 @@ export const linked = () => `
 
 export const linkedWithSubheading = () => `
 <div dir="rtl">
-    <div class="section-title section-title">
+    <div class="section-title">
         <div class="section-title__title-container">
             <h2 class="section-title__title">Marketing Type Content Title</h2>
             <span class="section-title__subtitle">Recommended for you</span>
@@ -53,8 +53,8 @@ export const overflow = () => `
         <div class="section-title__overflow">
             <span class="menu-button">
                 <button class="icon-button" type="button" aria-expanded="true" aria-haspopup="menu" aria-label="More options" id="section-title-rtl-1-trigger" aria-controls="section-title-rtl-1-content">
-                    <svg class="icon icon--24" width="24" height="24" aria-hidden="true">
-                        <use href="#icon-overflow-vertical-24"></use>
+                    <svg class="icon icon--16" width="16" height="16" aria-hidden="true">
+                        <use href="#icon-overflow-vertical-16"></use>
                     </svg>
                 </button>
                 <div class="menu-button__dropdown menu-button__dropdown--reverse">
@@ -78,7 +78,7 @@ export const withFavorite = () => `
             <span class="section-title__subtitle">Recommended for you</span>
         </div>
         <div class="section-title__info">
-            <button class="icon-button infotip__host" type="button" aria-expanded="false" aria-label="Help">
+            <button class="icon-button" type="button" aria-label="Save">
                 <svg aria-hidden="true" class="icon icon--16" width="16" height="14">
                     <use href="#icon-heart-16"></use>
                 </svg>
@@ -96,7 +96,7 @@ export const withFavoriteAndLink = () => `
             <span class="section-title__subtitle">Recommended for you</span>
         </div>
         <div class="section-title__info">
-            <button class="icon-button infotip__host" type="button" aria-expanded="false" aria-label="Help">
+            <button class="icon-button" type="button" aria-label="Save">
                 <svg aria-hidden="true" class="icon icon--16" width="16" height="14">
                     <use href="#icon-heart-16"></use>
                 </svg>

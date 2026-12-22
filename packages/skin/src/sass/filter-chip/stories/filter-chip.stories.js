@@ -30,12 +30,12 @@ export const anchor = () => `
 `;
 
 export const anchorSelected = () => `
-<a class="filter-chip filter-chip--selected" herf="https://www.ebay.com">
+<a class="filter-chip filter-chip--selected" href="https://www.ebay.com">
     <svg class="icon icon--16" width="16" height="16" aria-hidden="true">
         <use href="#icon-sneaker-16"/>
     </svg>
 
-    <span class="filter-chip__text">Football <span class="clipped">- Selected</span></span>
+    <span class="filter-chip__text">Football <span class="clipped">- Filter Applied</span></span>
 </a>
 `;
 
@@ -71,7 +71,7 @@ export const anchorSelectedDisabled = () => `
     <svg class="icon icon--16" width="16" height="16" aria-hidden="true">
         <use href="#icon-sneaker-16"/>
     </svg>
-    <span class="filter-chip__text">Football <span class="clipped">- Selected</span></span>
+    <span class="filter-chip__text">Football <span class="clipped">- Filter Applied</span></span>
 </a>
 `;
 

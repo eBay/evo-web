@@ -869,6 +869,20 @@ document.querySelectorAll(".action-menu").forEach(function (widgetEl) {
   widgetEl.addEventListener("makeup-menu-change", logEvent);
 });
 
+// FILTER CHIP, SELECTION CHIP
+["filter-chip", "selection-chip"].forEach(function (block) {
+  document
+    .querySelectorAll(`button.${block}[aria-pressed]`)
+    .forEach(function (chipEl) {
+      chipEl.addEventListener("click", function () {
+        const isPressed = chipEl.getAttribute("aria-pressed") === "true";
+
+        chipEl.classList.add(`${block}--animated`);
+        chipEl.setAttribute("aria-pressed", String(!isPressed));
+      });
+    });
+});
+
 document.querySelectorAll(".filter-menu").forEach(function (widgetEl) {
   const menuEl = widgetEl.querySelector('[role="menu"]');
   if (!menuEl || widgetEl.closest(".menu-button")) return;

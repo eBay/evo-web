@@ -3,7 +3,7 @@ export default { title: "Skin/Section Title" };
 export const heading = () => `
 <div class="section-title">
     <div class="section-title__title-container">
-        <h2 class="section-title__title">Marketing Type Content Title</h2>
+        <h2 class="section-title__title">Static Section Title</h2>
     </div>
 </div>
 `;
@@ -11,23 +11,23 @@ export const heading = () => `
 export const subheading = () => `
 <div class="section-title">
     <div class="section-title__title-container">
-        <h2 class="section-title__title">Marketing Type Content Title</h2>
-        <span class="section-title__subtitle">Recommended for you</span>
+        <h2 class="section-title__title">Subtitled Section Title</h2>
+        <span class="section-title__subtitle">Plus, guaranteed best prices.</span>
     </div>
 </div>
 `;
 
 export const linked = () => `
-<div class="section-title section-title">
+<div class="section-title">
     <div class="section-title__title-container">
-        <h2 class="section-title__title">Marketing Type Content Title</h2>
+        <h2 class="section-title__title">Linked Section Title</h2>
     </div>
     <a class="section-title__cta" href="https://www.ebay.com">See all</a>
 </div>
 `;
 
 export const linkedWithSubheading = () => `
-<div class="section-title section-title">
+<div class="section-title">
     <div class="section-title__title-container">
         <h2 class="section-title__title">Marketing Type Content Title</h2>
         <span class="section-title__subtitle">Recommended for you</span>
@@ -44,8 +44,8 @@ export const overflow = () => `
     <div class="section-title__overflow">
         <span class="menu-button">
             <button class="icon-button" type="button" aria-expanded="true" aria-haspopup="menu" aria-label="More options" id="section-title-1-trigger" aria-controls="section-title-1-content">
-                <svg class="icon icon--24" width="24" height="24" aria-hidden="true">
-                    <use href="#icon-overflow-vertical-24"></use>
+                <svg class="icon icon--16" width="16" height="16" aria-hidden="true">
+                    <use href="#icon-overflow-vertical-16"></use>
                 </svg>
             </button>
             <div class="menu-button__dropdown menu-button__dropdown--reverse">
@@ -60,14 +60,38 @@ export const overflow = () => `
 </div>
 `;
 
+export const overflowCollapsed = () => `
+<div class="section-title">
+    <div class="section-title__title-container">
+        <h2 class="section-title__title">Overflow Section Title</h2>
+    </div>
+    <div class="section-title__overflow">
+        <span class="menu-button">
+            <button class="icon-button" type="button" aria-expanded="false" aria-haspopup="menu" aria-label="More options" id="section-title-2-trigger" aria-controls="section-title-2-content">
+                <svg class="icon icon--16" width="16" height="16" aria-hidden="true">
+                    <use href="#icon-overflow-vertical-16"></use>
+                </svg>
+            </button>
+            <div class="menu-button__dropdown menu-button__dropdown--reverse">
+                <div class="action-menu" role="menu" id="section-title-2-content" aria-labelledby="section-title-2-trigger">
+                    <div class="action-menu__item" role="menuitem"><span>Item 1</span></div>
+                    <div class="action-menu__item" role="menuitem"><span>Item 2</span></div>
+                    <div class="action-menu__item" role="menuitem"><span>Item 3</span></div>
+                </div>
+            </div>
+        </span>
+    </div>
+</div>
+`;
+
 export const withFavorite = () => `
 <div class="section-title">
     <div class="section-title__title-container">
-        <h2 class="section-title__title">Marketing Type Content Title</h2>
+        <h2 class="section-title__title">Section Title with Favorite</h2>
         <span class="section-title__subtitle">Recommended for you</span>
     </div>
     <div class="section-title__info">
-        <button class="icon-button" type="button" aria-expanded="false" aria-label="Help">
+        <button class="icon-button" type="button" aria-label="Save">
             <svg aria-hidden="true" class="icon icon--16" width="16" height="14">
                 <use href="#icon-heart-16"></use>
             </svg>
@@ -83,7 +107,7 @@ export const withFavoriteAndLink = () => `
         <span class="section-title__subtitle">Recommended for you</span>
     </div>
     <div class="section-title__info">
-        <button class="icon-button infotip__host" type="button" aria-expanded="false" aria-label="Help">
+        <button class="icon-button" type="button" aria-label="Save">
             <svg aria-hidden="true" class="icon icon--16" width="16" height="14">
                 <use href="#icon-heart-16"></use>
             </svg>
@@ -100,7 +124,7 @@ export const textSpacing = () => `
         <span class="section-title__subtitle">Recommended for you</span>
     </div>
     <div class="section-title__info">
-        <button class="icon-button infotip__host" type="button" aria-expanded="false" aria-label="Help">
+        <button class="icon-button" type="button" aria-label="Save">
             <svg aria-hidden="true" class="icon icon--16" width="16" height="14">
                 <use href="#icon-heart-16"></use>
             </svg>

@@ -1780,7 +1780,9 @@ exports[`<EbayTable /> rendering > renders table with action story correctly 1`]
             <span
               class="select select--borderless"
             >
-              <select>
+              <select
+                aria-label="Condition"
+              >
                 <option
                   value="new"
                 >
@@ -1936,7 +1938,9 @@ exports[`<EbayTable /> rendering > renders table with action story correctly 1`]
             <span
               class="select select--borderless"
             >
-              <select>
+              <select
+                aria-label="Condition"
+              >
                 <option
                   value="new"
                 >
@@ -2092,7 +2096,9 @@ exports[`<EbayTable /> rendering > renders table with action story correctly 1`]
             <span
               class="select select--borderless"
             >
-              <select>
+              <select
+                aria-label="Condition"
+              >
                 <option
                   value="new"
                 >
@@ -2248,7 +2254,9 @@ exports[`<EbayTable /> rendering > renders table with action story correctly 1`]
             <span
               class="select select--borderless"
             >
-              <select>
+              <select
+                aria-label="Condition"
+              >
                 <option
                   value="new"
                 >
@@ -2404,7 +2412,9 @@ exports[`<EbayTable /> rendering > renders table with action story correctly 1`]
             <span
               class="select select--borderless"
             >
-              <select>
+              <select
+                aria-label="Condition"
+              >
                 <option
                   value="new"
                 >

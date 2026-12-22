@@ -1,7 +1,7 @@
 export default { title: "Skin/Menu Button/Menus" };
 
 const chevron = `
-            <svg class="icon icon--12" height="8" width="8" aria-hidden="true">
+            <svg class="icon icon--12" height="12" width="12" aria-hidden="true">
                 <use href="#icon-chevron-down-12"></use>
             </svg>`;
 
@@ -10,8 +10,8 @@ const tick = `
                     <use href="#icon-tick-16"></use>
                 </svg>`;
 
-const buttonTrigger = (id, text, haspopup) => `
-    <button class="button" type="button" id="${id}-trigger" aria-expanded="true"${haspopup ? ' aria-haspopup="menu"' : ""} aria-controls="${id}-content">
+const buttonTrigger = (id, text, haspopup, expanded = true) => `
+    <button class="button" type="button" id="${id}-trigger" aria-expanded="${expanded}"${haspopup ? ' aria-haspopup="menu"' : ""} aria-controls="${id}-content">
         <span class="button__cell">
             <span class="button__text">${text}</span>${chevron}
         </span>
@@ -43,29 +43,34 @@ const filterItem = (role, text, checked, attrs = "", focus = false) => {
                 </div>`;
 };
 
-const chipTrigger = (id, text, selected) => `
-    <button class="filter-chip${selected ? " filter-chip--selected" : ""}" type="button" id="${id}-trigger" aria-expanded="true" aria-haspopup="menu" aria-controls="${id}-content">
+const chipTrigger = (id, text, selected, expanded = true) => `
+    <button class="filter-chip${selected ? " filter-chip--selected" : ""}" type="button" id="${id}-trigger" aria-expanded="${expanded}" aria-haspopup="menu" aria-controls="${id}-content">
         <span class="filter-chip__text">${text}</span>
         <svg class="icon icon--12 filter-chip__trailing" width="13" height="12" aria-hidden="true">
             <use href="#icon-chevron-down-12"></use>
         </svg>${selected ? '\n        <span class="clipped">Filter Applied</span>' : ""}
     </button>`;
 
-export const actionMenu = () => `
-<span class="menu-button">${buttonTrigger("menu-button-action", "Actions", true)}
+const actionMenuMarkup = (id, expanded) => `
+<span class="menu-button">${buttonTrigger(id, "Actions", true, expanded)}
     <div class="menu-button__dropdown">
-        <div class="action-menu" role="menu" id="menu-button-action-content" aria-labelledby="menu-button-action-trigger">${actionItem("Edit", ' aria-disabled="true"')}${actionItem("Duplicate", "", true)}${actionItem("Share")}
+        <div class="action-menu" role="menu" id="${id}-content" aria-labelledby="${id}-trigger">${actionItem("Edit", ' aria-disabled="true"')}${actionItem("Duplicate", "", true)}${actionItem("Share")}
             <hr class="action-menu__separator" role="separator" />${checkItem("menuitemcheckbox", "Show sold items", "true")}${checkItem("menuitemcheckbox", "Show ended items", "false")}
-            <hr class="action-menu__separator" role="separator" />${checkItem("menuitemradio", "Best match", "true")}${checkItem("menuitemradio", "Newly listed", "false")}
+            <hr class="action-menu__separator" role="separator" />${checkItem("menuitemradio", "Best match", "true", ' data-makeup-group="sort"')}${checkItem("menuitemradio", "Newly listed", "false", ' data-makeup-group="sort"')}
         </div>
     </div>
 </span>
 `;
 
+export const actionMenu = () => actionMenuMarkup("menu-button-action", true);
+
+export const actionMenuCollapsed = () =>
+    actionMenuMarkup("menu-button-action-collapsed", false);
+
 export const actionMenuIconButton = () => `
 <span class="menu-button">
     <button class="icon-button" type="button" id="menu-button-action-icon-trigger" aria-label="More actions" aria-expanded="true" aria-haspopup="menu" aria-controls="menu-button-action-icon-content">
-        <svg class="icon icon--24" aria-hidden="true" width="16" height="16">
+        <svg class="icon icon--24" aria-hidden="true" width="24" height="24">
             <use href="#icon-overflow-vertical-24"></use>
         </svg>
     </button>
@@ -80,24 +85,30 @@ export const filterMenuSingle = () => `
 <span class="menu-button">${chipTrigger("menu-button-filter-single", "Condition", true)}
     <div class="menu-button__dropdown">
         <span class="filter-menu">
-            <div class="filter-menu__items" role="menu" id="menu-button-filter-single-content" aria-labelledby="menu-button-filter-single-trigger">${filterItem("menuitemradio", "Any condition", "false", ' aria-disabled="true"')}${filterItem("menuitemradio", "New", "true", "", true)}${filterItem("menuitemradio", "Used", "false")}
+            <div class="filter-menu__items" role="menu" id="menu-button-filter-single-content" aria-labelledby="menu-button-filter-single-trigger">${filterItem("menuitemradio", "Any condition", "false", ' aria-disabled="true" data-makeup-group="condition"')}${filterItem("menuitemradio", "New", "true", ' data-makeup-group="condition"', true)}${filterItem("menuitemradio", "Used", "false", ' data-makeup-group="condition"')}
             </div>
         </span>
     </div>
 </span>
 `;
 
-export const filterMenuMultiple = () => `
-<span class="menu-button">${chipTrigger("menu-button-filter-multi", "Color", true)}
+const filterMenuMultipleMarkup = (id, expanded) => `
+<span class="menu-button">${chipTrigger(id, "Color", true, expanded)}
     <div class="menu-button__dropdown">
         <span class="filter-menu">
-            <div class="filter-menu__items" role="menu" id="menu-button-filter-multi-content" aria-labelledby="menu-button-filter-multi-trigger">${filterItem("menuitemcheckbox", "Black", "false", ' aria-disabled="true"')}${filterItem("menuitemcheckbox", "Blue", "true", "", true)}${filterItem("menuitemcheckbox", "Red with a long label that wraps to another line", "true")}
+            <div class="filter-menu__items" role="menu" id="${id}-content" aria-labelledby="${id}-trigger">${filterItem("menuitemcheckbox", "Black", "false", ' aria-disabled="true"')}${filterItem("menuitemcheckbox", "Blue", "true", "", true)}${filterItem("menuitemcheckbox", "Red with a long label that wraps to another line", "true")}
             </div>
             <button type="button" class="filter-menu__footer">Apply</button>
         </span>
     </div>
 </span>
 `;
+
+export const filterMenuMultiple = () =>
+    filterMenuMultipleMarkup("menu-button-filter-multi", true);
+
+export const filterMenuMultipleCollapsed = () =>
+    filterMenuMultipleMarkup("menu-button-filter-multi-collapsed", false);
 
 export const filterMenuUnselected = () => `
 <span class="menu-button">${chipTrigger("menu-button-filter-none", "Brand", false)}
@@ -110,11 +121,11 @@ export const filterMenuUnselected = () => `
 </span>
 `;
 
-export const navigationMenu = () => `
-<span class="menu-button">${buttonTrigger("menu-button-nav", "My eBay", false)}
+const navigationMenuMarkup = (id, expanded) => `
+<span class="menu-button">${buttonTrigger(id, "My eBay", false, expanded)}
     <div class="menu-button__dropdown">
         <div class="navigation-menu">
-            <ul class="navigation-menu__items" id="menu-button-nav-content">
+            <ul class="navigation-menu__items" id="${id}-content">
                 <li><a class="navigation-menu__item" aria-disabled="true">Summary</a></li>
                 <li>
                     <a href="https://www.ebay.com" class="navigation-menu__item" aria-current="page">
@@ -131,3 +142,9 @@ export const navigationMenu = () => `
     </div>
 </span>
 `;
+
+export const navigationMenu = () =>
+    navigationMenuMarkup("menu-button-nav", true);
+
+export const navigationMenuCollapsed = () =>
+    navigationMenuMarkup("menu-button-nav-collapsed", false);

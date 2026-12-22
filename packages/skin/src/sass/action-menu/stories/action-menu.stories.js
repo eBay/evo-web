@@ -26,7 +26,7 @@ export const checkbox = () => `
 `;
 
 export const radio = () => `
-<div class="action-menu" role="menu">${checkItem("menuitemradio", "Best match", "true", ' tabindex="0"')}${checkItem("menuitemradio", "Price: lowest first", "false", ' tabindex="-1"')}${checkItem("menuitemradio", "Price: highest first", "false", ' tabindex="-1"')}
+<div class="action-menu" role="menu">${checkItem("menuitemradio", "Best match", "true", ' data-makeup-group="sort" tabindex="0"')}${checkItem("menuitemradio", "Price: lowest first", "false", ' data-makeup-group="sort" tabindex="-1"')}${checkItem("menuitemradio", "Price: highest first", "false", ' data-makeup-group="sort" tabindex="-1"')}
 </div>
 `;
 
@@ -38,7 +38,7 @@ export const disabled = () => `
 export const grouped = () => `
 <div class="action-menu" role="menu">${item("Edit", ' tabindex="0"')}${item("Duplicate", ' tabindex="-1"')}
     <hr class="action-menu__separator" role="separator" />${checkItem("menuitemcheckbox", "Show sold items", "true", ' tabindex="-1"')}${checkItem("menuitemcheckbox", "Show ended items", "false", ' tabindex="-1"')}
-    <hr class="action-menu__separator" role="separator" />${checkItem("menuitemradio", "Best match", "true", ' tabindex="-1"')}${checkItem("menuitemradio", "Newly listed", "false", ' tabindex="-1"')}
+    <hr class="action-menu__separator" role="separator" />${checkItem("menuitemradio", "Best match", "true", ' data-makeup-group="sort" tabindex="-1"')}${checkItem("menuitemradio", "Newly listed", "false", ' data-makeup-group="sort" tabindex="-1"')}
 </div>
 `;
 

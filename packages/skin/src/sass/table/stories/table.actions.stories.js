@@ -8,7 +8,7 @@ export const base = () => `
                 <th class="table-cell">
                     <button type="button">
                         Seller
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-down-12"></use>
                         </svg>
                     </button>
@@ -16,7 +16,7 @@ export const base = () => `
                 <th class="table-cell">
                     <button type="button">
                         Item
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </button>
@@ -33,7 +33,7 @@ export const base = () => `
                 <th class="table-cell table-cell--numeric">
                     <button type="button">
                         List Price
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </button>
@@ -41,7 +41,7 @@ export const base = () => `
                 <th class="table-cell table-cell--numeric">
                     <button type="button">
                         Quantity Available
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </button>
@@ -49,7 +49,7 @@ export const base = () => `
                 <th class="table-cell">
                     <button type="button">
                         Orders
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </button>
@@ -57,7 +57,7 @@ export const base = () => `
                 <th class="table-cell table-cell--numeric">
                     <button type="button">
                         Watchers
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </button>
@@ -65,7 +65,7 @@ export const base = () => `
                 <th class="table-cell table-cell--numeric">
                     <button type="button">
                         Protection
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </button>
@@ -73,7 +73,7 @@ export const base = () => `
                 <th class="table-cell">
                     <button type="button">
                         Shipping
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-up-12"></use>
                         </svg>
                     </button>
@@ -81,7 +81,7 @@ export const base = () => `
                 <th class="table-cell">
                     <button type="button">
                         Delivery
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </button>
@@ -94,7 +94,7 @@ export const base = () => `
                 <td class="table-cell">Switch</td>
                 <td class="table-cell">
                     <span class="select select--borderless select--fluid">
-                        <select name="options" id="options">
+                        <select name="options" id="options-1" aria-label="Condition">
                             <option value="item1">New</option>
                             <option value="item2" selected>New without box</option>
                             <option value="item3">Used</option>
@@ -176,7 +176,7 @@ export const base = () => `
                 <td class="table-cell">SNES</td>
                 <td class="table-cell">
                     <span class="select select--borderless select--fluid">
-                        <select name="options" id="options">
+                        <select name="options" id="options-2" aria-label="Condition">
                             <option value="item1">New</option>
                             <option value="item2" selected>New without box</option>
                             <option value="item3">Used</option>
@@ -258,7 +258,7 @@ export const base = () => `
                 <td class="table-cell">XBOX 360</td>
                 <td class="table-cell">
                     <span class="select select--borderless select--fluid">
-                        <select name="options" id="options">
+                        <select name="options" id="options-3" aria-label="Condition">
                             <option value="item1">New</option>
                             <option value="item2" selected>New without box</option>
                             <option value="item3">Used</option>
@@ -340,7 +340,7 @@ export const base = () => `
                 <td class="table-cell">XBOX One</td>
                 <td class="table-cell">
                     <span class="select select--borderless select--fluid">
-                        <select name="options" id="options">
+                        <select name="options" id="options-4" aria-label="Condition">
                             <option value="item1">New</option>
                             <option value="item2" selected>New without box</option>
                             <option value="item3">Used</option>
@@ -422,7 +422,7 @@ export const base = () => `
                 <td class="table-cell">Playstation 5</td>
                 <td class="table-cell">
                     <span class="select select--borderless select--fluid">
-                        <select name="options" id="options">
+                        <select name="options" id="options-5" aria-label="Condition">
                             <option value="item1">New</option>
                             <option value="item2" selected>New without box</option>
                             <option value="item3">Used</option>
@@ -512,7 +512,7 @@ export const compact = () => `
                 <th class="table-cell">
                     <button type="button">
                         Seller
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-down-12"></use>
                         </svg>
                     </button>
@@ -520,7 +520,7 @@ export const compact = () => `
                 <th class="table-cell">
                     <button type="button">
                         Item
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </button>
@@ -537,7 +537,7 @@ export const compact = () => `
                 <th class="table-cell table-cell--numeric">
                     <button type="button">
                         List Price
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </button>
@@ -545,7 +545,7 @@ export const compact = () => `
                 <th class="table-cell table-cell--numeric">
                     <button type="button">
                         Quantity Available
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </button>
@@ -553,7 +553,7 @@ export const compact = () => `
                 <th class="table-cell">
                     <button type="button">
                         Orders
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </button>
@@ -561,7 +561,7 @@ export const compact = () => `
                 <th class="table-cell table-cell--numeric">
                     <button type="button">
                         Watchers
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </button>
@@ -569,7 +569,7 @@ export const compact = () => `
                 <th class="table-cell table-cell--numeric">
                     <button type="button">
                         Protection
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </button>
@@ -577,7 +577,7 @@ export const compact = () => `
                 <th class="table-cell">
                     <button type="button">
                         Shipping
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-up-12"></use>
                         </svg>
                     </button>
@@ -585,7 +585,7 @@ export const compact = () => `
                 <th class="table-cell">
                     <button type="button">
                         Delivery
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </button>
@@ -598,7 +598,7 @@ export const compact = () => `
                 <td class="table-cell">Switch</td>
                 <td class="table-cell">
                     <span class="select select--borderless select--fluid">
-                        <select name="options" id="options">
+                        <select name="options" id="options-1" aria-label="Condition">
                             <option value="item1">New</option>
                             <option value="item2" selected>New without box</option>
                             <option value="item3">Used</option>
@@ -680,7 +680,7 @@ export const compact = () => `
                 <td class="table-cell">SNES</td>
                 <td class="table-cell">
                     <span class="select select--borderless select--fluid">
-                        <select name="options" id="options">
+                        <select name="options" id="options-2" aria-label="Condition">
                             <option value="item1">New</option>
                             <option value="item2" selected>New without box</option>
                             <option value="item3">Used</option>
@@ -762,7 +762,7 @@ export const compact = () => `
                 <td class="table-cell">XBOX 360</td>
                 <td class="table-cell">
                     <span class="select select--borderless select--fluid">
-                        <select name="options" id="options">
+                        <select name="options" id="options-3" aria-label="Condition">
                             <option value="item1">New</option>
                             <option value="item2" selected>New without box</option>
                             <option value="item3">Used</option>
@@ -844,7 +844,7 @@ export const compact = () => `
                 <td class="table-cell">XBOX One</td>
                 <td class="table-cell">
                     <span class="select select--borderless select--fluid">
-                        <select name="options" id="options">
+                        <select name="options" id="options-4" aria-label="Condition">
                             <option value="item1">New</option>
                             <option value="item2" selected>New without box</option>
                             <option value="item3">Used</option>
@@ -926,7 +926,7 @@ export const compact = () => `
                 <td class="table-cell">Playstation 5</td>
                 <td class="table-cell">
                     <span class="select select--borderless select--fluid">
-                        <select name="options" id="options">
+                        <select name="options" id="options-5" aria-label="Condition">
                             <option value="item1">New</option>
                             <option value="item2" selected>New without box</option>
                             <option value="item3">Used</option>
@@ -1016,7 +1016,7 @@ export const relaxed = () => `
                 <th class="table-cell">
                     <button type="button">
                         Seller
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-down-12"></use>
                         </svg>
                     </button>
@@ -1024,7 +1024,7 @@ export const relaxed = () => `
                 <th class="table-cell">
                     <button type="button">
                         Item
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </button>
@@ -1041,7 +1041,7 @@ export const relaxed = () => `
                 <th class="table-cell table-cell--numeric">
                     <button type="button">
                         List Price
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </button>
@@ -1049,7 +1049,7 @@ export const relaxed = () => `
                 <th class="table-cell table-cell--numeric">
                     <button type="button">
                         Quantity Available
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </button>
@@ -1057,7 +1057,7 @@ export const relaxed = () => `
                 <th class="table-cell">
                     <button type="button">
                         Orders
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </button>
@@ -1065,7 +1065,7 @@ export const relaxed = () => `
                 <th class="table-cell table-cell--numeric">
                     <button type="button">
                         Watchers
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </button>
@@ -1073,7 +1073,7 @@ export const relaxed = () => `
                 <th class="table-cell table-cell--numeric">
                     <button type="button">
                         Protection
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </button>
@@ -1081,7 +1081,7 @@ export const relaxed = () => `
                 <th class="table-cell">
                     <button type="button">
                         Shipping
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-up-12"></use>
                         </svg>
                     </button>
@@ -1089,7 +1089,7 @@ export const relaxed = () => `
                 <th class="table-cell">
                     <button type="button">
                         Delivery
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </button>
@@ -1102,7 +1102,7 @@ export const relaxed = () => `
                 <td class="table-cell">Switch</td>
                 <td class="table-cell">
                     <span class="select select--borderless select--fluid">
-                        <select name="options" id="options">
+                        <select name="options" id="options-1" aria-label="Condition">
                             <option value="item1">New</option>
                             <option value="item2" selected>New without box</option>
                             <option value="item3">Used</option>
@@ -1184,7 +1184,7 @@ export const relaxed = () => `
                 <td class="table-cell">SNES</td>
                 <td class="table-cell">
                     <span class="select select--borderless select--fluid">
-                        <select name="options" id="options">
+                        <select name="options" id="options-2" aria-label="Condition">
                             <option value="item1">New</option>
                             <option value="item2" selected>New without box</option>
                             <option value="item3">Used</option>
@@ -1266,7 +1266,7 @@ export const relaxed = () => `
                 <td class="table-cell">XBOX 360</td>
                 <td class="table-cell">
                     <span class="select select--borderless select--fluid">
-                        <select name="options" id="options">
+                        <select name="options" id="options-3" aria-label="Condition">
                             <option value="item1">New</option>
                             <option value="item2" selected>New without box</option>
                             <option value="item3">Used</option>
@@ -1348,7 +1348,7 @@ export const relaxed = () => `
                 <td class="table-cell">XBOX One</td>
                 <td class="table-cell">
                     <span class="select select--borderless select--fluid">
-                        <select name="options" id="options">
+                        <select name="options" id="options-4" aria-label="Condition">
                             <option value="item1">New</option>
                             <option value="item2" selected>New without box</option>
                             <option value="item3">Used</option>
@@ -1430,7 +1430,7 @@ export const relaxed = () => `
                 <td class="table-cell">Playstation 5</td>
                 <td class="table-cell">
                     <span class="select select--borderless select--fluid">
-                        <select name="options" id="options">
+                        <select name="options" id="options-5" aria-label="Condition">
                             <option value="item1">New</option>
                             <option value="item2" selected>New without box</option>
                             <option value="item3">Used</option>

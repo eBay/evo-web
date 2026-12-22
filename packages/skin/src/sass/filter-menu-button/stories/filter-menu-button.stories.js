@@ -156,7 +156,7 @@ export const pressed = () => `
 
 export const disabled = () => `
 <span class="filter-menu-button">
-    <button aria-expaned="true" type="button" aria-haspopup="menu" class="filter-menu-button__button" disabled>
+    <button aria-expanded="false" type="button" aria-haspopup="menu" class="filter-menu-button__button" disabled>
         <span class="filter-menu-button__button-cell">
             <span class="filter-menu-button__button-text">Filter Menu Button</span>
             <svg class="icon icon--12" height="12" width="12">
@@ -781,5 +781,5 @@ export const RTL = () => `
             <button type="button" class="filter-menu__footer">Apply</button>
         </div>
     </span>
-<div>
+</div>
 `;

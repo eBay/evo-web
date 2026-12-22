@@ -1,8 +1,8 @@
 export default { title: "Skin/Breadcrumbs/Buttons" };
 
 export const currentLocation = () => `
-<nav aria-labelledby="breadcrumbs-heading" class="breadcrumbs" role="navigation">
-    <h2 id="breadcrumbs-heading" class="clipped">You are here</h2>
+<nav aria-labelledby="breadcrumbs-heading-buttons-1" class="breadcrumbs" role="navigation">
+    <h2 id="breadcrumbs-heading-buttons-1" class="clipped">You are here</h2>
     <ul>
         <li>
             <button>ebay</button>
@@ -30,8 +30,8 @@ export const currentLocation = () => `
 `;
 
 export const noCurrentLocation = () => `
-<nav aria-labelledby="breadcrumbs-heading" class="breadcrumbs" role="navigation">
-    <h2 id="breadcrumbs-heading" class="clipped">You are here</h2>
+<nav aria-labelledby="breadcrumbs-heading-buttons-2" class="breadcrumbs" role="navigation">
+    <h2 id="breadcrumbs-heading-buttons-2" class="clipped">You are here</h2>
     <ul>
         <li>
             <button>ebay</button>

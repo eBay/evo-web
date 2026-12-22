@@ -1,11 +1,11 @@
 export default { title: "Skin/Pagination/Overflow" };
 
 export const start = () => `
-<nav class="pagination" aria-labelledby="pagination-heading" role="navigation">
+<nav class="pagination" aria-labelledby="pagination-overflow-heading-1" role="navigation">
     <span aria-live="polite" role="status">
-        <h2 class="clipped" id="pagination-heading">Results Pagination - Page 1</h2>
+        <h2 class="clipped" id="pagination-overflow-heading-1">Results Pagination - Page 80</h2>
     </span>
-    <a aria-disabled="true" aria-label="Previous Page" class="icon-link pagination__previous" href="http://www.ebay.com/sch/i.html?_nkw=guitars">
+    <a aria-label="Previous Page" class="icon-link pagination__previous" href="http://www.ebay.com/sch/i.html?_nkw=guitars&_pgn=79">
         <svg class="icon icon--16" height="24" width="24" aria-hidden="true">
             <use href="#icon-arrow-left-16"></use>
         </svg>
@@ -15,8 +15,8 @@ export const start = () => `
             <a href="http://www.ebay.com/sch/i.html?_nkw=guitars&_pgn=1" class="pagination__item">1</a>
         </li>
         <li>
-            <span class="pagination__item">
-                <svg class="icon icon--24" width="8" height="8" role="separator">
+            <span class="pagination__item" role="separator">
+                <svg class="icon icon--24" width="8" height="8" aria-hidden="true">
                     <use href="#icon-overflow-horizontal-24"></use>
                 </svg>
             </span>
@@ -37,7 +37,7 @@ export const start = () => `
             <a href="http://www.ebay.com/sch/i.html?_nkw=guitars&_pgn=80" class="pagination__item" aria-current="page">80</a>
         </li>
     </ol>
-    <a aria-label="Next Page" class="icon-link pagination__next" href="http://www.ebay.com/sch/i.html?_nkw=guitars&_pgn=2">
+    <a aria-disabled="true" aria-label="Next Page" class="icon-link pagination__next" href="http://www.ebay.com/sch/i.html?_nkw=guitars&_pgn=80">
         <svg class="icon icon--16" height="24" width="24" aria-hidden="true">
             <use href="#icon-arrow-right-16"></use>
         </svg>
@@ -46,11 +46,11 @@ export const start = () => `
 `;
 
 export const middle = () => `
-<nav class="pagination" aria-labelledby="pagination-heading-4" role="navigation">
+<nav class="pagination" aria-labelledby="pagination-overflow-heading-2" role="navigation">
     <span aria-live="polite" role="status">
-        <h2 class="clipped" id="pagination-heading-3">Results Pagination - Page 10</h2>
+        <h2 class="clipped" id="pagination-overflow-heading-2">Results Pagination - Page 44</h2>
     </span>
-    <a aria-disabled="true" aria-label="Previous Page - Results Pagination" class="icon-link pagination__previous" href="http://www.ebay.com/sch/i.html?_nkw=guitars">
+    <a aria-label="Previous Page" class="icon-link pagination__previous" href="http://www.ebay.com/sch/i.html?_nkw=guitars&_pgn=43">
         <svg class="icon icon--16" height="24" width="24" aria-hidden="true">
             <use href="#icon-arrow-left-16"></use>
         </svg>
@@ -60,8 +60,8 @@ export const middle = () => `
             <a href="http://www.ebay.com/sch/i.html?_nkw=guitars&_pgn=1" class="pagination__item">1</a>
         </li>
         <li>
-            <span class="pagination__item">
-                <svg class="icon icon--24" width="8" height="8" role="separator">
+            <span class="pagination__item" role="separator">
+                <svg class="icon icon--24" width="8" height="8" aria-hidden="true">
                     <use href="#icon-overflow-horizontal-24"></use>
                 </svg>
             </span>
@@ -76,8 +76,8 @@ export const middle = () => `
             <a href="http://www.ebay.com/sch/i.html?_nkw=guitars&_pgn=45" class="pagination__item">45</a>
         </li>
         <li>
-            <span class="pagination__item">
-                <svg class="icon icon--24" width="8" height="8" role="separator">
+            <span class="pagination__item" role="separator">
+                <svg class="icon icon--24" width="8" height="8" aria-hidden="true">
                     <use href="#icon-overflow-horizontal-24"></use>
                 </svg>
             </span>
@@ -86,7 +86,7 @@ export const middle = () => `
             <a href="http://www.ebay.com/sch/i.html?_nkw=guitars&_pgn=80" class="pagination__item">80</a>
         </li>
     </ol>
-    <a aria-label="Next Page - Results Pagination" class="icon-link pagination__next" href="http://www.ebay.com/sch/i.html?_nkw=guitars&_pgn=2">
+    <a aria-label="Next Page" class="icon-link pagination__next" href="http://www.ebay.com/sch/i.html?_nkw=guitars&_pgn=45">
         <svg class="icon icon--16" height="24" width="24" aria-hidden="true">
             <use href="#icon-arrow-right-16"></use>
         </svg>
@@ -95,9 +95,9 @@ export const middle = () => `
 `;
 
 export const end = () => `
-<nav class="pagination" aria-labelledby="pagination-heading" role="navigation">
+<nav class="pagination" aria-labelledby="pagination-overflow-heading-3" role="navigation">
     <span aria-live="polite" role="status">
-        <h2 class="clipped" id="pagination-heading">Results Pagination - Page 1</h2>
+        <h2 class="clipped" id="pagination-overflow-heading-3">Results Pagination - Page 1</h2>
     </span>
     <a aria-disabled="true" aria-label="Previous Page" class="icon-link pagination__previous" href="http://www.ebay.com/sch/i.html?_nkw=guitars">
         <svg class="icon icon--16" height="24" width="24" aria-hidden="true">
@@ -121,14 +121,14 @@ export const end = () => `
             <a href="http://www.ebay.com/sch/i.html?_nkw=guitars&_pgn=5" class="pagination__item">5</a>
         </li>
         <li>
-            <span class="pagination__item">
-                <svg class="icon icon--24" width="8" height="8" role="separator">
+            <span class="pagination__item" role="separator">
+                <svg class="icon icon--24" width="8" height="8" aria-hidden="true">
                     <use href="#icon-overflow-horizontal-24"></use>
                 </svg>
             </span>
         </li>
         <li>
-            <a href="http://www.ebay.com/sch/i.html?_nkw=guitars&_pgn=10" class="pagination__item">7</a>
+            <a href="http://www.ebay.com/sch/i.html?_nkw=guitars&_pgn=80" class="pagination__item">80</a>
         </li>
     </ol>
     <a aria-label="Next Page" class="icon-link pagination__next" href="http://www.ebay.com/sch/i.html?_nkw=guitars&_pgn=2">
@@ -140,9 +140,9 @@ export const end = () => `
 `;
 
 export const endMenuCollapsed = () => `
-<nav class="pagination" aria-labelledby="pagination-heading" role="navigation">
+<nav class="pagination" aria-labelledby="pagination-overflow-heading-4" role="navigation">
     <span aria-live="polite" role="status">
-        <h2 class="clipped" id="pagination-heading">Results Pagination - Page 1</h2>
+        <h2 class="clipped" id="pagination-overflow-heading-4">Results Pagination - Page 1</h2>
     </span>
     <a aria-disabled="true" aria-label="Previous Page" class="icon-link pagination__previous" href="http://www.ebay.com/sch/i.html?_nkw=guitars">
         <svg class="icon icon--16" height="24" width="24" aria-hidden="true">
@@ -169,7 +169,7 @@ export const endMenuCollapsed = () => `
             <span class="pagination__item">
                 <span class="menu-button">
                     <button class="icon-button icon-button--transparent" type="button" aria-label="Menu" aria-expanded="false" id="pagination-overflow-1-trigger" aria-controls="pagination-overflow-1-content">
-                        <svg class="icon icon--24" width="8" height="8" role="separator">
+                        <svg class="icon icon--24" width="8" height="8" aria-hidden="true">
                             <use href="#icon-overflow-horizontal-24"></use>
                         </svg>
                     </button>
@@ -183,17 +183,17 @@ export const endMenuCollapsed = () => `
                                 </li>
                                 <li>
                                     <a href="http://www.ebay.com" class="navigation-menu__item">
-                                        <span>7<span>
+                                        <span>7</span>
                                     </a>
                                 </li>
                                 <li>
                                     <a href="http://www.ebay.com" class="navigation-menu__item">
-                                        <span>8<span>
+                                        <span>8</span>
                                     </a>
                                 </li>
                                 <li>
                                     <a href="http://www.ebay.com" class="navigation-menu__item">
-                                        <span>9<span>
+                                        <span>9</span>
                                     </a>
                                 </li>
                             </ul>
@@ -203,7 +203,7 @@ export const endMenuCollapsed = () => `
             </span>
         </li>
         <li>
-            <a href="http://www.ebay.com/sch/i.html?_nkw=guitars&_pgn=10" class="pagination__item">7</a>
+            <a href="http://www.ebay.com/sch/i.html?_nkw=guitars&_pgn=80" class="pagination__item">80</a>
         </li>
     </ol>
     <a aria-label="Next Page" class="icon-link pagination__next" href="http://www.ebay.com/sch/i.html?_nkw=guitars&_pgn=2">
@@ -215,9 +215,9 @@ export const endMenuCollapsed = () => `
 `;
 
 export const endMenuExpanded = () => `
-<nav class="pagination" aria-labelledby="pagination-heading" role="navigation">
+<nav class="pagination" aria-labelledby="pagination-overflow-heading-5" role="navigation">
     <span aria-live="polite" role="status">
-        <h2 class="clipped" id="pagination-heading">Results Pagination - Page 1</h2>
+        <h2 class="clipped" id="pagination-overflow-heading-5">Results Pagination - Page 1</h2>
     </span>
     <a aria-disabled="true" aria-label="Previous Page" class="icon-link pagination__previous" href="http://www.ebay.com/sch/i.html?_nkw=guitars">
         <svg class="icon icon--16" height="24" width="24" aria-hidden="true">
@@ -244,7 +244,7 @@ export const endMenuExpanded = () => `
             <span class="pagination__item">
                 <span class="menu-button">
                     <button class="icon-button icon-button--transparent" type="button" aria-expanded="true" aria-label="Menu" id="pagination-overflow-2-trigger" aria-controls="pagination-overflow-2-content">
-                        <svg class="icon icon--24" width="8" height="8" role="separator">
+                        <svg class="icon icon--24" width="8" height="8" aria-hidden="true">
                             <use href="#icon-overflow-horizontal-24"></use>
                         </svg>
                     </button>
@@ -258,17 +258,17 @@ export const endMenuExpanded = () => `
                                 </li>
                                 <li>
                                     <a href="http://www.ebay.com" class="navigation-menu__item">
-                                        <span>7<span>
+                                        <span>7</span>
                                     </a>
                                 </li>
                                 <li>
                                     <a href="http://www.ebay.com" class="navigation-menu__item">
-                                        <span>8<span>
+                                        <span>8</span>
                                     </a>
                                 </li>
                                 <li>
                                     <a href="http://www.ebay.com" class="navigation-menu__item">
-                                        <span>9<span>
+                                        <span>9</span>
                                     </a>
                                 </li>
                             </ul>
@@ -278,7 +278,7 @@ export const endMenuExpanded = () => `
             </span>
         </li>
         <li>
-            <a href="http://www.ebay.com/sch/i.html?_nkw=guitars&_pgn=10" class="pagination__item">10</a>
+            <a href="http://www.ebay.com/sch/i.html?_nkw=guitars&_pgn=80" class="pagination__item">80</a>
         </li>
     </ol>
     <a aria-label="Next Page" class="icon-link pagination__next" href="http://www.ebay.com/sch/i.html?_nkw=guitars&_pgn=2">
@@ -290,11 +290,11 @@ export const endMenuExpanded = () => `
 `;
 
 export const textSpacing = () => `
-<nav class="pagination demo-a11y-text-spacing" aria-labelledby="pagination-heading-4" role="navigation">
+<nav class="pagination demo-a11y-text-spacing" aria-labelledby="pagination-overflow-heading-6" role="navigation">
     <span aria-live="polite" role="status">
-        <h2 class="clipped" id="pagination-heading-3">Results Pagination - Page 10</h2>
+        <h2 class="clipped" id="pagination-overflow-heading-6">Results Pagination - Page 44</h2>
     </span>
-    <a aria-disabled="true" aria-label="Previous Page - Results Pagination" class="icon-link pagination__previous" href="http://www.ebay.com/sch/i.html?_nkw=guitars">
+    <a aria-label="Previous Page" class="icon-link pagination__previous" href="http://www.ebay.com/sch/i.html?_nkw=guitars&_pgn=43">
         <svg class="icon icon--16" height="24" width="24" aria-hidden="true">
             <use href="#icon-arrow-left-16"></use>
         </svg>
@@ -304,8 +304,8 @@ export const textSpacing = () => `
             <a href="http://www.ebay.com/sch/i.html?_nkw=guitars&_pgn=1" class="pagination__item">1</a>
         </li>
         <li>
-            <span class="pagination__item">
-                <svg class="icon icon--24" width="8" height="8" role="separator">
+            <span class="pagination__item" role="separator">
+                <svg class="icon icon--24" width="8" height="8" aria-hidden="true">
                     <use href="#icon-overflow-horizontal-24"></use>
                 </svg>
             </span>
@@ -320,8 +320,8 @@ export const textSpacing = () => `
             <a href="http://www.ebay.com/sch/i.html?_nkw=guitars&_pgn=45" class="pagination__item">45</a>
         </li>
         <li>
-            <span class="pagination__item">
-                <svg class="icon icon--24" width="8" height="8" role="separator">
+            <span class="pagination__item" role="separator">
+                <svg class="icon icon--24" width="8" height="8" aria-hidden="true">
                     <use href="#icon-overflow-horizontal-24"></use>
                 </svg>
             </span>
@@ -330,7 +330,7 @@ export const textSpacing = () => `
             <a href="http://www.ebay.com/sch/i.html?_nkw=guitars&_pgn=80" class="pagination__item">80</a>
         </li>
     </ol>
-    <a aria-label="Next Page - Results Pagination" class="icon-link pagination__next" href="http://www.ebay.com/sch/i.html?_nkw=guitars&_pgn=2">
+    <a aria-label="Next Page" class="icon-link pagination__next" href="http://www.ebay.com/sch/i.html?_nkw=guitars&_pgn=45">
         <svg class="icon icon--16" height="24" width="24" aria-hidden="true">
             <use href="#icon-arrow-right-16"></use>
         </svg>

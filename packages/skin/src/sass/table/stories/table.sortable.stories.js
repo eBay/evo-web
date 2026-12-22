@@ -8,7 +8,7 @@ export const base = () => `
                 <th class="table-cell" aria-sort="descending">
                     <button type="button">
                         Seller
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-down-12"></use>
                         </svg>
                     </button>
@@ -16,7 +16,7 @@ export const base = () => `
                 <th class="table-cell">
                     <button type="button">
                         Item
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </button>
@@ -24,7 +24,7 @@ export const base = () => `
                 <th class="table-cell">
                     <button type="button">
                         Status
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </button>
@@ -32,7 +32,7 @@ export const base = () => `
                 <th class="table-cell table-cell--numeric">
                     <button type="button">
                         List Price
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </button>
@@ -40,7 +40,7 @@ export const base = () => `
                 <th class="table-cell table-cell--numeric">
                     <button type="button">
                         Quantity Available
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </button>
@@ -48,7 +48,7 @@ export const base = () => `
                 <th class="table-cell">
                     <button type="button">
                         Orders
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </button>
@@ -56,7 +56,7 @@ export const base = () => `
                 <th class="table-cell table-cell--numeric">
                     <button type="button">
                         Watchers
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </button>
@@ -64,23 +64,23 @@ export const base = () => `
                 <th class="table-cell table-cell--numeric">
                     <button type="button">
                         Protection
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </button>
                 </th>
-                <th class="table-cell" aria-sort="scending">
+                <th class="table-cell">
                     <button type="button">
                         Shipping
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
-                            <use href="#icon-sort-up-12"></use>
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
+                            <use href="#icon-sort-12"></use>
                         </svg>
                     </button>
                 </th>
                 <th class="table-cell">
                     <button type="button">
                         Delivery
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </button>
@@ -111,7 +111,7 @@ export const base = () => `
                 <td class="table-cell table-cell--numeric">$287.96</td>
                 <td class="table-cell table-cell--numeric">300</td>
                 <td class="table-cell">
-                    <div class="table__multiline">
+                    <div class="table-cell__multiline">
                         <div class="table-cell__data">
                             <a href="https://ebay.com">00-10542-89507</a>
                         </div>
@@ -268,7 +268,7 @@ export const compact = () => `
                 <th class="table-cell" aria-sort="descending">
                     <button type="button">
                         Seller
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-down-12"></use>
                         </svg>
                     </button>
@@ -276,7 +276,7 @@ export const compact = () => `
                 <th class="table-cell">
                     <button type="button">
                         Item
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </button>
@@ -284,7 +284,7 @@ export const compact = () => `
                 <th class="table-cell">
                     <button type="button">
                         Status
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </button>
@@ -292,7 +292,7 @@ export const compact = () => `
                 <th class="table-cell table-cell--numeric">
                     <button type="button">
                         List Price
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </button>
@@ -300,7 +300,7 @@ export const compact = () => `
                 <th class="table-cell table-cell--numeric">
                     <button type="button">
                         Quantity Available
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </button>
@@ -308,7 +308,7 @@ export const compact = () => `
                 <th class="table-cell">
                     <button type="button">
                         Orders
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </button>
@@ -316,7 +316,7 @@ export const compact = () => `
                 <th class="table-cell table-cell--numeric">
                     <button type="button">
                         Watchers
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </button>
@@ -324,7 +324,7 @@ export const compact = () => `
                 <th class="table-cell table-cell--numeric">
                     <button type="button">
                         Protection
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </button>
@@ -332,15 +332,15 @@ export const compact = () => `
                 <th class="table-cell">
                     <button type="button">
                         Shipping
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
-                            <use href="#icon-sort-up-12"></use>
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
+                            <use href="#icon-sort-12"></use>
                         </svg>
                     </button>
                 </th>
                 <th class="table-cell">
                     <button type="button">
                         Delivery
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </button>
@@ -371,7 +371,7 @@ export const compact = () => `
                 <td class="table-cell table-cell--numeric">$287.96</td>
                 <td class="table-cell table-cell--numeric">300</td>
                 <td class="table-cell">
-                    <div class="table__multiline">
+                    <div class="table-cell__multiline">
                         <div class="table-cell__data">
                             <a href="https://ebay.com">00-10542-89507</a>
                         </div>
@@ -528,7 +528,7 @@ export const relaxed = () => `
                 <th class="table-cell" aria-sort="descending">
                     <button type="button">
                         Seller
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-down-12"></use>
                         </svg>
                     </button>
@@ -536,7 +536,7 @@ export const relaxed = () => `
                 <th class="table-cell">
                     <button type="button">
                         Item
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </button>
@@ -544,7 +544,7 @@ export const relaxed = () => `
                 <th class="table-cell">
                     <button type="button">
                         Status
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </button>
@@ -552,7 +552,7 @@ export const relaxed = () => `
                 <th class="table-cell table-cell--numeric">
                     <button type="button">
                         List Price
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </button>
@@ -560,7 +560,7 @@ export const relaxed = () => `
                 <th class="table-cell table-cell--numeric">
                     <button type="button">
                         Quantity Available
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </button>
@@ -568,7 +568,7 @@ export const relaxed = () => `
                 <th class="table-cell">
                     <button type="button">
                         Orders
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </button>
@@ -576,7 +576,7 @@ export const relaxed = () => `
                 <th class="table-cell table-cell--numeric">
                     <button type="button">
                         Watchers
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </button>
@@ -584,7 +584,7 @@ export const relaxed = () => `
                 <th class="table-cell table-cell--numeric">
                     <button type="button">
                         Protection
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </button>
@@ -592,15 +592,15 @@ export const relaxed = () => `
                 <th class="table-cell">
                     <button type="button">
                         Shipping
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
-                            <use href="#icon-sort-up-12"></use>
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
+                            <use href="#icon-sort-12"></use>
                         </svg>
                     </button>
                 </th>
                 <th class="table-cell">
                     <button type="button">
                         Delivery
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </button>
@@ -631,7 +631,7 @@ export const relaxed = () => `
                 <td class="table-cell table-cell--numeric">$287.96</td>
                 <td class="table-cell table-cell--numeric">300</td>
                 <td class="table-cell">
-                    <div class="table__multiline">
+                    <div class="table-cell__multiline">
                         <div class="table-cell__data">
                             <a href="https://ebay.com">00-10542-89507</a>
                         </div>
@@ -785,10 +785,10 @@ export const anchors = () => `
     <table>
         <thead>
             <tr>
-                <th class="table-cell">
+                <th class="table-cell" aria-sort="descending">
                     <a href="https://ebay.com">
                         Seller
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-down-12"></use>
                         </svg>
                     </a>
@@ -796,7 +796,7 @@ export const anchors = () => `
                 <th class="table-cell">
                     <a href="https://ebay.com">
                         Item
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </a>
@@ -804,7 +804,7 @@ export const anchors = () => `
                 <th class="table-cell">
                     <a href="https://ebay.com">
                         Status
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </a>
@@ -812,7 +812,7 @@ export const anchors = () => `
                 <th class="table-cell table-cell--numeric">
                     <a href="https://ebay.com">
                         List Price
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </a>
@@ -820,7 +820,7 @@ export const anchors = () => `
                 <th class="table-cell table-cell--numeric">
                     <a href="https://ebay.com">
                         Quantity Available
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </a>
@@ -828,7 +828,7 @@ export const anchors = () => `
                 <th class="table-cell">
                     <a href="https://ebay.com">
                         Orders
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </a>
@@ -836,7 +836,7 @@ export const anchors = () => `
                 <th class="table-cell table-cell--numeric">
                     <a href="https://ebay.com">
                         Watchers
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </a>
@@ -844,7 +844,7 @@ export const anchors = () => `
                 <th class="table-cell table-cell--numeric">
                     <a href="https://ebay.com">
                         Protection
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </a>
@@ -852,15 +852,15 @@ export const anchors = () => `
                 <th class="table-cell">
                     <a href="https://ebay.com">
                         Shipping
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
-                            <use href="#icon-sort-up-12"></use>
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
+                            <use href="#icon-sort-12"></use>
                         </svg>
                     </a>
                 </th>
                 <th class="table-cell">
                     <a href="https://ebay.com">
                         Delivery
-                        <svg aria-hidden="true" class="icon icon--12" height="28" width="28">
+                        <svg aria-hidden="true" class="icon icon--12" height="12" width="12">
                             <use href="#icon-sort-12"></use>
                         </svg>
                     </a>
@@ -891,7 +891,7 @@ export const anchors = () => `
                 <td class="table-cell table-cell--numeric">$287.96</td>
                 <td class="table-cell table-cell--numeric">300</td>
                 <td class="table-cell">
-                    <div class="table__multiline">
+                    <div class="table-cell__multiline">
                         <div class="table-cell__data">
                             <a href="https://ebay.com">00-10542-89507</a>
                         </div>

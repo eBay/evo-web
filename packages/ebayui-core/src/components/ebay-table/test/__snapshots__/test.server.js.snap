@@ -1772,6 +1772,7 @@ exports[`ebay-table > renders TableWithActions 1`] = `
               [33mclass[39m=[32m"select select--borderless"[39m
             [36m>[39m
               [36m<select[39m
+                [33maria-label[39m=[32m"Condition"[39m
                 [33mid[39m=[32m"s0-0-17[2[0]]-1[0]-select"[39m
               [36m>[39m
                 [36m<option[39m
@@ -1858,8 +1859,7 @@ exports[`ebay-table > renders TableWithActions 1`] = `
                 [33mtype[39m=[32m"button"[39m
               [36m>[39m
                 [36m<svg[39m
-                  [33maria-hidden[39m=[32m"true"[39m
-                ..."
+              ..."
 `;
 
 exports[`ebay-table > renders with anchors loading 1`] = `

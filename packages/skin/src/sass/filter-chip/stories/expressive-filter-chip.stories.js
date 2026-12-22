@@ -44,7 +44,7 @@ export const anchorSelected = () => `
             alt=""
         >
     </span>
-    <span class="filter-chip__text">Football <span class="clipped">- Selected</span></span>
+    <span class="filter-chip__text">Football <span class="clipped">- Filter Applied</span></span>
 </a>
 `;
 

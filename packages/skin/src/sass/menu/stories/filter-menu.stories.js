@@ -195,7 +195,7 @@ export const unselectedRadio = () => `
 export const selectedRadio = () => `
 <span class="menu menu--filter">
     <div class="menu__items" role="menu">
-        <div class="menu__item" role="menuitemradio" aria-checked="false" tabindex="0">
+        <div class="menu__item" role="menuitemradio" data-makeup-group="sort" aria-checked="false" tabindex="0">
             <svg
                 aria-hidden="true"
                 class="icon icon--18 icon--unchecked"
@@ -214,7 +214,7 @@ export const selectedRadio = () => `
             </svg>
             <span>Item 1</span>
         </div>
-        <div class="menu__item" role="menuitemradio" aria-checked="true">
+        <div class="menu__item" role="menuitemradio" data-makeup-group="sort" aria-checked="true">
             <svg
                 aria-hidden="true"
                 class="icon icon--18 icon--unchecked"
@@ -233,7 +233,7 @@ export const selectedRadio = () => `
             </svg>
             <span>Item 2</span>
         </div>
-        <div class="menu__item" role="menuitemradio" aria-checked="false">
+        <div class="menu__item" role="menuitemradio" data-makeup-group="sort" aria-checked="false">
             <svg
                 aria-hidden="true"
                 class="icon icon--18 icon--unchecked"
