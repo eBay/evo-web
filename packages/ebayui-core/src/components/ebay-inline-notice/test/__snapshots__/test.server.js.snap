@@ -32,13 +32,13 @@ exports[`inline-notice > passes through additional html attributes 1`] = `
       />
     </svg>
   </span>
-  <span
+  <div
     class="inline-notice__main"
   >
     <!--F#14-->
     Content
     <!--F/-->
-  </span>
+  </div>
 </div>
 `;
 
@@ -74,13 +74,13 @@ exports[`inline-notice > passes through additional html attributes 2`] = `
       />
     </svg>
   </span>
-  <span
+  <div
     class="inline-notice__main"
   >
     <!--F#14-->
     Content
     <!--F/-->
-  </span>
+  </div>
 </div>
 `;
 
@@ -114,13 +114,13 @@ exports[`inline-notice > renders with custom status type 1`] = `
       />
     </svg>
   </span>
-  <span
+  <div
     class="inline-notice__main"
   >
     <!--F#14-->
     Content
     <!--F/-->
-  </span>
+  </div>
 </div>
 `;
 
@@ -179,24 +179,24 @@ exports[`inline-notice > renders with defaults 2`] = `
       />
     </svg>
   </span>
-  <span
+  <div
     class="inline-notice__main"
   >
     <!--F#14-->
     Content
     <!--F/-->
-  </span>
+  </div>
 </div>
 `;
 
 exports[`inline-notice > renders with defaults 3`] = `
-<span
+<div
   class="inline-notice__main"
 >
   <!--F#14-->
   Content
   <!--F/-->
-</span>
+</div>
 `;
 
 exports[`inline-notice > renders with warning status type 1`] = `
@@ -227,12 +227,12 @@ exports[`inline-notice > renders with warning status type 1`] = `
       />
     </svg>
   </span>
-  <span
+  <div
     class="inline-notice__main"
   >
     <!--F#14-->
     Content
     <!--F/-->
-  </span>
+  </div>
 </div>
 `;
