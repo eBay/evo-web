@@ -152,7 +152,7 @@ export function EvoIcon({
       {a11yText && !withAriaLabel && <title id={a11yTextId}>{a11yText}</title>}
       <use xlinkHref={`#${__symbolId ?? `icon-${kebabName}`}`} />
 
-      {!hideDefsElement && inlineSvg ? (
+      {!hideDefsElement && __symbol ? (
         <defs
           ref={defRef}
           dangerouslySetInnerHTML={{ __html: inlineSvg }}
