@@ -1,0 +1,13 @@
+import type { Input as FieldsetInput } from "../index.marko";
+export interface Input extends FieldsetInput {}
+
+<evo-fieldset ...input>
+  <@legend>Account type</@legend>
+  <@description>You can change this later.</@description>
+  <for|option| of=["Personal", "Business"]>
+    <evo-field|{ control }| layout="block">
+      <evo-radio ...control name="account" value=option.toLowerCase()/>
+      <@label position="end">${option} account</@label>
+    </evo-field>
+  </for>
+</evo-fieldset>

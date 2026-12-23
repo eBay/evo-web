@@ -1,0 +1,10 @@
+import type { Input as FieldInput } from "../index.marko";
+export interface Input extends FieldInput {}
+
+<evo-field|{ control, invalid }| layout="block" ...input>
+  <@label>Email address</@label>
+  <@description a11yErrorText="Error">
+    Enter a valid email address.
+  </@description>
+  <evo-input ...control invalid=invalid type="email" value="buyer@"/>
+</evo-field>
