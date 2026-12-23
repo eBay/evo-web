@@ -16,14 +16,28 @@
 
     &:disabled,
     &[aria-disabled="true"] {
+        @include disabled;
+    }
+
+    /* progressive enhancement for items wrapping a disabled native control */
+    /* kept separate so browsers without :has support still apply the rule above */
+    &:has(:disabled) {
+        @include disabled;
+
+        &::after {
+            content: none;
+        }
+    }
+}
+
+@mixin disabled() {
+    color: var(--color-foreground-disabled);
+
+    span > svg {
         color: var(--color-foreground-disabled);
+    }
 
-        span > svg {
-            color: var(--color-foreground-disabled);
-        }
-
-        &:hover {
-            background-color: inherit;
-        }
+    &:hover {
+        background-color: inherit;
     }
 }

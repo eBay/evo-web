@@ -93,6 +93,485 @@ exports[`<EbayFilterMenu /> rendering > renders Default story correctly 1`] = `
 </div>
 `;
 
+exports[`<EbayFilterMenu /> rendering > renders WithDisabledItem story as a checkbox form correctly 1`] = `
+<div>
+  <span
+    class="filter-menu-form"
+  >
+    <form>
+      <div
+        class="filter-menu-form__items"
+        id="abc123"
+      >
+        <label
+          class="filter-menu-form__item"
+          for="checkbox-abc123"
+        >
+          <span
+            class="checkbox"
+            style="align-items: center;"
+          >
+            <input
+              class="checkbox__control"
+              id="checkbox-abc123"
+              name="abc123"
+              type="checkbox"
+              value="item 1"
+            />
+            <span
+              class="checkbox__icon"
+              hidden=""
+            >
+              <svg
+                aria-hidden="true"
+                class="checkbox__checked icon icon--18"
+                focusable="false"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <use
+                  xlink:href="#icon-checkbox-checked-18"
+                />
+              </svg>
+              <svg
+                aria-hidden="true"
+                class="checkbox__unchecked icon icon--18"
+                focusable="false"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <use
+                  xlink:href="#icon-checkbox-unchecked-18"
+                />
+              </svg>
+            </span>
+          </span>
+          <span
+            class="filter-menu-form__text"
+          >
+            item 1
+          </span>
+        </label>
+        <label
+          class="filter-menu-form__item"
+          for="checkbox-abc123"
+        >
+          <span
+            class="checkbox"
+            style="align-items: center;"
+          >
+            <input
+              class="checkbox__control"
+              id="checkbox-abc123"
+              name="abc123"
+              type="checkbox"
+              value="item 2"
+            />
+            <span
+              class="checkbox__icon"
+              hidden=""
+            >
+              <svg
+                aria-hidden="true"
+                class="checkbox__checked icon icon--18"
+                focusable="false"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <use
+                  xlink:href="#icon-checkbox-checked-18"
+                />
+              </svg>
+              <svg
+                aria-hidden="true"
+                class="checkbox__unchecked icon icon--18"
+                focusable="false"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <use
+                  xlink:href="#icon-checkbox-unchecked-18"
+                />
+              </svg>
+            </span>
+          </span>
+          <span
+            class="filter-menu-form__text"
+          >
+            item 2
+          </span>
+        </label>
+        <label
+          class="filter-menu-form__item"
+          for="checkbox-abc123"
+        >
+          <span
+            class="checkbox"
+            style="align-items: center;"
+          >
+            <input
+              class="checkbox__control"
+              disabled=""
+              id="checkbox-abc123"
+              name="abc123"
+              type="checkbox"
+              value="item 3"
+            />
+            <span
+              class="checkbox__icon"
+              hidden=""
+            >
+              <svg
+                aria-hidden="true"
+                class="checkbox__checked icon icon--18"
+                focusable="false"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <use
+                  xlink:href="#icon-checkbox-checked-18"
+                />
+              </svg>
+              <svg
+                aria-hidden="true"
+                class="checkbox__unchecked icon icon--18"
+                focusable="false"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <use
+                  xlink:href="#icon-checkbox-unchecked-18"
+                />
+              </svg>
+            </span>
+          </span>
+          <span
+            class="filter-menu-form__text"
+          >
+            item 3
+          </span>
+        </label>
+      </div>
+    </form>
+  </span>
+</div>
+`;
+
+exports[`<EbayFilterMenu /> rendering > renders WithDisabledItem story as a radio form correctly 1`] = `
+<div>
+  <span
+    class="filter-menu-form"
+  >
+    <form>
+      <div
+        class="filter-menu-form__items"
+        id="abc123"
+      >
+        <label
+          class="filter-menu-form__item"
+          for="radio-abc123"
+        >
+          <span
+            class="radio"
+            style="align-items: center;"
+          >
+            <input
+              class="radio__control"
+              id="radio-abc123"
+              name="abc123"
+              type="radio"
+              value="item 1"
+            />
+            <span
+              class="radio__icon"
+              hidden=""
+            >
+              <svg
+                aria-hidden="true"
+                class="radio__checked icon icon--18"
+                focusable="false"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <use
+                  xlink:href="#icon-radio-checked-18"
+                />
+              </svg>
+              <svg
+                aria-hidden="true"
+                class="radio__unchecked icon icon--18"
+                focusable="false"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <use
+                  xlink:href="#icon-radio-unchecked-18"
+                />
+              </svg>
+            </span>
+          </span>
+          <span
+            class="filter-menu-form__text"
+          >
+            item 1
+          </span>
+        </label>
+        <label
+          class="filter-menu-form__item"
+          for="radio-abc123"
+        >
+          <span
+            class="radio"
+            style="align-items: center;"
+          >
+            <input
+              class="radio__control"
+              id="radio-abc123"
+              name="abc123"
+              type="radio"
+              value="item 2"
+            />
+            <span
+              class="radio__icon"
+              hidden=""
+            >
+              <svg
+                aria-hidden="true"
+                class="radio__checked icon icon--18"
+                focusable="false"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <use
+                  xlink:href="#icon-radio-checked-18"
+                />
+              </svg>
+              <svg
+                aria-hidden="true"
+                class="radio__unchecked icon icon--18"
+                focusable="false"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <use
+                  xlink:href="#icon-radio-unchecked-18"
+                />
+              </svg>
+            </span>
+          </span>
+          <span
+            class="filter-menu-form__text"
+          >
+            item 2
+          </span>
+        </label>
+        <label
+          class="filter-menu-form__item"
+          for="radio-abc123"
+        >
+          <span
+            class="radio"
+            style="align-items: center;"
+          >
+            <input
+              class="radio__control"
+              disabled=""
+              id="radio-abc123"
+              name="abc123"
+              type="radio"
+              value="item 3"
+            />
+            <span
+              class="radio__icon"
+              hidden=""
+            >
+              <svg
+                aria-hidden="true"
+                class="radio__checked icon icon--18"
+                focusable="false"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <use
+                  xlink:href="#icon-radio-checked-18"
+                />
+              </svg>
+              <svg
+                aria-hidden="true"
+                class="radio__unchecked icon icon--18"
+                focusable="false"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <use
+                  xlink:href="#icon-radio-unchecked-18"
+                />
+              </svg>
+            </span>
+          </span>
+          <span
+            class="filter-menu-form__text"
+          >
+            item 3
+          </span>
+        </label>
+      </div>
+    </form>
+  </span>
+</div>
+`;
+
+exports[`<EbayFilterMenu /> rendering > renders WithFooterButton story as a form correctly 1`] = `
+<div>
+  <span
+    class="filter-menu-form"
+  >
+    <form>
+      <div
+        class="filter-menu-form__items"
+        id="abc123"
+      >
+        <label
+          class="filter-menu-form__item"
+          for="checkbox-abc123"
+        >
+          <span
+            class="checkbox"
+            style="align-items: center;"
+          >
+            <input
+              class="checkbox__control"
+              id="checkbox-abc123"
+              name="abc123"
+              type="checkbox"
+              value="item 1"
+            />
+            <span
+              class="checkbox__icon"
+              hidden=""
+            >
+              <svg
+                aria-hidden="true"
+                class="checkbox__checked icon icon--18"
+                focusable="false"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <use
+                  xlink:href="#icon-checkbox-checked-18"
+                />
+              </svg>
+              <svg
+                aria-hidden="true"
+                class="checkbox__unchecked icon icon--18"
+                focusable="false"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <use
+                  xlink:href="#icon-checkbox-unchecked-18"
+                />
+              </svg>
+            </span>
+          </span>
+          <span
+            class="filter-menu-form__text"
+          >
+            item 1
+          </span>
+        </label>
+        <label
+          class="filter-menu-form__item"
+          for="checkbox-abc123"
+        >
+          <span
+            class="checkbox"
+            style="align-items: center;"
+          >
+            <input
+              class="checkbox__control"
+              id="checkbox-abc123"
+              name="abc123"
+              type="checkbox"
+              value="item 2"
+            />
+            <span
+              class="checkbox__icon"
+              hidden=""
+            >
+              <svg
+                aria-hidden="true"
+                class="checkbox__checked icon icon--18"
+                focusable="false"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <use
+                  xlink:href="#icon-checkbox-checked-18"
+                />
+              </svg>
+              <svg
+                aria-hidden="true"
+                class="checkbox__unchecked icon icon--18"
+                focusable="false"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <use
+                  xlink:href="#icon-checkbox-unchecked-18"
+                />
+              </svg>
+            </span>
+          </span>
+          <span
+            class="filter-menu-form__text"
+          >
+            item 2
+          </span>
+        </label>
+        <label
+          class="filter-menu-form__item"
+          for="checkbox-abc123"
+        >
+          <span
+            class="checkbox"
+            style="align-items: center;"
+          >
+            <input
+              class="checkbox__control"
+              id="checkbox-abc123"
+              name="abc123"
+              type="checkbox"
+              value="item 3"
+            />
+            <span
+              class="checkbox__icon"
+              hidden=""
+            >
+              <svg
+                aria-hidden="true"
+                class="checkbox__checked icon icon--18"
+                focusable="false"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <use
+                  xlink:href="#icon-checkbox-checked-18"
+                />
+              </svg>
+              <svg
+                aria-hidden="true"
+                class="checkbox__unchecked icon icon--18"
+                focusable="false"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <use
+                  xlink:href="#icon-checkbox-unchecked-18"
+                />
+              </svg>
+            </span>
+          </span>
+          <span
+            class="filter-menu-form__text"
+          >
+            item 3
+          </span>
+        </label>
+      </div>
+      <button
+        class="filter-menu-form__footer"
+        type="submit"
+      >
+        Apply
+      </button>
+    </form>
+  </span>
+</div>
+`;
+
 exports[`<EbayFilterMenu /> rendering > renders WithFooterButton story correctly 1`] = `
 <div>
   <span

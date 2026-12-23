@@ -8,7 +8,6 @@ import { createRenderBody } from "../../../common/test-utils/shared";
 const { Standard } = composeStories(stories);
 
 const htmlSnap = snapshotHTML(__dirname);
-const items = [...Standard.args.item];
 
 describe("filter-menu", () => {
     it("renders basic version", async () => {
@@ -24,13 +23,19 @@ describe("filter-menu", () => {
     });
 
     it(`renders checked item`, async () => {
-        items[1] = Object.assign({ checked: true }, items[1]);
-        await htmlSnap(Standard);
+        await htmlSnap(Standard, {
+            item: Standard.args.item.map((item, i) =>
+                i === 1 ? { ...item, checked: true } : item,
+            ),
+        });
     });
 
     it(`renders disabled item`, async () => {
-        items[1] = Object.assign({ disabled: true }, items[1]);
-        await htmlSnap(Standard);
+        await htmlSnap(Standard, {
+            item: Standard.args.item.map((item, i) =>
+                i === 1 ? { ...item, disabled: true } : item,
+            ),
+        });
     });
 
     it(`renders with footer text`, async () => {
@@ -50,6 +55,19 @@ describe("filter-menu", () => {
                 renderBody: createRenderBody("test text"),
                 a11yFooterText: "a11y text",
             },
+        });
+    });
+
+    describe.each(["checkbox", "radio"])("%s form variant", (type) => {
+        it("renders with a disabled item and footer", async () => {
+            await htmlSnap(Standard, {
+                variant: "form",
+                type,
+                footerText: "Apply",
+                item: Standard.args.item.map((item, i) =>
+                    i === 2 ? { ...item, disabled: true } : item,
+                ),
+            });
         });
     });
 

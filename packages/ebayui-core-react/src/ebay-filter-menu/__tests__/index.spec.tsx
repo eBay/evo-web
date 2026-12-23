@@ -176,7 +176,7 @@ describe("EbayFilterMenu Component", () => {
                 <EbayFilterMenuFooterButton>Submit</EbayFilterMenuFooterButton>
             </EbayFilterMenu>,
         );
-        const menuItems = screen.getAllByRole("menuitemcheckbox");
+        const menuItems = screen.getAllByRole("checkbox");
         await userEvent.click(menuItems[0]); // Select the first item
         const footerButton = screen.getByText("Submit");
         await userEvent.click(footerButton);
@@ -197,13 +197,33 @@ describe("EbayFilterMenu Component", () => {
                 <EbayFilterMenuFooterButton>Submit</EbayFilterMenuFooterButton>
             </EbayFilterMenu>,
         );
-        const menuItems = screen.getAllByRole("menuitemradio");
+        const menuItems = screen.getAllByRole("radio");
         await userEvent.click(menuItems[0]); // Select the first item
         const footerButton = screen.getByText("Submit");
         await userEvent.click(footerButton);
         expect(handleFormSubmit).toHaveBeenCalledWith(eventOfType("submit"), {
             checked: ["item1"],
             checkedIndex: [0],
+        });
+    });
+
+    it("should submit the form without toggling the item when Enter is pressed on a control", async () => {
+        const handleFormSubmit = vi.fn((event) => {
+            event.preventDefault();
+        });
+        const handleChange = vi.fn();
+        render(
+            <EbayFilterMenu onFormSubmit={handleFormSubmit} onChange={handleChange} variant="form">
+                <EbayFilterMenuItem value="item1">Item 1</EbayFilterMenuItem>
+                <EbayFilterMenuFooterButton>Submit</EbayFilterMenuFooterButton>
+            </EbayFilterMenu>,
+        );
+        screen.getByRole("checkbox").focus();
+        await userEvent.keyboard("{Enter}");
+        expect(handleChange).not.toHaveBeenCalled();
+        expect(handleFormSubmit).toHaveBeenCalledWith(eventOfType("submit"), {
+            checked: [],
+            checkedIndex: [],
         });
     });
 
@@ -217,5 +237,70 @@ describe("EbayFilterMenu Component", () => {
         const footerButton = screen.getByRole("button");
         await userEvent.click(footerButton);
         expect(handleFooterClick).toHaveBeenCalled();
+    });
+});
+
+describe.each(["radio", "checkbox"] as const)("%s form semantics", (type) => {
+    it("exposes labelled native controls and their states without menu roles", () => {
+        render(
+            <EbayFilterMenu variant="form" type={type}>
+                <EbayFilterMenuItem value="selected" checked>
+                    Selected
+                </EbayFilterMenuItem>
+                <EbayFilterMenuItem value="disabled" disabled>
+                    Disabled
+                </EbayFilterMenuItem>
+            </EbayFilterMenu>,
+        );
+        expect(screen.getByRole(type, { name: "Selected" })).toBeChecked();
+        expect(screen.getByRole(type, { name: "Disabled" })).toBeDisabled();
+        expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+        expect(screen.queryByRole(`menuitem${type}`)).not.toBeInTheDocument();
+        for (const control of screen.getAllByRole(type)) {
+            const label = control.closest("label");
+            expect(label).not.toHaveAttribute("role");
+            expect(label).not.toHaveAttribute("aria-checked");
+            expect(label).not.toHaveAttribute("aria-disabled");
+        }
+    });
+});
+
+describe("native form submission", () => {
+    it.each(["radio", "checkbox"] as const)("submits selected %s values under the item name", async (type) => {
+        render(
+            <EbayFilterMenu variant="form" type={type} formName="filters">
+                <EbayFilterMenuItem name="filter" value="one" checked>
+                    One
+                </EbayFilterMenuItem>
+                <EbayFilterMenuItem name="filter" value="two">
+                    Two
+                </EbayFilterMenuItem>
+                <EbayFilterMenuItem name="filter" value="disabled" checked={type === "checkbox"} disabled>
+                    Disabled
+                </EbayFilterMenuItem>
+            </EbayFilterMenu>,
+        );
+        const control = screen.getByLabelText("Two") as HTMLInputElement;
+        const form = control.form!;
+        expect(form.name).toBe("filters");
+        expect(new FormData(form).getAll("filter")).toEqual(["one"]);
+        await userEvent.click(control);
+        expect(new FormData(form).getAll("filter")).toEqual(type === "radio" ? ["two"] : ["one", "two"]);
+        for (const input of form.querySelectorAll("input")) {
+            expect(input.name).toBe("filter");
+        }
+    });
+
+    it("generates a shared name when omitted", () => {
+        render(
+            <EbayFilterMenu variant="form" type="radio">
+                <EbayFilterMenuItem value="one">One</EbayFilterMenuItem>
+                <EbayFilterMenuItem value="two">Two</EbayFilterMenuItem>
+            </EbayFilterMenu>,
+        );
+        const first = screen.getByLabelText("One") as HTMLInputElement;
+        const second = screen.getByLabelText("Two") as HTMLInputElement;
+        expect(first.name).toBeTruthy();
+        expect(second.name).toBe(first.name);
     });
 });

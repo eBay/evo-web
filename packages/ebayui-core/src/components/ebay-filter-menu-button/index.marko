@@ -40,7 +40,7 @@ $ const hasSelected = selected ?? !!checkedValues.length;
         ]
         disabled=disabled
         aria-expanded:no-update="false"
-        aria-haspopup="true"
+        aria-haspopup=variant !== "form" && "true"
         aria-label=a11yText
     >
         <span class="filter-menu-button__button-cell">

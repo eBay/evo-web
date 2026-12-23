@@ -142,6 +142,22 @@ span.filter-menu__item[role^="menuitem"] {
 .filter-menu__item[role^="menuitem"][aria-disabled="true"]:hover {
     background-color: inherit;
 }
+.filter-menu-form__item:has(:disabled),
+.filter-menu__item[role^="menuitem"]:has(:disabled) {
+    color: var(--color-foreground-disabled);
+}
+.filter-menu-form__item:has(:disabled) span > svg,
+.filter-menu__item[role^="menuitem"]:has(:disabled) span > svg {
+    color: var(--color-foreground-disabled);
+}
+.filter-menu-form__item:has(:disabled):hover,
+.filter-menu__item[role^="menuitem"]:has(:disabled):hover {
+    background-color: inherit;
+}
+.filter-menu-form__item:has(:disabled):after,
+.filter-menu__item[role^="menuitem"]:has(:disabled):after {
+    content: none;
+}
 .filter-menu-form__item:last-child,
 .filter-menu__item[role^="menuitem"]:last-child {
     margin-bottom: 8px;
@@ -258,6 +274,22 @@ button.filter-menu-form__footer[type="submit"][aria-disabled="true"]:hover,
 button.filter-menu__footer:disabled:hover,
 button.filter-menu__footer[aria-disabled="true"]:hover {
     background-color: inherit;
+}
+button.filter-menu-form__footer[type="submit"]:has(:disabled),
+button.filter-menu__footer:has(:disabled) {
+    color: var(--color-foreground-disabled);
+}
+button.filter-menu-form__footer[type="submit"]:has(:disabled) span > svg,
+button.filter-menu__footer:has(:disabled) span > svg {
+    color: var(--color-foreground-disabled);
+}
+button.filter-menu-form__footer[type="submit"]:has(:disabled):hover,
+button.filter-menu__footer:has(:disabled):hover {
+    background-color: inherit;
+}
+button.filter-menu-form__footer[type="submit"]:has(:disabled):after,
+button.filter-menu__footer:has(:disabled):after {
+    content: none;
 }
 
 .filter-menu-form__text,

@@ -22,6 +22,10 @@ describe("given the filter menu is in the default state", () => {
         filterButton = component.getAllByRole("button")[0];
     });
 
+    it("declares a menu popup in menu mode", () => {
+        expect(filterButton).toHaveAttribute("aria-haspopup", "true");
+    });
+
     describe("when the button is clicked once", () => {
         beforeEach(async () => {
             await fireEvent.click(filterButton);
@@ -376,5 +380,66 @@ describe("given the menu item is disabled", () => {
             const selectEvents = component.emitted("change");
             expect(selectEvents).to.length(0);
         });
+    });
+});
+
+describe.each(["radio", "checkbox"])("%s form disclosure", (type) => {
+    it("retains expanded state without declaring a menu popup", async () => {
+        component = await render(Default, { variant: "form", type });
+        const trigger = component.getAllByRole("button")[0];
+        expect(trigger).not.toHaveAttribute("aria-haspopup");
+        expect(trigger).toHaveAttribute("aria-expanded", "false");
+        await fireEvent.click(trigger);
+        expect(trigger).toHaveAttribute("aria-expanded", "true");
+        expect(component.getAllByRole(type).length).toBeGreaterThan(0);
+        expect(component.queryByRole("menu")).toBeNull();
+        await fireEvent.click(trigger);
+        expect(trigger).toHaveAttribute("aria-expanded", "false");
+    });
+});
+
+describe.each(["radio", "checkbox"])("%s native form submission", (type) => {
+    it("submits selected values under the shared name and excludes disabled items", async () => {
+        component = await render(Default, {
+            variant: "form",
+            type,
+            formName: "filters",
+            item: addRenderBodies([
+                {
+                    name: "filter",
+                    value: "one",
+                    renderBody: "One",
+                    checked: true,
+                },
+                { name: "filter", value: "two", renderBody: "Two" },
+                {
+                    name: "filter",
+                    value: "disabled",
+                    renderBody: "Disabled",
+                    checked: type === "checkbox",
+                    disabled: true,
+                },
+            ]),
+        });
+        await fireEvent.click(component.getAllByRole("button")[0]);
+        const control = component.getByRole(type, { name: "Two" });
+        const form = control.form;
+        expect(form.name).toBe("filters");
+        expect(new FormData(form).getAll("filter")).toEqual(["one"]);
+        await fireEvent.click(component.getByText("Two"));
+        expect(new FormData(form).getAll("filter")).toEqual(
+            type === "radio" ? ["two"] : ["one", "two"],
+        );
+        for (const input of form.querySelectorAll("input")) {
+            expect(input.name).toBe("filter");
+        }
+    });
+
+    it("generates a shared name when omitted", async () => {
+        component = await render(Default, { variant: "form", type });
+        await fireEvent.click(component.getAllByRole("button")[0]);
+        const controls = component.getAllByRole(type);
+        expect(controls[0].name).toBeTruthy();
+        expect(new Set(controls.map((control) => control.name)).size).toBe(1);
     });
 });

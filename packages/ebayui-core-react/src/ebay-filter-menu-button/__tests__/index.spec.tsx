@@ -213,3 +213,70 @@ describe("EbayFilterMenuButton", () => {
         expect(screen.queryByText("Filter Applied")).not.toBeInTheDocument();
     });
 });
+
+describe.each(["radio", "checkbox"] as const)("%s form disclosure", (type) => {
+    it("retains expanded state without declaring a menu popup", async () => {
+        render(
+            <EbayFilterMenuButton text="Menu" variant="form" type={type}>
+                <EbayFilterMenuItem value="a">Option 1</EbayFilterMenuItem>
+            </EbayFilterMenuButton>,
+        );
+        const trigger = screen.getByText("Menu").closest("button");
+        expect(trigger).not.toHaveAttribute("aria-haspopup");
+        expect(trigger).toHaveAttribute("aria-expanded", "false");
+        await userEvent.click(trigger!);
+        expect(trigger).toHaveAttribute("aria-expanded", "true");
+        expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+        await userEvent.click(trigger!);
+        expect(trigger).toHaveAttribute("aria-expanded", "false");
+    });
+});
+
+it("declares a menu popup in menu mode", () => {
+    render(
+        <EbayFilterMenuButton text="Menu">
+            <EbayFilterMenuItem>Option 1</EbayFilterMenuItem>
+        </EbayFilterMenuButton>,
+    );
+    expect(screen.getByText("Menu").closest("button")).toHaveAttribute("aria-haspopup", "true");
+});
+
+describe("native form submission", () => {
+    it.each(["radio", "checkbox"] as const)("submits selected %s values under the item name", async (type) => {
+        render(
+            <EbayFilterMenuButton text="Menu" variant="form" type={type} formName="filters">
+                <EbayFilterMenuItem name="filter" value="one" checked>
+                    One
+                </EbayFilterMenuItem>
+                <EbayFilterMenuItem name="filter" value="two">
+                    Two
+                </EbayFilterMenuItem>
+                <EbayFilterMenuItem name="filter" value="disabled" checked={type === "checkbox"} disabled>
+                    Disabled
+                </EbayFilterMenuItem>
+            </EbayFilterMenuButton>,
+        );
+        const control = screen.getByLabelText("Two") as HTMLInputElement;
+        const form = control.form!;
+        expect(form.name).toBe("filters");
+        expect(new FormData(form).getAll("filter")).toEqual(["one"]);
+        await userEvent.click(control);
+        expect(new FormData(form).getAll("filter")).toEqual(type === "radio" ? ["two"] : ["one", "two"]);
+        for (const input of form.querySelectorAll("input")) {
+            expect(input.name).toBe("filter");
+        }
+    });
+
+    it("generates a shared name when omitted", () => {
+        render(
+            <EbayFilterMenuButton text="Menu" variant="form" type="radio">
+                <EbayFilterMenuItem value="one">One</EbayFilterMenuItem>
+                <EbayFilterMenuItem value="two">Two</EbayFilterMenuItem>
+            </EbayFilterMenuButton>,
+        );
+        const first = screen.getByLabelText("One") as HTMLInputElement;
+        const second = screen.getByLabelText("Two") as HTMLInputElement;
+        expect(first.name).toBeTruthy();
+        expect(second.name).toBe(first.name);
+    });
+});
