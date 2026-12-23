@@ -1,5 +1,21 @@
 # eBayUI-Core Changelog
 
+## 16.23.0
+
+### Minor Changes
+
+- [#1161](https://github.com/eBay/evo-web/pull/1161) [`0d280ed`](https://github.com/eBay/evo-web/commit/0d280edb1a4a15389c5fa59ec49f2d03ed5895c0) Thanks [@LuLaValva](https://github.com/LuLaValva)! - `ebay-icon` no longer hydrates. Only a small internal component hydrates, once for each icon name on the page, to move that icon's symbol into the hidden sprite. The icon tags' `Input` type moves from `component-browser` to `index.marko`. Flags no longer render their clip path a second time from a separate `def` file; it is already inside each flag's symbol.
+  
+  Deprecated: the `rendered_ebay_icon_<name>` key `ebay-icon` sets on `$global` is internal and will be removed in the next major. Apps that read it to render a bare `<svg><use>` instead of an icon tag should render the icon tag, which no longer hydrates after its first use.
+
+### Patch Changes
+
+- [#1204](https://github.com/eBay/evo-web/pull/1204) [`4b4d0ee`](https://github.com/eBay/evo-web/commit/4b4d0ee055e3508e9dcb14aaaa299d0b24c09c39) Thanks [@ArtBlue](https://github.com/ArtBlue)! - The white Affirm payment icons (`affirm-white-12-colored`, `-18-colored`, `-24-colored`, `-32-colored`) show their dark outline again. Their background rectangle now sets `stroke-width="1"`, so it no longer inherits the `stroke-width: 0` that `svg.icon` sets.
+
+- [#1199](https://github.com/eBay/evo-web/pull/1199) [`c7869ec`](https://github.com/eBay/evo-web/commit/c7869ec5bb582b9c7dc2c2aa8aadde82d1fc81ba) Thanks [@LuLaValva](https://github.com/LuLaValva)! - Render the inline notice's main element as a `div` instead of a `span`, so the paragraphs it holds are valid HTML. Skin's styles are unchanged.
+
+- [#1206](https://github.com/eBay/evo-web/pull/1206) [`99644a7`](https://github.com/eBay/evo-web/commit/99644a7987fae238907bfc8b9d224f143abf1a25) Thanks [@ArtBlue](https://github.com/ArtBlue)! - fix(table): give the Condition select in the table actions example an accessible name
+
 ## 16.22.0
 
 ### Minor Changes

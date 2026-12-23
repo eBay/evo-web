@@ -1,5 +1,13 @@
 # @evo-web/react
 
+## 0.5.3
+
+### Patch Changes
+
+- [#1204](https://github.com/eBay/evo-web/pull/1204) [`4b4d0ee`](https://github.com/eBay/evo-web/commit/4b4d0ee055e3508e9dcb14aaaa299d0b24c09c39) Thanks [@ArtBlue](https://github.com/ArtBlue)! - The white Affirm payment icons (`affirm-white-12-colored`, `-18-colored`, `-24-colored`, `-32-colored`) show their dark outline again. Their background rectangle now sets `stroke-width="1"`, so it no longer inherits the `stroke-width: 0` that `svg.icon` sets.
+
+- [#1209](https://github.com/eBay/evo-web/pull/1209) [`c999caf`](https://github.com/eBay/evo-web/commit/c999cafb37fccebcd760c40b1b1e4db54751256c) Thanks [@HenriqueLimas](https://github.com/HenriqueLimas)! - `EvoIcon`: repeated icons inside `<EvoIconProvider>` no longer cause a hydration mismatch. Each icon now renders a `<defs>` element on the server and the client. Only the first use of an icon puts its symbol inside it, so the server HTML still contains each symbol once.
+
 ## 0.5.2
 
 ### Patch Changes

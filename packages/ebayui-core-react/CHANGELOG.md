@@ -1,5 +1,13 @@
 # @ebay/ui-core-react
 
+## 9.19.2
+
+### Patch Changes
+
+- [#1204](https://github.com/eBay/evo-web/pull/1204) [`4b4d0ee`](https://github.com/eBay/evo-web/commit/4b4d0ee055e3508e9dcb14aaaa299d0b24c09c39) Thanks [@ArtBlue](https://github.com/ArtBlue)! - The white Affirm payment icons (`affirm-white-12-colored`, `-18-colored`, `-24-colored`, `-32-colored`) show their dark outline again. Their background rectangle now sets `stroke-width="1"`, so it no longer inherits the `stroke-width: 0` that `svg.icon` sets.
+
+- [#1199](https://github.com/eBay/evo-web/pull/1199) [`c7869ec`](https://github.com/eBay/evo-web/commit/c7869ec5bb582b9c7dc2c2aa8aadde82d1fc81ba) Thanks [@LuLaValva](https://github.com/LuLaValva)! - Render the inline notice's main element as a `div` instead of a `span`, so the paragraphs it holds are valid HTML. Skin's styles are unchanged.
+
 ## 9.19.1
 
 ### Patch Changes

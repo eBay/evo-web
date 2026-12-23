@@ -1,5 +1,13 @@
 # @evo-web/marko
 
+## 0.10.3
+
+### Patch Changes
+
+- [#1204](https://github.com/eBay/evo-web/pull/1204) [`4b4d0ee`](https://github.com/eBay/evo-web/commit/4b4d0ee055e3508e9dcb14aaaa299d0b24c09c39) Thanks [@ArtBlue](https://github.com/ArtBlue)! - The white Affirm payment icons (`affirm-white-12-colored`, `-18-colored`, `-24-colored`, `-32-colored`) show their dark outline again. Their background rectangle now sets `stroke-width="1"`, so it no longer inherits the `stroke-width: 0` that `svg.icon` sets.
+
+- [#1204](https://github.com/eBay/evo-web/pull/1204) [`4b4d0ee`](https://github.com/eBay/evo-web/commit/4b4d0ee055e3508e9dcb14aaaa299d0b24c09c39) Thanks [@ArtBlue](https://github.com/ArtBlue)! - The five 48px icons (`battery-waste-48`, `coin-battery-48`, `european-conformity-48`, `no-children-zero-three-48`, `out-of-reach-48`) now render with the `icon--48` class, so Skin sizes them at 48px, matching `@ebay/ebayui-core`.
+
 ## 0.10.2
 
 ### Patch Changes
