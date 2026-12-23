@@ -18,7 +18,18 @@ const configFilePath = path.resolve(
 );
 const file = fs.readFileSync(configFilePath, "utf8");
 const config = JSON.parse(file);
-const supportedSizes = ["12", "16", "18", "20", "24", "32", "48", "64"];
+const supportedSizes = [
+    "12",
+    "16",
+    "18",
+    "20",
+    "24",
+    "30",
+    "32",
+    "40",
+    "48",
+    "64",
+];
 
 async function getFiles(dir) {
     const dirents = await fs.promises.readdir(dir, { withFileTypes: true });
@@ -175,17 +186,21 @@ class GenerateImages {
                 !config.icons.deprecated.some((dep) => dep.name === nameObj.simpleName));
 
         if (!symbol) {
-            console.log("ERROR: no symbol found in " + filename);
-            return;
-        }
-        const sizes = symbol.getAttribute("viewBox");
-
-        if (sizes === null) {
-            console.log("ERROR: viewbox dimensions missing from " + filename);
-            return;
+            throw new Error(`No <svg> element found in ${filename}`);
         }
 
-        const [, , width, height] = sizes.split(" ");
+        const viewBox = (symbol.getAttribute("viewBox") ?? "")
+            .trim()
+            .split(/[\s,]+/);
+        const [, , width, height] = viewBox;
+
+        if (
+            viewBox.length !== 4 ||
+            !viewBox.every((value) => Number.isFinite(Number(value))) ||
+            !(Number(width) > 0 && Number(height) > 0)
+        ) {
+            throw new Error(`Icon "${filename}" has no usable viewBox`);
+        }
 
         if (isAllowedInDocs) {
             this.imageList.push({

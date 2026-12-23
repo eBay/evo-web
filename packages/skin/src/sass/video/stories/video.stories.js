@@ -175,7 +175,7 @@ export const playOverlay = () => `
 <div class="video" style="max-width: 640px">
     ${media}
     <button class="video__play-overlay" type="button" aria-label="Play">
-        <svg class="icon icon--64" width="64" height="64" aria-hidden="true">
+        <svg class="icon icon--64-colored" width="64" height="64" aria-hidden="true">
             <use href="#icon-play-filled-64-colored"></use>
         </svg>
     </button>

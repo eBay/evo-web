@@ -14,12 +14,8 @@ yargs(hideBin(process.argv))
         "genSVG",
         "generates less files with styles from svg icons",
         () => {},
-        () => {
-            try {
-                runGenerate();
-            } catch (e) {
-                console.log(e);
-            }
+        async () => {
+            await runGenerate();
         },
     )
     .command(

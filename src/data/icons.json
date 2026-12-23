@@ -1760,7 +1760,7 @@
         "width": "24"
       },
       { "name": "hand-swipe-24", "size": "24", "height": "24", "width": "24" },
-      { "name": "hand-swipe-40", "height": "40", "width": "40" },
+      { "name": "hand-swipe-40", "size": "40", "height": "40", "width": "40" },
       { "name": "handbag-16", "size": "16", "height": "16", "width": "16" },
       { "name": "handbag-24", "size": "24", "height": "24", "width": "24" },
       { "name": "hanger-16", "size": "16", "height": "16", "width": "16" },
@@ -3221,10 +3221,10 @@
       { "name": "spring-leaf-24", "size": "24", "height": "24", "width": "24" },
       { "name": "star-empty-16", "size": "16", "height": "16", "width": "16" },
       { "name": "star-empty-24", "size": "24", "height": "24", "width": "24" },
-      { "name": "star-empty-40", "height": "40", "width": "40" },
+      { "name": "star-empty-40", "size": "40", "height": "40", "width": "40" },
       { "name": "star-filled-16", "size": "16", "height": "16", "width": "16" },
       { "name": "star-filled-24", "size": "24", "height": "24", "width": "24" },
-      { "name": "star-filled-40", "height": "40", "width": "40" },
+      { "name": "star-filled-40", "size": "40", "height": "40", "width": "40" },
       {
         "name": "star-half-16-colored",
         "size": "16-colored",
