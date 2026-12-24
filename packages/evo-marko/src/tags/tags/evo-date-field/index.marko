@@ -1,42 +1,31 @@
 import { type DayISO } from "../../../common/dates/date-utils";
 import {
+  deleteAcrossSeparator,
   format,
-  maskDate,
+  mask,
   parse,
-  placeholder as localePlaceholder,
+  placeholder,
+  remainingFormat,
 } from "../../../common/dates/format";
-import type { Input as TextboxInput } from "<evo-input>";
 
 export type DateInputValue = DayISO | "";
+export interface Typed {
+  for: DateInputValue | undefined;
+  text: string;
+  invalid: boolean;
+}
 
 export interface Input {
-  value: DateInputValue;
-  locale?: string;
+  value?: DateInputValue;
+  valueChange: (value: DateInputValue) => void;
+  locale: string;
   index: 0 | 1;
+  id?: string;
+  name?: string;
+  "aria-label"?: string;
   disabled?: boolean;
   readonly?: boolean;
   invalid?: boolean;
-  field?: Marko.AttrTag<
-    Omit<
-      TextboxInput,
-      | "value"
-      | "valueChange"
-      | "type"
-      | "disabled"
-      | "readonly"
-      | "prefixIcon"
-      | "postfixIcon"
-      | "prefixText"
-      | "postfixText"
-    >
-  >;
-  trigger?: {
-    a11yText: string;
-    open: boolean;
-    popoverId: string;
-    toggle: () => void;
-  };
-  valueChange: (value: DateInputValue) => void;
   onInvalidDate?: (
     event: Event,
     target: HTMLElement,
@@ -45,68 +34,101 @@ export interface Input {
   ) => void;
 }
 
-<const/{ locale, index, disabled, readonly, trigger }=input>
-<let/value:=input.value>
 <const/{
-  placeholder,
-  invalid: fieldInvalid,
-  onBlur,
-  ...field
-}=input.field ?? ({} as NonNullable<Input["field"]>)>
+  locale,
+  index,
+  id,
+  name,
+  "aria-label": ariaLabel,
+  disabled,
+  readonly,
+  onInvalidDate,
+}=input>
+<let/value:=input.value>
+<const/hint=placeholder(locale)>
 
-<let/draft="">
-<let/invalid=false>
-<const/display=draft || (value ? format(value, locale) : "")>
+<let-draft<Typed>/typed=value/>
+<const/text=typed ? typed.text : value ? format(value, locale) : "">
+<const/setValue(next: DateInputValue) {
+  typed = undefined;
+  value = next;
+  // Set now rather than on render, so a submit right after sends the new date.
+  $hidden().value = next;
+}>
+<const/edit(next: string) {
+  typed = { for: value, text: next, invalid: false };
+}>
+<const/commit(next: string) {
+  const parsed = next.trim() ? parse(next, locale) : "";
+  setValue(parsed ?? "");
+  if (parsed === null) typed = { for: "", text: next, invalid: true };
+  return parsed !== null;
+}>
+<let/focused=false>
+<id/formatId>
+<const/rest=focused ? remainingFormat(text, locale) : undefined>
 
-<evo-input/control
-  ...field
-  disabled=disabled
-  readonly=readonly
-  invalid=fieldInvalid || invalid || input.invalid
-  placeholder=placeholder ?? localePlaceholder(locale)
-  value=display
-  valueChange(next) {
-    invalid = false;
-    if (next === "") {
-      draft = "";
-      value = "";
-    } else {
-      draft = maskDate(next, locale, next.length > display.length);
+<span class="date-textbox__field" data-size=text + (rest ?? "") || hint>
+  <input/$input
+    id=id
+    class="date-textbox__input"
+    aria-label=ariaLabel
+    aria-describedby=formatId
+    aria-invalid=(input.invalid || typed?.invalid) && "true"
+    inputmode="numeric"
+    autocomplete="off"
+    placeholder=hint
+    disabled=disabled
+    readonly=readonly
+    value=text
+    valueChange(next) {
+      const masked = mask(next, text, locale);
+      if (masked) edit(masked);
+      else commit("");
     }
-  }
-  onBlur(e, el) {
-    const text = (e.target as HTMLInputElement).value;
-    if (text.trim() === "") {
-      draft = "";
-      invalid = false;
-      value = "";
-    } else {
-      const parsed = parse(text, locale);
-      if (parsed === null) {
-        invalid = true;
-        input.onInvalidDate && input.onInvalidDate(e, el, text, index);
-      } else {
-        draft = "";
-        invalid = false;
-        value = parsed;
+    onBeforeInput(e, el) {
+      const forward = e.inputType === "deleteContentForward";
+      if (
+        el.selectionStart !== el.selectionEnd ||
+        !(forward || e.inputType === "deleteContentBackward")
+      ) {
+        return;
+      }
+      const next = deleteAcrossSeparator(text, el.selectionStart!, forward);
+      if (next !== undefined) {
+        e.preventDefault();
+        edit(next);
       }
     }
-    onBlur && onBlur(e, el);
-  }
->
-  <if=trigger>
-    <@postfixIcon
-      a11yText=trigger.a11yText
-      disabled=disabled || readonly
-      aria-expanded=trigger.open ? "true" : "false"
-      aria-controls=trigger.popoverId
-      onClick() {
-        trigger.toggle();
+    onChange(e, el) {
+      if (!commit(el.value)) {
+        onInvalidDate && onInvalidDate(e, el, el.value, index);
       }
-    >
-      <evo-icon-calendar-24/>
-    </@postfixIcon>
+    }
+    onFocus() {
+      focused = true;
+    }
+    onBlur() {
+      focused = false;
+    }
+  >
+  <span id=formatId hidden>${hint}</span>
+  <if=rest>
+    <span class="date-textbox__ghost" aria-hidden="true">
+      <span>${text}</span>${rest}
+    </span>
   </if>
-</evo-input>
+</span>
+<input/$hidden type="hidden" name=name value=value disabled=disabled>
+<let/initialValue=input.value>
+<script>
+  document.addEventListener(
+    "reset",
+    (e) => {
+      if (e.target === $hidden().form) setValue(initialValue ?? "");
+    },
+    { signal: $signal },
+  );
+</script>
 
-<return=control>
+<return=$input>

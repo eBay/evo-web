@@ -1,5 +1,7 @@
-<evo-date-input ...input a11yOpenPopoverText="Open calendar">
-  <@input floatingLabel="Purchase date"/>
+import type { Input as DateInputInput } from "../index.marko";
+export interface Input extends DateInputInput {}
+
+<evo-date-input ...input>
   <@calendar a11yNavigateText(month, dir) {
     return `Go to ${month} (${dir === "prev" ? "Previous" : "Next"} month)`;
   }/>
