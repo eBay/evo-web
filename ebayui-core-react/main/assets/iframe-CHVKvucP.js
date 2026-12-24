@@ -1,0 +1,1 @@
+import{t as e}from"./iframe-CFG-6ccp.js";e();
