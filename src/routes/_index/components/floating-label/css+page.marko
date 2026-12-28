@@ -86,7 +86,11 @@
     The label moves between its inline and floating states with CSS alone, based
     on whether its control has focus or a value, so it is in the right place
     before any JavaScript runs. An empty select needs a selected option with no
-    value and no text.
+    value and no text. With reduced motion, the label always stays floating.
+  </p>
+  <p>
+    Add <code>floating-label__label--static</code> to a label to keep it
+    floating while its control is empty.
   </p>
   <p>
     The <code>floating-label__label--inline</code>, <code>
