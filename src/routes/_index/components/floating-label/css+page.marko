@@ -3,7 +3,9 @@
 
   <h3>Floating Label with no Value</h3>
   <p>
-    If the textbox has no value, the label can be positioned inside the textbox.
+    If the textbox has no value and no focus, the label sits inside the textbox.
+    The control needs a <code>placeholder</code>, even <code>" "</code>, so the
+    label can tell when it's empty.
   </p>
 
   <component-demo component="floating-label" variant="base"/>
@@ -20,11 +22,7 @@
   <component-demo component="floating-label" variant="large"/>
 
   <h3>Floating Label with Disabled Textbox</h3>
-  <p>
-    Use the <code>disabled</code> property &amp;
-    <code>floating-label__label--disabled</code> modifier on the input element
-    and the label element respectively to disable the input.
-  </p>
+  <p>Use the <code>disabled</code> property on the input element.</p>
 
   <component-demo component="floating-label" variant="disabledTextbox"/>
 
@@ -38,9 +36,8 @@
 
   <h3>Floating Label with Invalid Textbox</h3>
   <p>
-    Set the <code>aria-invalid</code> property to <code>true</code> and add
-    <code>floating-label__label--invalid</code> to the label to semantically and
-    visually highlight the invalid state.
+    Set the <code>aria-invalid</code> property to <code>true</code> on the input
+    to semantically and visually highlight the invalid state.
   </p>
 
   <component-demo component="floating-label" variant="invalidTextbox"/>
@@ -51,8 +48,8 @@
     A multi-line textbox allows line breaks and has a minimum height of 200px.
   </p>
   <p>
-    In order to prevent overlap for floating label, use
-    <code>.floating-label--opaque</code> class
+    The label gets a background over a textarea, so text scrolled under it stays
+    hidden.
   </p>
   <component-demo component="floating-label" variant="TextArea"/>
 
@@ -79,41 +76,28 @@
   <h3>Floating Label with Phone input</h3>
   <p>
     For phone input, the label always remains in floating state above the input.
-    This state ensures that the label does not obscure the phone number.
+    This state ensures that the label does not obscure the phone number. Leave
+    out the input's placeholder to keep the label floating.
   </p>
   <component-demo component="floating-label" variant="phoneInput"/>
 
   <h3 id="floating-label-transitions">Floating Label Transitions</h3>
   <p>
-    By default, with only the base markup shown above, the label remains in a
-    floating state above the input. This default state ensures that the label
-    does not obscure the textbox value while we wait for JavaScript.
+    The label moves between its inline and floating states with CSS alone, based
+    on whether its control has focus or a value, so it is in the right place
+    before any JavaScript runs. An empty select needs a selected option with no
+    value and no text.
   </p>
   <p>
-    When JavaScript is ready, the label can be re-positioned inside the textbox
-    by adding the <code>floating-label__label--inline</code> modifier class. By
-    default, this re-positioning of label happens instantly, without a
-    transition. Typically, we do not want to show transitions on the initial
-    page render, as this might be too jarring and distracting for some users.
-  </p>
-  <p>
-    You will also need to add the <code>floating-label__label--focus</code>
-    class when the input recieves focus and remove it when the input loses
-    focus. This is to ensure the right colors are applied to the label when
-    focusing the input.
-  </p>
-  <p>
-    To opt into transitions after the initial render is complete, add the
-    <code>floating-label__label--animate</code> modifier when the textbox
-    receives focus.
-  </p>
-  <p>
-    The examples above use
-    <a href="https://github.com/makeup-js/makeup-floating-label">
-      makeup-floating-label
-    </a>
-    , a simple JavaScript module that adds the aforementioned logic. Feel free
-    to use this module or use it as the basis to roll your own.
+    The <code>floating-label__label--inline</code>, <code>
+      floating-label__label--focus
+    </code>, <code>floating-label__label--animate</code>, <code>
+      floating-label__label--disabled
+    </code>, <code>floating-label__label--invalid</code>, <code>
+      floating-label--large
+    </code> and <code>floating-label--opaque</code> classes are deprecated and will
+    be removed in the next major version. They still work where they are set, but
+    are no longer needed.
   </p>
 </div>
 export const metadata = {

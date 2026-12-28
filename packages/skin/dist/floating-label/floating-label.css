@@ -11,7 +11,7 @@ div.floating-label {
 }
 
 label.floating-label__label {
-    color: var(--floating-label-color, var(--color-foreground-secondary));
+    color: var(--floating-label-focus-color, var(--color-foreground-primary));
     background-color: initial;
     display: inline-block;
     left: 16px;
@@ -22,9 +22,104 @@ label.floating-label__label {
     top: 0;
     transform: scale(0.75) translateY(2px);
     transform-origin: left;
+    transition:
+        transform 0.3s ease,
+        width 0.3s ease,
+        bottom 0.3s ease;
     white-space: nowrap;
     width: calc(1.33333 * (100% - 2px - 2 * var(--spacing-200)));
     z-index: 1;
+}
+:where(.floating-label:has(textarea)) label.floating-label__label {
+    background-color: var(
+        --floating-label-background-color,
+        var(--color-background-secondary)
+    );
+    padding-top: 3px;
+    top: -3px;
+    width: calc(100% - 40px);
+}
+
+:where(.floating-label:has(textarea):focus-within) label.floating-label__label {
+    background-color: var(
+        --floating-label-focus-background-color,
+        var(--color-background-primary)
+    );
+}
+
+:where(.floating-label:has(.textbox--large, .select--large))
+    label.floating-label__label {
+    transform: scale(0.75) translateY(3px);
+}
+:where(
+        .floating-label:not(:focus-within):has(
+                :placeholder-shown,
+                option:checked:empty
+            )
+    )
+    label.floating-label__label:where(:not(.floating-label__label--focus)) {
+    color: var(--floating-label-color, var(--color-foreground-secondary));
+    font-size: var(--font-size-body);
+    transform: translateY(12px);
+    width: calc(100% - 40px);
+}
+
+:where(
+        .floating-label:not(:focus-within):has(
+                .textbox--large,
+                .select--large
+            ):has(:placeholder-shown, option:checked:empty)
+    )
+    label.floating-label__label:where(:not(.floating-label__label--focus)) {
+    transform: translateY(16px);
+}
+
+:where(.floating-label:has(:disabled)) label.floating-label__label {
+    color: var(
+        --floating-label-disabled-color,
+        var(--color-foreground-disabled)
+    );
+}
+
+:where(.floating-label:has(textarea:disabled)) label.floating-label__label {
+    background-color: var(
+        --floating-label-disabled-background-color,
+        var(--color-background-secondary)
+    );
+}
+
+:where(.floating-label:has([aria-invalid="true"])) label.floating-label__label {
+    color: var(
+        --floating-label-invalid-color,
+        var(--color-foreground-attention)
+    );
+}
+
+.floating-label .combobox__control > input,
+.floating-label .textbox__control {
+    padding-bottom: 2px;
+    padding-top: 18px;
+}
+
+.floating-label .textbox--large .textbox__control {
+    padding-bottom: 5px;
+    padding-top: 23px;
+}
+.floating-label .select select {
+    line-height: 52px !important;
+}
+
+.floating-label .select--large select {
+    line-height: 60px !important;
+}
+.floating-label:not(:focus-within, :has(.floating-label__label--focus))
+    :placeholder-shown::placeholder {
+    color: transparent;
+}
+[dir="rtl"] label.floating-label__label {
+    left: auto;
+    right: 16px;
+    transform-origin: right;
 }
 
 .floating-label--opaque label.floating-label__label {
@@ -53,6 +148,7 @@ label.floating-label__label--focus {
 }
 
 label.floating-label__label--inline {
+    color: var(--floating-label-color, var(--color-foreground-secondary));
     font-size: var(--font-size-body);
     transform: translateY(12px);
     width: calc(100% - 40px);
@@ -90,28 +186,10 @@ label.floating-label__label--invalid {
     );
 }
 
-.floating-label .combobox__control > input,
-.floating-label .textbox__control {
-    padding-bottom: 2px;
-    padding-top: 18px;
-}
-
 .floating-label--large .combobox__control > input,
 .floating-label--large .textbox__control {
     padding-bottom: 5px;
     padding-top: 23px;
-}
-.floating-label .select select {
-    line-height: 52px !important;
-}
-
-.floating-label .select--large select {
-    line-height: 60px !important;
-}
-[dir="rtl"] label.floating-label__label {
-    left: auto;
-    right: 16px;
-    transform-origin: right;
 }
 label.floating-label__label.floating-label__label--inline:has(
         + .textbox > :-webkit-autofill
