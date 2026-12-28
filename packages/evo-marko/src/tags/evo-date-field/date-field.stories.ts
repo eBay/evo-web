@@ -43,13 +43,7 @@ export default {
       name: "@label",
       control: false,
       description:
-        "The field's label above the box. Use this or `floatingLabel`. `required` adds a visual asterisk.",
-    },
-    floatingLabel: {
-      type: "string",
-      control: "text",
-      description:
-        "A label inside the box that names the field. Use this or `@label`.",
+        "The field's label, above the box or, with `position='floating'`, inside it. `required` adds a visual asterisk.",
     },
     description: {
       name: "@description",

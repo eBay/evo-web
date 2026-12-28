@@ -48,17 +48,7 @@ export default {
       name: "@label",
       control: false,
       description:
-        "Repeated: the start date's label, then the end date's. Use these or `floatingLabelStart` and `floatingLabelEnd`.",
-    },
-    floatingLabelStart: {
-      type: "string",
-      control: "text",
-      description: "A label inside the start date's box.",
-    },
-    floatingLabelEnd: {
-      type: "string",
-      control: "text",
-      description: "A label inside the end date's box.",
+        "Repeated: the start date's label, then the end date's. `position='floating'` puts a label inside its box.",
     },
     description: {
       name: "@description",

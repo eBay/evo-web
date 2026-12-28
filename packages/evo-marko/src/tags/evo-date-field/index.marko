@@ -21,7 +21,6 @@ export interface Input extends Omit<Marko.HTML.Div, "value"> {
       content?: Marko.Body<[{ format: string }]>;
     }
   >;
-  floatingLabel?: string;
   description?: Marko.AttrTag<
     Omit<NonNullable<FieldInput["description"]>, "content"> & {
       content?: Marko.Body<[{ format: string }]>;
@@ -50,7 +49,6 @@ export interface Input extends Omit<Marko.HTML.Div, "value"> {
   collapseOnSelect,
   name,
   label,
-  floatingLabel,
   description,
   disabled,
   readonly,
@@ -143,7 +141,6 @@ export interface Input extends Omit<Marko.HTML.Div, "value"> {
       value:=value
       locale=locale
       name=name
-      floatingLabel=floatingLabel
       disabled=disabled
       readonly=readonly
       invalid=invalid

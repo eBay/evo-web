@@ -29,8 +29,6 @@ export interface Input extends Omit<Marko.HTML.Div, "value"> {
     }
   >;
   label?: DateFieldInput["label"];
-  floatingLabelStart?: string;
-  floatingLabelEnd?: string;
   description?: DateFieldInput["description"];
   /**
    * Accessible label for the button that opens the calendar popover, mapped
@@ -57,8 +55,6 @@ export interface Input extends Omit<Marko.HTML.Div, "value"> {
   endName,
   legend,
   label,
-  floatingLabelStart,
-  floatingLabelEnd,
   description,
   disabled,
   readonly,
@@ -165,7 +161,6 @@ export interface Input extends Omit<Marko.HTML.Div, "value"> {
         }
         locale=locale
         name=startName
-        floatingLabel=floatingLabelStart
         disabled=disabled
         readonly=readonly
         invalid=invalid
@@ -187,7 +182,6 @@ export interface Input extends Omit<Marko.HTML.Div, "value"> {
         }
         locale=locale
         name=endName
-        floatingLabel=floatingLabelEnd
         disabled=disabled
         readonly=readonly
         invalid=invalid

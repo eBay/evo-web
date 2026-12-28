@@ -1,11 +1,9 @@
 import type { Input as DateRangeFieldInput } from "../index.marko";
 export interface Input extends DateRangeFieldInput {}
 
-<evo-date-range-field
-  floatingLabelStart="Check-in"
-  floatingLabelEnd="Check-out"
-  ...input
->
+<evo-date-range-field ...input>
+  <@label position="floating">Check-in</@label>
+  <@label position="floating">Check-out</@label>
   <@calendar
     a11yNavigateText(month, dir) {
       return `Go to ${month} (${dir === "prev" ? "Previous" : "Next"} month)`;
