@@ -58,14 +58,13 @@ class Listbox extends Marko.Component<Input, State> {
                 return;
             }
             this.state.selectedIndex = index;
-            this.once("update", () => {
-                this.emit("change", {
-                    index,
-                    wasClicked,
-                    selected: [option.value],
-                    el: this.getEls("option")[index] as HTMLOptionElement,
-                } satisfies ChangeEvent);
-            });
+            this.update();
+            this.emit("change", {
+                index,
+                wasClicked,
+                selected: [option.value],
+                el: this.getEls("option")[index] as HTMLOptionElement,
+            } satisfies ChangeEvent);
         }
     }
 
