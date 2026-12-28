@@ -32,12 +32,6 @@ export default {
       description:
         "Whether arrow-key navigation writes the highlighted option text into the input automatically.",
     },
-    floatingLabel: {
-      type: "string",
-      control: "text",
-      description:
-        "Floating label text shown above the input when focused or filled.",
-    },
     borderless: {
       type: "boolean",
       control: "boolean",

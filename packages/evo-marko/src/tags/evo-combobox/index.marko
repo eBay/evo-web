@@ -16,7 +16,6 @@ export interface Input extends Omit<
 > {
   filterMethod?: "auto" | "manual" | "none";
   listSelection?: "manual" | "automatic";
-  floatingLabel?: string;
   borderless?: boolean;
   fluid?: boolean;
   detachPopover?: boolean;
@@ -35,7 +34,6 @@ export interface Input extends Omit<
   borderless,
   filterMethod = "auto",
   listSelection = "automatic",
-  floatingLabel,
   invalid,
   detachPopover,
   option: options = [],
@@ -46,7 +44,6 @@ export interface Input extends Omit<
   onInput,
   onClick,
   onKeyDown,
-  placeholder,
   open: inputOpen,
   openChange: inputOpenChange,
   ...htmlInput
@@ -81,186 +78,173 @@ export interface Input extends Omit<
 
 <id/listboxId>
 
-<evo-floating-label|{ showPlaceholder }|
-  floatingLabel=floatingLabel
-  fluid=fluid
-  disabled=disabled
-  htmlFor=inputId
-  invalid=invalid
-  value=value
-  focused=open
+<${fluid ? "div" : "span"}
+  style=style
+  class=[
+    "combobox",
+    fluid && "combobox--fluid",
+    open && "combobox--expanded",
+    inputClass,
+  ]
+  onFocusOut(e: FocusEvent, el: HTMLElement) {
+    if (!el.contains(e.relatedTarget as Node)) {
+      open = false;
+      activeText = null;
+      tempValue = null;
+    }
+  }
 >
-  <${fluid ? "div" : "span"}
-    style=style
-    class=[
-      "combobox",
-      floatingLabel && "floating-label",
-      fluid && "combobox--fluid",
-      open && "combobox--expanded",
-      inputClass,
-    ]
-    onFocusOut(e: FocusEvent, el: HTMLElement) {
-      if (!el.contains(e.relatedTarget as Node)) {
-        open = false;
+  <span class=[
+    "combobox__control",
+    button && "combobox__control--actionable",
+    borderless && "combobox__control--borderless",
+  ]>
+    <input/$input
+      ...htmlInput
+      id=inputId
+      type="text"
+      role="combobox"
+      disabled=disabled
+      value:=value
+      aria-invalid=invalid && "true"
+      autocomplete="off"
+      aria-owns=listboxId
+      aria-controls=listboxId
+      aria-autocomplete=filterMethod === "none" ? "none" : "list"
+      aria-haspopup="listbox"
+      aria-expanded=open ? "true" : "false"
+      aria-activedescendant=(
+        open && activeIndex >= 0
+          ? `${inputId}-option-${activeIndex}`
+          : undefined
+      )
+      onFocus(e, el) {
+        open = true;
+        onFocus && onFocus(e, el);
+      }
+      onClick(e, el) {
+        open = true;
+        onClick && onClick(e, el);
+      }
+      onBlur(e, el) {
+        if (tempValue) {
+          value = tempValue;
+        }
+        onBlur && onBlur(e, el);
+      }
+      onInput(e, el) {
         activeText = null;
         tempValue = null;
+        open = true;
+        onInput && onInput(e, el);
       }
-    }
-  >
-    <span class=[
-      "combobox__control",
-      button && "combobox__control--actionable",
-      borderless && "combobox__control--borderless",
-    ]>
-      <input/$input
-        ...htmlInput
-        id=inputId
-        type="text"
-        role="combobox"
-        disabled=disabled
-        value:=value
-        aria-invalid=invalid && "true"
-        placeholder=showPlaceholder && placeholder
-        autocomplete="off"
-        aria-owns=listboxId
-        aria-controls=listboxId
-        aria-autocomplete=filterMethod === "none" ? "none" : "list"
-        aria-haspopup="listbox"
-        aria-expanded=open ? "true" : "false"
-        aria-activedescendant=(
-          open && activeIndex >= 0
-            ? `${inputId}-option-${activeIndex}`
-            : undefined
-        )
-        onFocus(e, el) {
-          open = true;
-          onFocus && onFocus(e, el);
-        }
-        onClick(e, el) {
-          open = true;
-          onClick && onClick(e, el);
-        }
-        onBlur(e, el) {
-          if (tempValue) {
-            value = tempValue;
-          }
-          onBlur && onBlur(e, el);
-        }
-        onInput(e, el) {
-          activeText = null;
-          tempValue = null;
-          open = true;
-          onInput && onInput(e, el);
-        }
-        onKeyDown(e, el) {
-          if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-            e.preventDefault();
-            if (!open) {
-              open = true;
-              activeText = null;
-              tempValue = null;
-            } else if (visibleOptions.length > 0) {
-              const size = visibleOptions.length;
-              const direction = e.key === "ArrowDown" ? 1 : -1;
-              const nextIndex =
-                ((activeIndex + 1 + direction + size + 1) % (size + 1)) - 1;
-              const nextOption =
-                nextIndex >= 0 && nextIndex < visibleOptions.length
-                  ? visibleOptions[nextIndex]
-                  : undefined;
-
-              activeText = nextOption?.text ?? null;
-              if (nextOption && listSelection === "automatic") {
-                tempValue = nextOption.text;
-              } else {
-                tempValue = null;
-              }
-
-              if (nextOption) {
-                document
-                  .getElementById(`${inputId}-option-${nextIndex}`)
-                  ?.scrollIntoView({ block: "nearest" });
-              }
-            }
-          } else if (e.key === "Enter") {
-            const activeOption =
-              activeIndex >= 0 && activeIndex < visibleOptions.length
-                ? visibleOptions[activeIndex]
+      onKeyDown(e, el) {
+        if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+          e.preventDefault();
+          if (!open) {
+            open = true;
+            activeText = null;
+            tempValue = null;
+          } else if (visibleOptions.length > 0) {
+            const size = visibleOptions.length;
+            const direction = e.key === "ArrowDown" ? 1 : -1;
+            const nextIndex =
+              ((activeIndex + 1 + direction + size + 1) % (size + 1)) - 1;
+            const nextOption =
+              nextIndex >= 0 && nextIndex < visibleOptions.length
+                ? visibleOptions[nextIndex]
                 : undefined;
-            if (open && activeOption) {
-              e.preventDefault();
-              value = activeOption.text;
-              activeText = null;
+
+            activeText = nextOption?.text ?? null;
+            if (nextOption && listSelection === "automatic") {
+              tempValue = nextOption.text;
+            } else {
               tempValue = null;
             }
-            open = false;
-          } else if (e.key === "Escape") {
-            open = false;
+
+            if (nextOption) {
+              document
+                .getElementById(`${inputId}-option-${nextIndex}`)
+                ?.scrollIntoView({ block: "nearest" });
+            }
+          }
+        } else if (e.key === "Enter") {
+          const activeOption =
+            activeIndex >= 0 && activeIndex < visibleOptions.length
+              ? visibleOptions[activeIndex]
+              : undefined;
+          if (open && activeOption) {
+            e.preventDefault();
+            value = activeOption.text;
             activeText = null;
             tempValue = null;
           }
-          onKeyDown && onKeyDown(e, el);
+          open = false;
+        } else if (e.key === "Escape") {
+          open = false;
+          activeText = null;
+          tempValue = null;
+        }
+        onKeyDown && onKeyDown(e, el);
+      }
+    >
+    <if=button>
+      <evo-icon-button
+        ...button
+        onMouseDown(e, el) {
+          // prevent input blur when clicking the action button
+          e.preventDefault();
+          button.onMouseDown && button.onMouseDown(e, el);
+        }
+      />
+    </if>
+  </span>
+  <div
+    id=listboxId
+    role="listbox"
+    class=[
+      "combobox__listbox",
+      "combobox__listbox--set-position",
+      detachPopover && "combobox__listbox--fixed",
+    ]
+  >
+    <for|option, i| of=visibleOptions>
+      <const/{
+        text,
+        class: optionClass,
+        onMouseDown,
+        onClick,
+        ...htmlOption
+      }=option>
+      <div
+        ...htmlOption
+        id=`${inputId}-option-${i}`
+        role="option"
+        class=[
+          "combobox__option",
+          i === activeIndex && "combobox__option--active",
+          optionClass,
+        ]
+        tabindex=-1
+        aria-selected=text === value ? "true" : "false"
+        onMouseDown(e, el) {
+          // prevent input blur before click fires
+          e.preventDefault();
+          onMouseDown && onMouseDown(e, el);
+        }
+        onClick(e, el) {
+          value = text;
+          activeText = text;
+          tempValue = null;
+          open = false;
+          onClick && onClick(e, el);
         }
       >
-      <if=button>
-        <evo-icon-button
-          ...button
-          onMouseDown(e, el) {
-            // prevent input blur when clicking the action button
-            e.preventDefault();
-            button.onMouseDown && button.onMouseDown(e, el);
-          }
-        />
-      </if>
-    </span>
-    <div
-      id=listboxId
-      role="listbox"
-      class=[
-        "combobox__listbox",
-        "combobox__listbox--set-position",
-        detachPopover && "combobox__listbox--fixed",
-      ]
-    >
-      <for|option, i| of=visibleOptions>
-        <const/{
-          text,
-          class: optionClass,
-          onMouseDown,
-          onClick,
-          ...htmlOption
-        }=option>
-        <div
-          ...htmlOption
-          id=`${inputId}-option-${i}`
-          role="option"
-          class=[
-            "combobox__option",
-            i === activeIndex && "combobox__option--active",
-            optionClass,
-          ]
-          tabindex=-1
-          aria-selected=text === value ? "true" : "false"
-          onMouseDown(e, el) {
-            // prevent input blur before click fires
-            e.preventDefault();
-            onMouseDown && onMouseDown(e, el);
-          }
-          onClick(e, el) {
-            value = text;
-            activeText = text;
-            tempValue = null;
-            open = false;
-            onClick && onClick(e, el);
-          }
-        >
-          ${text}
-        </div>
-      </for>
-    </div>
-  </>
-</evo-floating-label>
-
+        ${text}
+      </div>
+    </for>
+  </div>
+</>
 <return=() => ({ $input })>
 static {
   function filterOptions<T extends { text: string }>(
