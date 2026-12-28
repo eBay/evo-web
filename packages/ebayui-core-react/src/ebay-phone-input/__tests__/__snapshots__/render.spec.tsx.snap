@@ -1576,7 +1576,7 @@ exports[`EbayPhoneInput render > renders disabled state 1`] = `
     class="floating-label"
   >
     <label
-      class="floating-label__label floating-label__label--disabled"
+      class="floating-label__label floating-label__label--focus floating-label__label--disabled"
     >
       Phone Number
     </label>
@@ -2381,7 +2381,7 @@ exports[`EbayPhoneInput render > renders invalid state 1`] = `
     class="floating-label"
   >
     <label
-      class="floating-label__label floating-label__label--invalid"
+      class="floating-label__label floating-label__label--focus floating-label__label--invalid"
     >
       Phone Number
     </label>
@@ -3187,7 +3187,7 @@ exports[`EbayPhoneInput render > renders readonly state 1`] = `
     class="floating-label"
   >
     <label
-      class="floating-label__label"
+      class="floating-label__label floating-label__label--focus"
     >
       Phone Number
     </label>
@@ -3992,7 +3992,7 @@ exports[`EbayPhoneInput render > renders with all props 1`] = `
     class="floating-label"
   >
     <label
-      class="floating-label__label"
+      class="floating-label__label floating-label__label--focus"
     >
       Phone Number
     </label>
@@ -4797,7 +4797,7 @@ exports[`EbayPhoneInput render > renders with custom locale 1`] = `
     class="floating-label"
   >
     <label
-      class="floating-label__label"
+      class="floating-label__label floating-label__label--focus"
     >
       Numéro de téléphone
     </label>
@@ -5601,7 +5601,7 @@ exports[`EbayPhoneInput render > renders with different country 1`] = `
     class="floating-label"
   >
     <label
-      class="floating-label__label"
+      class="floating-label__label floating-label__label--focus"
     >
       Phone Number
     </label>

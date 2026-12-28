@@ -28,7 +28,7 @@ label.floating-label__label {
     position: absolute;
     text-overflow: ellipsis;
     top: 0;
-    transform: scale(0.75, 0.75) translate(0, 2px);
+    transform: scale(0.75, 0.75) translate(0, var(--floating-label-offset, 2px));
     transform-origin: left;
     transition:
         transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1),
@@ -51,16 +51,20 @@ label.floating-label__label {
     width: calc(100% - 40px);
 }
 
-:where(.floating-label:has(textarea):focus-within) label.floating-label__label {
+:where(.floating-label:has(textarea:focus:not([readonly])))
+    label.floating-label__label {
     @include token-mixins.background-color-token(
         floating-label-focus-background-color,
         color-background-primary
     );
 }
 
-:where(.floating-label:has(.textbox--large, .select--large))
-    label.floating-label__label {
-    transform: scale(0.75, 0.75) translate(0, 3px);
+.floating-label:is(
+    .combobox--large,
+    :has(.textbox--large, .select--large, .combobox--large)
+) {
+    --floating-label-offset: 3px;
+    --floating-label-inline-offset: 16px;
 }
 
 /* Inline while the control is empty and unfocused; `--focus` is deprecated */
@@ -77,21 +81,12 @@ label.floating-label__label {
     );
 
     font-size: var(--font-size-body);
-    transform: translate(0, 12px);
+    transform: translate(0, var(--floating-label-inline-offset, 12px));
     width: calc(100% - 40px);
 }
 
-:where(
-        .floating-label:not(:focus-within):has(
-                .textbox--large,
-                .select--large
-            ):has(:placeholder-shown, option:checked:empty)
-    )
-    label.floating-label__label:where(:not(.floating-label__label--focus)) {
-    transform: translate(0, 16px);
-}
-
-:where(.floating-label:has(:disabled)) label.floating-label__label {
+:where(.floating-label:has(:is(input, textarea, select):disabled))
+    label.floating-label__label {
     @include token-mixins.color-token(
         floating-label-disabled-color,
         color-foreground-disabled
@@ -119,7 +114,9 @@ label.floating-label__label {
     padding-top: 18px;
 }
 
-.floating-label .textbox--large .textbox__control {
+.floating-label .textbox--large .textbox__control,
+.floating-label .combobox--large .combobox__control > input,
+.floating-label.combobox--large .combobox__control > input {
     /* Move input near the bottom */
     padding-bottom: 5px;
     padding-top: 23px;

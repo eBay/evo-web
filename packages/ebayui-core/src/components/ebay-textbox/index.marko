@@ -50,6 +50,7 @@ $ var disablePrefix = !!floatingLabel && !floatingLabelStatic;
             for=id
             class=[
                 "floating-label__label",
+                floatingLabelStatic && "floating-label__label--focus",
                 disabled && "floating-label__label--disabled",
             ]
         >

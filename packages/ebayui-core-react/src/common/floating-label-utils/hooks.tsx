@@ -82,6 +82,7 @@ export function useFloatingLabel({
     );
 
     const labelClassName = classNames("floating-label__label", {
+        "floating-label__label--focus": floatingLabelStatic,
         "floating-label__label--disabled": disabled,
         "floating-label__label--invalid": invalid,
     });

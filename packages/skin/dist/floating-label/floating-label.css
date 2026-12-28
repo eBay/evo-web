@@ -20,7 +20,7 @@ label.floating-label__label {
     position: absolute;
     text-overflow: ellipsis;
     top: 0;
-    transform: scale(0.75) translateY(2px);
+    transform: scale(0.75) translateY(var(--floating-label-offset, 2px));
     transform-origin: left;
     transition:
         transform 0.3s ease,
@@ -40,16 +40,20 @@ label.floating-label__label {
     width: calc(100% - 40px);
 }
 
-:where(.floating-label:has(textarea):focus-within) label.floating-label__label {
+:where(.floating-label:has(textarea:focus:not([readonly])))
+    label.floating-label__label {
     background-color: var(
         --floating-label-focus-background-color,
         var(--color-background-primary)
     );
 }
 
-:where(.floating-label:has(.textbox--large, .select--large))
-    label.floating-label__label {
-    transform: scale(0.75) translateY(3px);
+.floating-label:is(
+    .combobox--large,
+    :has(.textbox--large, .select--large, .combobox--large)
+) {
+    --floating-label-offset: 3px;
+    --floating-label-inline-offset: 16px;
 }
 :where(
         .floating-label:not(:focus-within):has(
@@ -60,21 +64,12 @@ label.floating-label__label {
     label.floating-label__label:where(:not(.floating-label__label--focus)) {
     color: var(--floating-label-color, var(--color-foreground-secondary));
     font-size: var(--font-size-body);
-    transform: translateY(12px);
+    transform: translateY(var(--floating-label-inline-offset, 12px));
     width: calc(100% - 40px);
 }
 
-:where(
-        .floating-label:not(:focus-within):has(
-                .textbox--large,
-                .select--large
-            ):has(:placeholder-shown, option:checked:empty)
-    )
-    label.floating-label__label:where(:not(.floating-label__label--focus)) {
-    transform: translateY(16px);
-}
-
-:where(.floating-label:has(:disabled)) label.floating-label__label {
+:where(.floating-label:has(:is(input, textarea, select):disabled))
+    label.floating-label__label {
     color: var(
         --floating-label-disabled-color,
         var(--color-foreground-disabled)
@@ -101,7 +96,9 @@ label.floating-label__label {
     padding-top: 18px;
 }
 
-.floating-label .textbox--large .textbox__control {
+.floating-label .combobox--large .combobox__control > input,
+.floating-label .textbox--large .textbox__control,
+.floating-label.combobox--large .combobox__control > input {
     padding-bottom: 5px;
     padding-top: 23px;
 }
