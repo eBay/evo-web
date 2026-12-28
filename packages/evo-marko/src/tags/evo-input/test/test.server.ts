@@ -6,7 +6,6 @@ import * as stories from "../input.stories";
 const {
   Default,
   WithLabel,
-  FloatingLabel,
   Disabled,
   WithPrefixIcon,
   WithBothIcons,
@@ -42,31 +41,11 @@ describe("evo-input", () => {
     await snapshotHTML(WithPrefixIcon);
   });
 
-  it("renders an input with floating label and without prefix icon", async () => {
-    await snapshotHTML(WithPrefixIcon, { floatingLabel: "test label" });
-  });
-
   it("renders an input with postfix icon", async () => {
     await snapshotHTML(WithPostfixIcon);
   });
 
   it("renders an input with postfix icon button", async () => {
     await snapshotHTML(WithBothIcons);
-  });
-
-  it("renders an input with inline floating label", async () => {
-    await snapshotHTML(FloatingLabel);
-  });
-
-  it("renders an input with opaque floating label", async () => {
-    await snapshotHTML(FloatingLabel, { opaqueLabel: true });
-  });
-
-  it("renders an input with inline floating label and an id", async () => {
-    await snapshotHTML(FloatingLabel, { id: "text-id" });
-  });
-
-  it("renders a disabled input with disabled floating label", async () => {
-    await snapshotHTML(FloatingLabel, { disabled: true });
   });
 });
