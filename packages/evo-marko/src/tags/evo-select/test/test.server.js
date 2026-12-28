@@ -45,31 +45,6 @@ describe("select", () => {
     expect(prettyNormalizedDOM(getByRole("combobox"))).toMatchSnapshot();
   });
 
-  it("renders an input select with inline floating label", async () => {
-    const input = mock.floatingLabel;
-    const { getByRole, getByText } = await render(template, input);
-    expect(prettyNormalizedDOM(getByRole("combobox"))).toMatchSnapshot();
-    expect(
-      prettyNormalizedDOM(getByText(input.floatingLabel)),
-    ).toMatchSnapshot();
-  });
-
-  it("renders an input select with inline floating label and an id", async () => {
-    const input = mock.floatingLabelWithId;
-    const { getByLabelText } = await render(template, input);
-    expect(
-      prettyNormalizedDOM(getByLabelText(input.floatingLabel)),
-    ).toMatchSnapshot();
-  });
-
-  it("renders a disabled input select with disabled floating label", async () => {
-    const input = mock.floatingLabelDisabled;
-    const { getByText } = await render(template, input);
-    expect(
-      prettyNormalizedDOM(getByText(input.floatingLabel)),
-    ).toMatchSnapshot();
-  });
-
   testPassThroughAttributes(template, {
     getClassAndStyleEl(component) {
       return component.getByRole("combobox").parentElement;

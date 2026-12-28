@@ -7,7 +7,6 @@ export interface Option extends Marko.HTML.Option {
 }
 export interface Input extends Marko.HTML.Select {
   option?: Marko.AttrTag<Option>;
-  floatingLabel?: string;
   size?: "regular" | "large";
   fluid?: boolean;
   borderless?: boolean;
@@ -22,11 +21,8 @@ export interface Input extends Marko.HTML.Select {
   valueChange,
   borderless,
   option: inputOptions,
-  floatingLabel,
   size,
   id: baseId,
-  onBlur,
-  onFocus,
   ...htmlInput
 }=input>
 <const/options=[...(inputOptions || [])]>
@@ -56,57 +52,34 @@ export interface Input extends Marko.HTML.Select {
   }
   return list;
 })()>
-<let/focused=false>
 
-<evo-floating-label
-  floatingLabel=floatingLabel
-  size=size
-  htmlFor=id
-  disabled=disabled
-  value=value
-  focused=focused
+<span/selectEl
+  class=[
+    "select",
+    size === "large" && "select--large",
+    fluid && "select--fluid",
+    borderless && "select--borderless",
+    inputClass,
+  ]
+  style=style
 >
-  <span/selectEl
-    class=[
-      "select",
-      size === "large" && "select--large",
-      fluid && "select--fluid",
-      borderless && "select--borderless",
-      inputClass,
-    ]
-    style=style
-  >
-    <select
-      ...htmlInput
-      onBlur(e, target) {
-        focused = false;
-        onBlur && onBlur(e, target);
-      }
-      onFocus(e, target) {
-        focused = true;
-        onFocus && onFocus(e, target);
-      }
-      disabled=disabled
-      id=id
-      value:=value
-    >
-      <for|optionOrGroup| of=list>
-        <if=isGroup(optionOrGroup)>
-          <optgroup label=optionOrGroup.optgroup>
-            <for|option| of=optionOrGroup.options>
-              <const/{ optgroup, ...itemHtmlInput }=option>
-              <option ...itemHtmlInput/>
-            </for>
-          </optgroup>
-        </if>
-        <else>
-          <option ...optionOrGroup as any/>
-        </else>
-      </for>
-    </select>
-    <evo-icon-chevron-down-12/>
-  </span>
-</evo-floating-label>
+  <select ...htmlInput disabled=disabled id=id value:=value>
+    <for|optionOrGroup| of=list>
+      <if=isGroup(optionOrGroup)>
+        <optgroup label=optionOrGroup.optgroup>
+          <for|option| of=optionOrGroup.options>
+            <const/{ optgroup, ...itemHtmlInput }=option>
+            <option ...itemHtmlInput/>
+          </for>
+        </optgroup>
+      </if>
+      <else>
+        <option ...optionOrGroup as any/>
+      </else>
+    </for>
+  </select>
+  <evo-icon-chevron-down-12/>
+</span>
 static function isGroup(v: Option | OptGroup): v is OptGroup {
   return !!v.optgroup;
 }
