@@ -4,6 +4,7 @@ export interface Control {
   "aria-describedby": string | undefined;
   required: boolean | undefined;
   disabled: boolean | undefined;
+  placeholder?: string;
 }
 export interface Input extends Omit<Marko.HTML.Div, "content"> {
   layout?: "inline" | "block";
@@ -12,7 +13,7 @@ export interface Input extends Omit<Marko.HTML.Div, "content"> {
   disabled?: boolean;
   label?: Marko.AttrTag<
     Marko.HTML.Label & {
-      position?: "top" | "start" | "end";
+      position?: "top" | "start" | "end" | "floating";
     }
   >;
   description?: Marko.AttrTag<
@@ -48,6 +49,7 @@ export interface Input extends Omit<Marko.HTML.Div, "content"> {
     .join(" ") || undefined
 )>
 
+<const/invalid=!!description?.a11yErrorText>
 <define/Label>
   <if=label>
     <const/{
@@ -60,10 +62,14 @@ export interface Input extends Omit<Marko.HTML.Div, "content"> {
       for=controlId
       ...htmlLabel
       class=[
-        "field__label",
-        position === "top" && "field__label--stacked",
-        position === "end" && "field__label--end",
-        disabled && "field__label--disabled",
+        position === "floating"
+          ? "floating-label__label"
+          : [
+              "field__label",
+              position === "top" && "field__label--stacked",
+              position === "end" && "field__label--end",
+              disabled && "field__label--disabled",
+            ],
         labelClass,
       ]
     >
@@ -80,22 +86,36 @@ export interface Input extends Omit<Marko.HTML.Div, "content"> {
   <else><span ...input as Marko.HTML.Span/></else>
 </define>
 
-<Root ...htmlInput class=["field", inputClass]>
-  <if=label?.position !== "end">
-    <Label/>
-  </if>
+<const/floating=label?.position === "floating">
+<define/Control>
   <${content}
     control={
       id: controlId,
       "aria-describedby": descriptionId,
       required,
       disabled,
+      ...(floating && { placeholder: " " }),
     }
-    invalid=!!description?.a11yErrorText
+    invalid=invalid
   />
-  <if=label?.position === "end">
-    <Label/>
+</define>
+
+<Root ...htmlInput class=["field", inputClass]>
+  <if=floating>
+    <${layout === "block" ? "div" : "span"} class="floating-label">
+      <Label/>
+      <Control/>
+    </>
   </if>
+  <else>
+    <if=label?.position !== "end">
+      <Label/>
+    </if>
+    <Control/>
+    <if=label?.position === "end">
+      <Label/>
+    </if>
+  </else>
   <if=description>
     <const/{
       a11yErrorText,

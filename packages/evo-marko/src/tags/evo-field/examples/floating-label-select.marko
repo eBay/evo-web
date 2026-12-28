@@ -1,0 +1,11 @@
+import type { Input as FieldInput } from "../index.marko";
+export interface Input extends FieldInput {}
+
+<evo-field|{ control }| ...input>
+  <@label position="floating">Condition</@label>
+  <evo-select ...control>
+    <@option value=""/>
+    <@option value="new">New</@option>
+    <@option value="used">Used</@option>
+  </evo-select>
+</evo-field>
