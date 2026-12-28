@@ -151,6 +151,7 @@ Ask questions about any tests or requirements that there is low confidence about
 ## Constraints
 
 - Do not duplicate tests already covered in the same framework for that component.
+- Test behavior, not that something rendered: assert what a consumer or assistive technology relies on (names, descriptions, states, events, form values). No snapshot per story, no test that an icon exists, and no browser test repeating a helper's unit tests.
 - Do not assert ARIA or keyboard behavior that is **not** documented or clearly implemented—tie tests to the accessibility page and real markup.
 
 ## Examples by type
