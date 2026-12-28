@@ -166,6 +166,21 @@ describe("given the listbox is in an expanded state", () => {
         });
     });
 
+    it("then selecting an option while it rerenders applies the selection", async () => {
+        const rerender = component.rerender({
+            listSelection: "auto",
+            option: options,
+        });
+        await fireEvent.click(component.getByText(options[1].text));
+        await rerender;
+
+        const [[changeEvent]] = component.emitted("change");
+        expect(changeEvent).has.property("index", 1);
+        const button = component.getByRole("button");
+        expect(button).toHaveTextContent(options[1].text);
+        expect(button).toHaveAttribute("aria-expanded", "false");
+    });
+
     describe("when the down arrow key is pressed", () => {
         beforeEach(async () => {
             await pressKey(component.getAllByRole("listbox").find(isVisible), {
