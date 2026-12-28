@@ -32,6 +32,7 @@ export interface Input extends Marko.HTML.Input {
   readonly,
   onBlur,
   onFocus,
+  "aria-describedby": describedby,
   ...htmlInput
 }=input>
 
@@ -71,7 +72,7 @@ export interface Input extends Marko.HTML.Input {
     <input/$control
       ...htmlInput
       aria-describedby=(
-        [prefixText && prefixId, postfixText && postfixId]
+        [describedby, prefixText && prefixId, postfixText && postfixId]
           .filter(Boolean)
           .join(" ") || undefined
       )

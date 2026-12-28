@@ -1,0 +1,122 @@
+export type RootInput = Marko.HTML.Div | Marko.HTML.Span;
+export interface Control {
+  id: string;
+  "aria-describedby": string | undefined;
+  required: boolean | undefined;
+  disabled: boolean | undefined;
+}
+export interface Input extends Omit<Marko.HTML.Div, "content"> {
+  layout?: "inline" | "block";
+  controlId?: string;
+  required?: boolean;
+  disabled?: boolean;
+  label?: Marko.AttrTag<
+    Marko.HTML.Label & {
+      position?: "top" | "start" | "end";
+    }
+  >;
+  description?: Marko.AttrTag<
+    Marko.HTML.Span & {
+      /**
+       * Makes the description an error, with an icon named by this text, such as
+       * `"Error"`.
+       */
+      a11yErrorText?: string;
+      end?: Marko.AttrTag<Marko.HTML.Span>;
+    }
+  >;
+  content?: Marko.Body<[{ control: Control; invalid: boolean }]>;
+}
+
+<const/{
+  class: inputClass,
+  layout = "inline",
+  controlId: inputControlId,
+  required,
+  disabled,
+  label,
+  description,
+  content,
+  ...htmlInput
+}=input>
+<id/controlId=inputControlId>
+<id/helpId=description?.id>
+<id/endId=description?.end?.id>
+<const/descriptionId=(
+  [description?.content && helpId, description?.end && endId]
+    .filter(Boolean)
+    .join(" ") || undefined
+)>
+
+<define/Label>
+  <if=label>
+    <const/{
+      position = "top",
+      class: labelClass,
+      content: labelContent,
+      ...htmlLabel
+    }=label>
+    <label
+      for=controlId
+      ...htmlLabel
+      class=[
+        "field__label",
+        position === "top" && "field__label--stacked",
+        position === "end" && "field__label--end",
+        disabled && "field__label--disabled",
+        labelClass,
+      ]
+    >
+      <${labelContent}/>
+      <if=required>${" "}<sup aria-hidden="true">*</sup></if>
+    </label>
+  </if>
+</define>
+
+<define/Root|input: RootInput|>
+  <if=layout === "block">
+    <div ...input as Marko.HTML.Div/>
+  </if>
+  <else><span ...input as Marko.HTML.Span/></else>
+</define>
+
+<Root ...htmlInput class=["field", inputClass]>
+  <if=label?.position !== "end">
+    <Label/>
+  </if>
+  <${content}
+    control={
+      id: controlId,
+      "aria-describedby": descriptionId,
+      required,
+      disabled,
+    }
+    invalid=!!description?.a11yErrorText
+  />
+  <if=label?.position === "end">
+    <Label/>
+  </if>
+  <if=description>
+    <const/{
+      a11yErrorText,
+      end,
+      content: descriptionContent,
+      ...htmlDescription
+    }=description>
+    <div class=[
+      "field__description",
+      end && "field__description--group",
+      a11yErrorText && "field__description--attention",
+    ]>
+      <if=descriptionContent>
+        <span ...htmlDescription id=helpId>
+          <if=a11yErrorText>
+            <evo-icon-attention-filled-16 a11yText=a11yErrorText/>
+          </if>
+          <${descriptionContent}/>
+        </span>
+      </if>
+      <if=end><span ...end id=endId/></if>
+    </div>
+  </if>
+</Root>

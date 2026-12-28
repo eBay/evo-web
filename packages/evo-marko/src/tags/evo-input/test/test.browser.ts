@@ -60,8 +60,10 @@ describe("given an input with floating label and no value", () => {
       await component.rerender();
     });
 
-    it("it should send a floating label init event", () => {
-      expect(component.emitted("floating-label-init")).has.length(1);
+    it("then is still showing the label inline", () => {
+      expect(component.getByText(floatingLabel)).toHaveClass(
+        "floating-label__label--inline",
+      );
     });
   });
 });
