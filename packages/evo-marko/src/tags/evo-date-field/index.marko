@@ -1,6 +1,8 @@
 import { localeDefault, type MonthISO } from "../../common/dates/date-utils";
+import { placeholder } from "../../common/dates/format";
 import type { DayInput as CalendarDayInput } from "<evo-calendar>";
-import type { DateInputValue, Input as DateFieldInput } from "<evo-date-field>";
+import type { DateInputValue, Input as TextboxInput } from "<date-textbox>";
+import type { Input as FieldInput } from "<evo-field>";
 export type { DateInputValue };
 export type { DayISO } from "../../common/dates/date-utils";
 
@@ -9,10 +11,22 @@ export interface CalendarInput extends Omit<
   "selectMode" | "selected" | "selectedChange" | "locale"
 > {}
 
-export interface Input extends Omit<Marko.HTML.Span, "value"> {
+export interface Input extends Omit<Marko.HTML.Div, "value"> {
   value?: DateInputValue;
   valueChange?: (value: DateInputValue) => void;
+  name?: string;
   locale?: string;
+  label?: Marko.AttrTag<
+    Omit<NonNullable<FieldInput["label"]>, "content"> & {
+      content?: Marko.Body<[{ format: string }]>;
+    }
+  >;
+  floatingLabel?: string;
+  description?: Marko.AttrTag<
+    Omit<NonNullable<FieldInput["description"]>, "content"> & {
+      content?: Marko.Body<[{ format: string }]>;
+    }
+  >;
   /**
    * Accessible label for the button that opens the calendar popover, mapped
    * to `aria-label`.
@@ -25,10 +39,8 @@ export interface Input extends Omit<Marko.HTML.Span, "value"> {
   openChange?: (open: boolean) => void;
   disabled?: boolean;
   readonly?: boolean;
-  invalid?: boolean;
   detachPopover?: boolean;
-  onInvalidDate?: DateFieldInput["onInvalidDate"];
-  input?: DateFieldInput["field"];
+  onInvalidDate?: TextboxInput["onInvalidDate"];
   calendar?: Marko.AttrTag<CalendarInput>;
 }
 
@@ -36,12 +48,14 @@ export interface Input extends Omit<Marko.HTML.Span, "value"> {
   class: inputClass,
   a11yOpenPopoverText = "open calendar",
   collapseOnSelect,
+  name,
+  label,
+  floatingLabel,
+  description,
   disabled,
   readonly,
-  invalid,
   detachPopover,
   onInvalidDate,
-  input: field,
   calendar,
   locale: _locale,
   value: _value,
@@ -55,6 +69,7 @@ export interface Input extends Omit<Marko.HTML.Span, "value"> {
 <let/value:=input.value>
 <let/open:=input.open>
 <id/popoverId>
+<const/format=placeholder(locale)>
 
 <let/visibleMonth=value ? (value.slice(0, 7) as MonthISO) : undefined>
 <let/paneCount=1>
@@ -80,12 +95,9 @@ export interface Input extends Omit<Marko.HTML.Span, "value"> {
   }
 </script>
 
-<const/toggle() {
-  if (disabled || readonly) return;
-  if (!open && value) {
-    visibleMonth = value.slice(0, 7) as MonthISO;
-  }
-  open = !open;
+<const/close() {
+  open = false;
+  textbox().$postfixButton?.().focus();
 }>
 
 <evo-expander/expander
@@ -97,14 +109,11 @@ export interface Input extends Omit<Marko.HTML.Span, "value"> {
   overlay=$popover
 />
 
-<span/$root
+<div/$root
   ...htmlInput
   class=["date-textbox", inputClass]
   onKeyDown(e, el) {
-    if (e.key === "Escape" && open) {
-      open = false;
-      focusTrigger();
-    }
+    if (e.key === "Escape" && open) close();
     onKeyDown && onKeyDown(e, el);
   }
   onFocusOut(e, el) {
@@ -113,28 +122,47 @@ export interface Input extends Omit<Marko.HTML.Span, "value"> {
     }
   }
 >
-  <evo-date-field/fieldControl
-    value=value ?? ""
-    locale=locale
-    index=0
-    disabled=disabled
-    readonly=readonly
-    invalid=invalid
-    field=field
-    trigger={
-      a11yText: a11yOpenPopoverText,
-      open: open ?? false,
-      popoverId,
-      toggle,
-    }
-    valueChange(next) {
-      value = next;
-    }
-    onInvalidDate=onInvalidDate
-  />
-  <const/focusTrigger() {
-    fieldControl().$postfixButton?.()?.focus();
-  }>
+  <evo-field|{ control, invalid }| layout="block" disabled=disabled>
+    <if=label>
+      <@label ...label>
+        <${label.content} format=format/>
+      </@label>
+    </if>
+    <if=description>
+      <@description ...description>
+        <${description.content} format=format/>
+      </@description>
+    </if>
+    <else>
+      <@description>${format}</@description>
+    </else>
+    <date-textbox/textbox
+      id=control.id
+      aria-describedby=control["aria-describedby"]
+      index=0
+      value:=value
+      locale=locale
+      name=name
+      floatingLabel=floatingLabel
+      disabled=disabled
+      readonly=readonly
+      invalid=invalid
+      onInvalidDate=onInvalidDate
+    >
+      <@trigger
+        a11yText=a11yOpenPopoverText
+        aria-expanded=open ? "true" : "false"
+        aria-controls=popoverId
+        disabled=disabled || readonly
+        onClick() {
+          if (!open && value) visibleMonth = value.slice(0, 7) as MonthISO;
+          open = !open;
+        }
+      >
+        <evo-icon-calendar-24/>
+      </@trigger>
+    </date-textbox>
+  </evo-field>
   <div/$popover
     id=popoverId
     hidden=!open
@@ -155,11 +183,8 @@ export interface Input extends Omit<Marko.HTML.Span, "value"> {
       selectedChange(next) {
         if (disabled || readonly) return;
         value = next;
-        if (collapseOnSelect) {
-          open = false;
-          focusTrigger();
-        }
+        if (collapseOnSelect) close();
       }
     />
   </div>
-</span>
+</div>

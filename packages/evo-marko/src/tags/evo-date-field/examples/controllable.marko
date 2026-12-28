@@ -1,0 +1,13 @@
+import type { DateInputValue, Input as DateFieldInput } from "<evo-date-field>";
+export interface Input extends DateFieldInput {}
+
+<let/date="" as DateInputValue>
+
+<p>Selected: ${date || "none"}</p>
+
+<evo-date-field ...input value:=date>
+  <@label>Purchase date</@label>
+  <@calendar a11yNavigateText(month, dir) {
+    return `Go to ${month} (${dir === "prev" ? "Previous" : "Next"} month)`;
+  }/>
+</evo-date-field>

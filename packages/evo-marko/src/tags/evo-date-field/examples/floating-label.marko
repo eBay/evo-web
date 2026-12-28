@@ -1,0 +1,8 @@
+import type { Input as DateFieldInput } from "../index.marko";
+export interface Input extends DateFieldInput {}
+
+<evo-date-field floatingLabel="Purchase date" ...input>
+  <@calendar a11yNavigateText(month, dir) {
+    return `Go to ${month} (${dir === "prev" ? "Previous" : "Next"} month)`;
+  }/>
+</evo-date-field>
