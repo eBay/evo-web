@@ -1,5 +1,6 @@
 import type { ComponentProps } from "react";
 import classNames from "classnames";
+import { FieldLayoutContext } from "./context";
 import type { EvoFieldProps } from "./types";
 import "@ebay/skin/field.mjs";
 
@@ -40,7 +41,7 @@ export function EvoField({
   if (layout === "block") {
     return (
       <div {...(rest as ComponentProps<"div">)} className={classes}>
-        {children}
+        <FieldLayoutContext value="block">{children}</FieldLayoutContext>
       </div>
     );
   }

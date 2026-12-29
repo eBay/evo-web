@@ -1,6 +1,7 @@
 import { useId, useState } from "react";
 import classNames from "classnames";
 import { EvoIconButton } from "../icon-button";
+import { useFloatingLabelPlaceholder } from "../field/context";
 import { useFloatingLabel } from "../utils/use-floating-label";
 import { useFormReset } from "../utils/use-form-reset";
 import { useRefTee } from "../utils/use-ref-tee";
@@ -87,6 +88,7 @@ export function EvoInput({
   const postfixId = customPostfixId || generatedPostfixId;
   const inputId = id ?? (floatingLabelText ? generatedInputId : undefined);
   const currentValue = value !== undefined ? value : uncontrolledValue;
+  const controlPlaceholder = useFloatingLabelPlaceholder(placeholder);
   const floatingLabel = useFloatingLabel({
     alwaysUp: floatingLabelStatic,
     containerTagName: fluid ? "div" : "span",
@@ -155,7 +157,9 @@ export function EvoInput({
           onBlur={handleBlur}
           onChange={handleChange}
           onFocus={handleFocus}
-          placeholder={floatingLabel.showPlaceholder ? placeholder : undefined}
+          placeholder={
+            floatingLabel.showPlaceholder ? controlPlaceholder : undefined
+          }
           readOnly={readOnly}
           value={value}
         />

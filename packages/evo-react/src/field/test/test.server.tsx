@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { renderToString } from "react-dom/server";
-import { EvoField, EvoFieldDescription, EvoLabel } from "../index";
+import {
+  EvoField,
+  EvoFieldDescription,
+  EvoFloatingLabel,
+  EvoLabel,
+} from "../index";
 
 describe("EvoField SSR", () => {
   it("renders inline layout and end label", () => {
@@ -30,6 +35,21 @@ describe("EvoField SSR", () => {
           <EvoFieldDescription id="title-help" type="information">
             Include the brand and model.
           </EvoFieldDescription>
+        </EvoField>,
+      ),
+    ).toMatchSnapshot();
+  });
+
+  it("renders a floating label", () => {
+    expect(
+      renderToString(
+        <EvoField layout="block">
+          <EvoFloatingLabel>
+            <EvoLabel htmlFor="email" required>
+              Email address
+            </EvoLabel>
+            <input id="email" required />
+          </EvoFloatingLabel>
         </EvoField>,
       ),
     ).toMatchSnapshot();
