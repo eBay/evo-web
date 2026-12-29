@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { renderToString } from "react-dom/server";
+import { EvoFloatingLabel, EvoLabel } from "../../field";
 import { EvoSelect, EvoSelectOption, EvoSelectOptionGroup } from "../index";
 
 describe("EvoSelect SSR", () => {
@@ -17,16 +18,15 @@ describe("EvoSelect SSR", () => {
   it("renders a floating label, native option group, and large treatment", () => {
     expect(
       renderToString(
-        <EvoSelect
-          floatingLabel="Shipping method"
-          size="large"
-          aria-invalid="true"
-        >
-          <EvoSelectOption value="">Choose</EvoSelectOption>
-          <EvoSelectOptionGroup label="Domestic">
-            <EvoSelectOption value="express">Express</EvoSelectOption>
-          </EvoSelectOptionGroup>
-        </EvoSelect>,
+        <EvoFloatingLabel>
+          <EvoLabel htmlFor="shipping">Shipping method</EvoLabel>
+          <EvoSelect id="shipping" size="large" aria-invalid="true">
+            <EvoSelectOption value="">Choose</EvoSelectOption>
+            <EvoSelectOptionGroup label="Domestic">
+              <EvoSelectOption value="express">Express</EvoSelectOption>
+            </EvoSelectOptionGroup>
+          </EvoSelect>
+        </EvoFloatingLabel>,
       ),
     ).toMatchSnapshot();
   });

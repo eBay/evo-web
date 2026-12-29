@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { EvoButton } from "../button";
+import { EvoFloatingLabel, EvoLabel } from "../field";
 import { EvoTextarea } from "./textarea";
 
 const meta: Meta<typeof EvoTextarea> = {
@@ -18,15 +19,6 @@ const meta: Meta<typeof EvoTextarea> = {
     invalid: {
       control: "boolean",
     },
-    floatingLabel: {
-      control: "text",
-    },
-    floatingLabelStatic: {
-      control: "boolean",
-    },
-    opaqueLabel: {
-      control: "boolean",
-    },
   },
 };
 
@@ -39,6 +31,16 @@ export const Default: Story = {
     "aria-label": "Message to seller",
     placeholder: "Ask about item condition or delivery",
   },
+};
+
+/** `EvoFloatingLabel` puts the label inside the textarea, over an opaque background. */
+export const FloatingLabel: Story = {
+  render: (args) => (
+    <EvoFloatingLabel>
+      <EvoLabel htmlFor="floating-description">Description</EvoLabel>
+      <EvoTextarea {...args} id="floating-description" />
+    </EvoFloatingLabel>
+  ),
 };
 
 function ControlledExample(args: Story["args"]) {

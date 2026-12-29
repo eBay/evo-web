@@ -1,11 +1,6 @@
-import { useCallback, useId, useState } from "react";
 import type { ChangeEvent } from "react";
 import classNames from "classnames";
 import { EvoIconChevronDown12 } from "../icon/icons/chevron-down-12";
-import { useFloatingLabel } from "../utils/use-floating-label";
-import { useFormReset } from "../utils/use-form-reset";
-import { useRefTee } from "../utils/use-ref-tee";
-import { PlaceholderHiddenContext } from "./context";
 import type { EvoSelectProps } from "./types";
 import "@ebay/skin/select.mjs";
 
@@ -16,7 +11,8 @@ import "@ebay/skin/select.mjs";
  * `EvoSelectOption` renders an option. Place grouped options inside
  * `EvoSelectOptionGroup`; this keeps the native `<optgroup>` structure without
  * inspecting children. `value` and `onChange` support controlled use,
- * while `defaultValue` supports uncontrolled use.
+ * while `defaultValue` supports uncontrolled use. For a floating label, wrap it
+ * with its `EvoLabel` in `EvoFloatingLabel`.
  *
  * ## Usage
  *
@@ -32,131 +28,54 @@ import "@ebay/skin/select.mjs";
  * </EvoSelect>
  * ```
  *
- * @summary Native select with Skin styling and optional floating label.
+ * @summary Native select with Skin styling.
  */
 export function EvoSelect<Value extends string = string>({
-  "aria-invalid": ariaInvalid,
   borderless = false,
-  children,
   className,
   defaultValue,
-  disabled,
-  floatingLabel: floatingLabelText,
   fluid = false,
-  id,
   multiple,
-  onBlur,
   onChange,
-  onFocus,
-  ref,
   size = "regular",
   style,
   value,
   ...rest
 }: EvoSelectProps<Value>) {
-  const generatedId = useId();
-  const inputId = id ?? (floatingLabelText ? generatedId : undefined);
-  const [focused, setFocused] = useState(false);
-  const [uncontrolledValue, setUncontrolledValue] = useState<
-    string | readonly string[] | undefined
-  >(defaultValue);
-  const [setSelectRef, selectRef] = useRefTee<HTMLSelectElement | null>(
-    ref,
-    null,
-  );
   const isControlled = value !== undefined;
-  const syncUncontrolledValue = useCallback(() => {
-    const select = selectRef.current;
-    if (select && !isControlled) {
-      setUncontrolledValue(
-        select.multiple
-          ? Array.from(select.selectedOptions, (option) => option.value)
-          : select.value,
-      );
-    }
-  }, [isControlled, selectRef]);
-  // The browser picks the selection itself when options mount, change or reset,
-  // so the ref re-attaches with new children to read it.
-  const attachSelect = useCallback(
-    (node: HTMLSelectElement | null) => {
-      const cleanup = setSelectRef(node);
-      syncUncontrolledValue();
-      return cleanup;
-    },
-    [children, setSelectRef, syncUncontrolledValue],
-  );
-  useFormReset(selectRef, null, syncUncontrolledValue);
-  const currentValue = isControlled ? value : uncontrolledValue;
-  const floatingLabel = useFloatingLabel({
-    disabled,
-    focused,
-    invalid: ariaInvalid === true || ariaInvalid === "true",
-    size,
-    text: floatingLabelText,
-    value: currentValue,
-  });
 
   const handleChange = (event: ChangeEvent<HTMLSelectElement>) => {
     if (multiple) {
-      const nextValue = Array.from(
-        event.currentTarget.selectedOptions,
-        (option) => option.value,
+      onChange?.(
+        Array.from(
+          event.currentTarget.selectedOptions,
+          (option) => option.value,
+        ) as Value[],
       );
-      if (!isControlled) {
-        setUncontrolledValue(nextValue);
-      }
-      onChange?.(nextValue as Value[]);
     } else {
-      const nextValue = event.currentTarget.value;
-      if (!isControlled) {
-        setUncontrolledValue(nextValue);
-      }
-      onChange?.(nextValue as Value);
+      onChange?.(event.currentTarget.value as Value);
     }
   };
 
-  const handleFocus: NonNullable<EvoSelectProps["onFocus"]> = (event) => {
-    setFocused(true);
-    onFocus?.(event);
-  };
-
-  const handleBlur: NonNullable<EvoSelectProps["onBlur"]> = (event) => {
-    setFocused(false);
-    onBlur?.(event);
-  };
-
   return (
-    <floatingLabel.Container {...floatingLabel.containerProps}>
-      <floatingLabel.Label {...floatingLabel.labelProps} htmlFor={inputId} />
-      <span
-        className={classNames(
-          "select",
-          size === "large" && "select--large",
-          fluid && "select--fluid",
-          borderless && "select--borderless",
-          className,
-        )}
-        style={style}
-      >
-        <select
-          {...rest}
-          ref={attachSelect}
-          aria-invalid={ariaInvalid}
-          defaultValue={isControlled ? undefined : defaultValue}
-          disabled={disabled}
-          id={inputId}
-          multiple={multiple}
-          onBlur={handleBlur}
-          onChange={handleChange}
-          onFocus={handleFocus}
-          value={value}
-        >
-          <PlaceholderHiddenContext value={!floatingLabel.showPlaceholder}>
-            {children}
-          </PlaceholderHiddenContext>
-        </select>
-        <EvoIconChevronDown12 height="8" width="8" />
-      </span>
-    </floatingLabel.Container>
+    <span
+      className={classNames(
+        "select",
+        size === "large" && "select--large",
+        fluid && "select--fluid",
+        borderless && "select--borderless",
+        className,
+      )}
+      style={style}
+    >
+      <select
+        {...rest}
+        defaultValue={isControlled ? undefined : defaultValue}
+        multiple={multiple}
+        onChange={handleChange}
+        value={value}
+      />
+      <EvoIconChevronDown12 height="8" width="8" />
+    </span>
   );
 }

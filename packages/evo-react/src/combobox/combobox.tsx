@@ -10,7 +10,7 @@ import classNames from "classnames";
 import { EvoIconButton } from "../icon-button";
 import { useActiveDescendant } from "../utils/use-active-descendant";
 import { useExpander } from "../utils/use-expander";
-import { useFloatingLabel } from "../utils/use-floating-label";
+import { useFloatingLabelPlaceholder } from "../field/context";
 import { useRefTee } from "../utils/use-ref-tee";
 import { useFormReset } from "../utils/use-form-reset";
 import { ComboboxProvider } from "./context";
@@ -44,10 +44,7 @@ const activeDescendantScrollIntoView: ScrollIntoViewOptions = {
  *   EvoComboboxOption,
  * } from "@evo-web/react/combobox";
  *
- * <EvoCombobox
- *   floatingLabel="Advertising campaign"
- *   placeholder="Choose a campaign"
- * >
+ * <EvoCombobox aria-label="Advertising campaign" placeholder="Choose a campaign">
  *   <EvoComboboxOption text="Back-to-school promotion" />
  *   <EvoComboboxOption text="Fourth of July sale (paused)" />
  *   <EvoComboboxOption text="Store subscriber coupon" />
@@ -64,7 +61,6 @@ export function EvoCombobox({
   defaultOpen = false,
   defaultValue = "",
   disabled,
-  floatingLabel: floatingLabelText,
   fluid = false,
   id,
   inputSize,
@@ -94,7 +90,6 @@ export function EvoCombobox({
   const [temporaryValue, setTemporaryValue] = useState<TemporaryValue | null>(
     null,
   );
-  const [focused, setFocused] = useState(false);
   const currentValue = isControlled ? value : uncontrolledValue;
   const expander = useExpander({
     defaultOpen,
@@ -146,14 +141,7 @@ export function EvoCombobox({
     }
   }, [activeDescendant.reset, disabled]);
 
-  const floatingLabel = useFloatingLabel({
-    containerTagName: fluid ? "div" : "span",
-    disabled,
-    focused: focused || effectiveOpen,
-    size: inputSize,
-    text: floatingLabelText,
-    value: displayedValue,
-  });
+  const controlPlaceholder = useFloatingLabelPlaceholder(placeholder);
 
   const setInputElement = useCallback(
     (node: HTMLInputElement | null) => {
@@ -215,7 +203,6 @@ export function EvoCombobox({
         return;
       }
 
-      setFocused(false);
       requestOpen(false);
       activeDescendant.reset();
 
@@ -246,7 +233,6 @@ export function EvoCombobox({
         return;
       }
 
-      setFocused(true);
       requestOpen(true);
       onFocus?.(event);
     },
@@ -365,79 +351,74 @@ export function EvoCombobox({
       disabled={disabled}
       selectOption={selectOption}
     >
-      <floatingLabel.Container {...floatingLabel.containerProps}>
-        <floatingLabel.Label {...floatingLabel.labelProps} htmlFor={inputId} />
-        <Wrapper
-          className={classNames(
-            "combobox",
-            fluid && "combobox--fluid",
-            inputSize === "large" && "combobox--large",
-            effectiveOpen && "combobox--expanded",
-            className,
-          )}
-          style={style}
-          onBlurCapture={handleFocusOut}
+      <Wrapper
+        className={classNames(
+          "combobox",
+          fluid && "combobox--fluid",
+          inputSize === "large" && "combobox--large",
+          effectiveOpen && "combobox--expanded",
+          className,
+        )}
+        style={style}
+        onBlurCapture={handleFocusOut}
+      >
+        <span
+          className={classNames("combobox__control", {
+            "combobox__control--actionable": Boolean(postfixButtonProps),
+            "combobox__control--borderless": borderless,
+          })}
         >
-          <span
-            className={classNames("combobox__control", {
-              "combobox__control--actionable": Boolean(postfixButtonProps),
-              "combobox__control--borderless": borderless,
-            })}
-          >
-            <input
-              {...inputProps}
-              id={inputId}
-              ref={setInputElement}
-              type="text"
-              role="combobox"
-              disabled={disabled}
-              value={displayedValue}
-              placeholder={
-                floatingLabel.showPlaceholder ? placeholder : undefined
-              }
-              autoComplete="off"
-              aria-autocomplete={filterMethod === "none" ? "none" : "list"}
-              aria-haspopup="listbox"
-              aria-expanded={effectiveOpen}
-              aria-owns={listboxId}
-              aria-controls={listboxId}
-              aria-activedescendant={activeOption?.id}
-              onBlur={handleBlur}
-              onChange={handleChange}
-              onClick={handleClick}
-              onFocus={handleFocus}
-              onKeyDown={handleKeyDown}
-            />
-            {postfix &&
-              (postfixButtonProps ? (
-                <EvoIconButton
-                  {...postfixButtonProps}
-                  disabled={disabled || postfixButtonProps.disabled}
-                  transparent
-                  onClick={handlePostfixClick}
-                  onMouseDown={handlePostfixMouseDown}
-                >
-                  {postfix.icon}
-                </EvoIconButton>
-              ) : (
-                postfix.icon
-              ))}
-          </span>
-          <div
-            id={listboxId}
-            ref={setListboxElement}
-            role="listbox"
-            className={classNames(
-              "combobox__listbox",
-              "combobox__listbox--set-position",
-              detachPopover && "combobox__listbox--fixed",
-            )}
-            style={expander.floatingStyles}
-          >
-            {children}
-          </div>
-        </Wrapper>
-      </floatingLabel.Container>
+          <input
+            {...inputProps}
+            id={inputId}
+            ref={setInputElement}
+            type="text"
+            role="combobox"
+            disabled={disabled}
+            value={displayedValue}
+            placeholder={controlPlaceholder}
+            autoComplete="off"
+            aria-autocomplete={filterMethod === "none" ? "none" : "list"}
+            aria-haspopup="listbox"
+            aria-expanded={effectiveOpen}
+            aria-owns={listboxId}
+            aria-controls={listboxId}
+            aria-activedescendant={activeOption?.id}
+            onBlur={handleBlur}
+            onChange={handleChange}
+            onClick={handleClick}
+            onFocus={handleFocus}
+            onKeyDown={handleKeyDown}
+          />
+          {postfix &&
+            (postfixButtonProps ? (
+              <EvoIconButton
+                {...postfixButtonProps}
+                disabled={disabled || postfixButtonProps.disabled}
+                transparent
+                onClick={handlePostfixClick}
+                onMouseDown={handlePostfixMouseDown}
+              >
+                {postfix.icon}
+              </EvoIconButton>
+            ) : (
+              postfix.icon
+            ))}
+        </span>
+        <div
+          id={listboxId}
+          ref={setListboxElement}
+          role="listbox"
+          className={classNames(
+            "combobox__listbox",
+            "combobox__listbox--set-position",
+            detachPopover && "combobox__listbox--fixed",
+          )}
+          style={expander.floatingStyles}
+        >
+          {children}
+        </div>
+      </Wrapper>
     </ComboboxProvider>
   );
 }

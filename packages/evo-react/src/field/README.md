@@ -14,7 +14,7 @@ Wrap an `EvoLabel` and its control in `EvoFloatingLabel` to put the label inside
 ```
 
 - The label takes its state from the control: set `disabled` and `invalid` (or `aria-invalid`) on the control.
-- `EvoInput` gets `placeholder=" "` inside a floating label, which Skin needs to tell when they are empty. Your own placeholder replaces it, but an empty `placeholder=""` keeps the label floating.
+- `EvoInput`, `EvoTextarea` and `EvoCombobox` get `placeholder=" "` inside a floating label, which Skin needs to tell when they are empty. Your own placeholder replaces it, but an empty `placeholder=""` keeps the label floating.
 - `static` keeps the label raised even while the control is empty.
 
 ## Documentation

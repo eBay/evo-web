@@ -2,6 +2,7 @@ import { createRef, useRef, useState } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";
+import { EvoFloatingLabel, EvoLabel } from "../../field";
 import { EvoIconClose12 } from "../../icon/icons/close-12";
 import { EvoCombobox } from "../combobox";
 import { EvoComboboxOption } from "../combobox-option";
@@ -9,7 +10,7 @@ import type { EvoComboboxProps } from "../types";
 
 function ComboboxFixture(props: EvoComboboxProps) {
   return (
-    <EvoCombobox floatingLabel="Campaign" {...props}>
+    <EvoCombobox aria-label="Campaign" {...props}>
       <EvoComboboxOption text="August Campaign" />
       <EvoComboboxOption text="Basic Offer" />
     </EvoCombobox>
@@ -235,7 +236,7 @@ describe("evo-combobox", () => {
         const [showFirst, setShowFirst] = useState(true);
         return (
           <EvoCombobox
-            floatingLabel="Campaign"
+            aria-label="Campaign"
             onKeyDown={(event) => {
               if (event.key === "ArrowDown") {
                 setShowFirst(false);
@@ -289,7 +290,7 @@ describe("evo-combobox", () => {
 
     it("treats regex characters in the query literally", async () => {
       const screen = await render(
-        <EvoCombobox floatingLabel="Language" filterMethod="auto">
+        <EvoCombobox aria-label="Language" filterMethod="auto">
           <EvoComboboxOption text="C++" />
           <EvoComboboxOption text="C#" />
         </EvoCombobox>,
@@ -340,7 +341,7 @@ describe("evo-combobox", () => {
               Load more suggestions
             </button>
             <EvoCombobox
-              floatingLabel="City"
+              aria-label="City"
               filterMethod="manual"
               value={value}
               onValueChange={setValue}
@@ -402,7 +403,7 @@ describe("evo-combobox", () => {
               Change filter method
             </button>
             <EvoCombobox
-              floatingLabel="Campaign"
+              aria-label="Campaign"
               defaultValue="missing"
               filterMethod={filterMethod}
             >
@@ -529,7 +530,7 @@ describe("evo-combobox", () => {
 
         return (
           <EvoCombobox
-            floatingLabel="Campaign"
+            aria-label="Campaign"
             listSelection={selection}
             onKeyDown={(event) => {
               if (event.key === "ArrowDown" && ++arrowPresses.current === 2) {
@@ -704,7 +705,7 @@ describe("evo-combobox", () => {
           disabled
           open
           onValueChange={onValueChange}
-          floatingLabel="Campaign"
+          aria-label="Campaign"
         >
           <EvoComboboxOption
             text="August Campaign"
@@ -853,17 +854,33 @@ describe("evo-combobox", () => {
     });
   });
 
+  describe("floating label", () => {
+    it("takes its name and a blank placeholder from EvoFloatingLabel", async () => {
+      const screen = await render(
+        <EvoFloatingLabel>
+          <EvoLabel htmlFor="campaign">Campaign</EvoLabel>
+          <EvoCombobox id="campaign">
+            <EvoComboboxOption text="August Campaign" />
+          </EvoCombobox>
+        </EvoFloatingLabel>,
+      );
+      const input = screen.getByRole("combobox", { name: "Campaign" });
+
+      await expect.element(input).toHaveAttribute("placeholder", " ");
+      expect(
+        input.element().closest(".floating-label > .combobox"),
+      ).not.toBeNull();
+    });
+  });
+
   describe("listbox layout", () => {
-    it("uses the large Skin treatment for the input and floating label", async () => {
+    it("uses the large Skin treatment for the input", async () => {
       const screen = await render(<ComboboxFixture inputSize="large" />);
       const input = screen
         .getByRole("combobox", { name: "Campaign" })
         .element();
 
       expect(input.closest(".combobox")).toHaveClass("combobox--large");
-      expect(input.closest(".floating-label")).toHaveClass(
-        "floating-label--large",
-      );
       expect(input.getBoundingClientRect().height).toBe(48);
     });
 
@@ -874,9 +891,6 @@ describe("evo-combobox", () => {
         .element();
 
       expect(input.closest(".combobox")).not.toHaveClass("combobox--large");
-      expect(input.closest(".floating-label")).not.toHaveClass(
-        "floating-label--large",
-      );
       expect(input.getBoundingClientRect().height).toBe(40);
     });
 

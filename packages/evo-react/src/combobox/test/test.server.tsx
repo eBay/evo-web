@@ -1,12 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { renderToString } from "react-dom/server";
+import { EvoField, EvoFloatingLabel, EvoLabel } from "../../field";
 import { EvoIconClose12 } from "../../icon/icons/close-12";
 import { EvoCombobox } from "../combobox";
 import { EvoComboboxOption } from "../combobox-option";
 
 function renderCombobox(props: Parameters<typeof EvoCombobox>[0] = {}) {
   return renderToString(
-    <EvoCombobox floatingLabel="Campaign" {...props}>
+    <EvoCombobox aria-label="Campaign" {...props}>
       <EvoComboboxOption text="August Campaign" />
       <EvoComboboxOption text="Basic Offer" />
     </EvoCombobox>,
@@ -20,11 +21,17 @@ describe("EvoCombobox SSR", () => {
 
   it("renders a fluid combobox with a floating label", () => {
     expect(
-      renderCombobox({
-        defaultValue: "August Campaign",
-        floatingLabel: "Campaign",
-        fluid: true,
-      }),
+      renderToString(
+        <EvoField layout="block">
+          <EvoFloatingLabel>
+            <EvoLabel htmlFor="campaign">Campaign</EvoLabel>
+            <EvoCombobox id="campaign" defaultValue="August Campaign" fluid>
+              <EvoComboboxOption text="August Campaign" />
+              <EvoComboboxOption text="Basic Offer" />
+            </EvoCombobox>
+          </EvoFloatingLabel>
+        </EvoField>,
+      ),
     ).toMatchSnapshot();
   });
 

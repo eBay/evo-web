@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { EvoFloatingLabel, EvoLabel } from "../field";
 import { EvoSelect, EvoSelectOption, EvoSelectOptionGroup } from "./index";
 
 const meta: Meta<typeof EvoSelect> = {
@@ -35,15 +36,18 @@ export const Default: Story = {
 /** Explicit option groups preserve native optgroup markup. */
 export const WithGroups: Story = {
   render: (args) => (
-    <EvoSelect {...args} floatingLabel="Shipping method">
-      <EvoSelectOption value="">Choose a shipping method</EvoSelectOption>
-      <EvoSelectOptionGroup label="Domestic">
-        <EvoSelectOption value="standard">Standard shipping</EvoSelectOption>
-        <EvoSelectOption value="express">Express shipping</EvoSelectOption>
-      </EvoSelectOptionGroup>
-      <EvoSelectOptionGroup label="International">
-        <EvoSelectOption value="global">Global shipping</EvoSelectOption>
-      </EvoSelectOptionGroup>
-    </EvoSelect>
+    <EvoFloatingLabel>
+      <EvoLabel htmlFor="grouped-shipping">Shipping method</EvoLabel>
+      <EvoSelect {...args} id="grouped-shipping">
+        <EvoSelectOption value="" />
+        <EvoSelectOptionGroup label="Domestic">
+          <EvoSelectOption value="standard">Standard shipping</EvoSelectOption>
+          <EvoSelectOption value="express">Express shipping</EvoSelectOption>
+        </EvoSelectOptionGroup>
+        <EvoSelectOptionGroup label="International">
+          <EvoSelectOption value="global">Global shipping</EvoSelectOption>
+        </EvoSelectOptionGroup>
+      </EvoSelect>
+    </EvoFloatingLabel>
   ),
 };
