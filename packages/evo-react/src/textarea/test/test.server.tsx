@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { renderToString } from "react-dom/server";
+import { EvoFloatingLabel, EvoLabel } from "../../field";
 import { EvoTextarea } from "../textarea";
 
 describe("EvoTextarea SSR", () => {
@@ -25,7 +26,12 @@ describe("EvoTextarea SSR", () => {
 
   it("renders a floating label", () => {
     expect(
-      renderToString(<EvoTextarea floatingLabel="Description" opaqueLabel />),
+      renderToString(
+        <EvoFloatingLabel>
+          <EvoLabel htmlFor="description">Description</EvoLabel>
+          <EvoTextarea id="description" />
+        </EvoFloatingLabel>,
+      ),
     ).toMatchSnapshot();
   });
 

@@ -3,12 +3,13 @@ import { EvoCheckbox } from "../checkbox/checkbox";
 import { EvoInput } from "../input/input";
 import { EvoFieldDescription } from "./description";
 import { EvoField } from "./field";
+import { EvoFloatingLabel } from "./floating-label";
 import { EvoLabel } from "./label";
 
 const meta: Meta<typeof EvoField> = {
   title: "Form Input/EvoField",
   component: EvoField,
-  subcomponents: { EvoLabel, EvoFieldDescription },
+  subcomponents: { EvoLabel, EvoFieldDescription, EvoFloatingLabel },
   argTypes: {
     layout: { control: "select", options: ["inline", "block"] },
   },
@@ -57,6 +58,31 @@ export const LabelAtEnd: Story = {
       <EvoLabel htmlFor="watch-search" position="end">
         Save this search
       </EvoLabel>
+    </EvoField>
+  ),
+};
+
+/**
+ * `EvoFloatingLabel` puts the label inside its control, raised once the
+ * control has focus or a value. The label takes `disabled` and `invalid` from
+ * the control.
+ */
+export const FloatingLabel: Story = {
+  args: { layout: "block" },
+  render: (args) => (
+    <EvoField {...args}>
+      <EvoFloatingLabel>
+        <EvoLabel htmlFor="floating-email">Email address</EvoLabel>
+        <EvoInput
+          id="floating-email"
+          type="email"
+          autoComplete="email"
+          aria-describedby="floating-email-help"
+        />
+      </EvoFloatingLabel>
+      <EvoFieldDescription id="floating-email-help">
+        Your receipt is sent here.
+      </EvoFieldDescription>
     </EvoField>
   ),
 };

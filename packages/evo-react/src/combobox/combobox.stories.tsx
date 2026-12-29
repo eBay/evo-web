@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useArgs } from "storybook/preview-api";
 import { EvoButton } from "../button";
+import { EvoFloatingLabel, EvoLabel } from "../field";
 import { EvoIconClear16 } from "../icon/icons/clear-16";
 import { EvoCombobox } from "./combobox";
 import { EvoComboboxOption } from "./combobox-option";
@@ -41,9 +42,6 @@ const meta: Meta<typeof EvoCombobox> = {
     disabled: {
       control: "boolean",
     },
-    floatingLabel: {
-      control: "text",
-    },
     fluid: {
       control: "boolean",
       table: { defaultValue: { summary: "false" } },
@@ -64,7 +62,7 @@ const meta: Meta<typeof EvoCombobox> = {
     },
   },
   args: {
-    floatingLabel: "Advertising campaign",
+    "aria-label": "Advertising campaign",
     filterMethod: "auto",
     listSelection: "automatic",
     placeholder: "Choose a campaign",
@@ -83,6 +81,21 @@ export const Default: Story = {
       <EvoComboboxOption text="Fourth of July sale (paused)" />
       <EvoComboboxOption text="Store subscriber coupon" />
     </EvoCombobox>
+  ),
+};
+
+/** `EvoFloatingLabel` puts the label inside the combobox's input. */
+export const FloatingLabel: Story = {
+  args: { "aria-label": undefined },
+  render: (args) => (
+    <EvoFloatingLabel>
+      <EvoLabel htmlFor="floating-campaign">Advertising campaign</EvoLabel>
+      <EvoCombobox {...args} id="floating-campaign">
+        <EvoComboboxOption text="Back-to-school promotion" />
+        <EvoComboboxOption text="Fourth of July sale (paused)" />
+        <EvoComboboxOption text="Store subscriber coupon" />
+      </EvoCombobox>
+    </EvoFloatingLabel>
   ),
 };
 
@@ -154,7 +167,7 @@ export const ManualFiltering: Story = {
     return (
       <EvoCombobox
         {...args}
-        floatingLabel="Item location"
+        aria-label="Item location"
         placeholder="Search cities"
         filterMethod="manual"
         value={value}

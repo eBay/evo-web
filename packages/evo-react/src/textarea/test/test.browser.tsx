@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { render } from "vitest-browser-react";
 import { userEvent } from "vitest/browser";
 import { createRef } from "react";
+import { EvoFloatingLabel, EvoLabel } from "../../field";
 import { EvoTextarea } from "../textarea";
 
 describe("evo-textarea", () => {
@@ -44,22 +45,17 @@ describe("evo-textarea", () => {
     );
   });
 
-  it("raises a floating label when text is entered", async () => {
+  it("takes its name and a blank placeholder from EvoFloatingLabel", async () => {
     const screen = await render(
-      <EvoTextarea floatingLabel="Description" opaqueLabel />,
+      <EvoFloatingLabel>
+        <EvoLabel htmlFor="description">Description</EvoLabel>
+        <EvoTextarea id="description" />
+      </EvoFloatingLabel>,
     );
-    const textarea = screen.getByRole("textbox", { name: "Description" });
-    const label = screen.getByText("Description");
 
-    await expect.element(label).toHaveClass("floating-label__label--inline");
-    await user.type(textarea, "Details");
-    await user.tab();
     await expect
-      .element(label)
-      .not.toHaveClass("floating-label__label--inline");
-    expect(label.element().closest(".floating-label")).toHaveClass(
-      "floating-label--opaque",
-    );
+      .element(screen.getByRole("textbox", { name: "Description" }))
+      .toHaveAttribute("placeholder", " ");
   });
 
   it("forwards ref to the native textarea", async () => {

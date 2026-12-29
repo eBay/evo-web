@@ -10,12 +10,6 @@ type BaseSelectProps<Value extends string> = Omit<
   defaultValue?: Value | readonly Value[];
   /** Removes the select border while retaining the native control. */
   borderless?: boolean;
-  /**
-   * Displays a label that rises when focused or when a value is selected.
-   * While the label is inline, an `EvoSelectOption` with an empty `value`
-   * renders no text so it does not overlap the label.
-   */
-  floatingLabel?: string;
   /** Makes the select fill its containing block. */
   fluid?: boolean;
   /** Selects the regular or large Skin treatment. Defaults to `"regular"`. */

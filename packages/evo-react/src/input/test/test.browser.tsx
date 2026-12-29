@@ -4,6 +4,7 @@ import { userEvent } from "vitest/browser";
 import { createRef, useState } from "react";
 import { EvoIconClear16 } from "../../icon/icons/clear-16";
 import { EvoIconSearch16 } from "../../icon/icons/search-16";
+import { EvoFloatingLabel, EvoLabel } from "../../field";
 import { EvoInput } from "../input";
 
 describe("evo-input", () => {
@@ -142,6 +143,28 @@ describe("evo-input", () => {
     await expect
       .element(label)
       .not.toHaveClass("floating-label__label--inline");
+  });
+
+  it("gets a blank placeholder inside EvoFloatingLabel and keeps its own", async () => {
+    const screen = await render(
+      <>
+        <EvoFloatingLabel>
+          <EvoLabel htmlFor="email">Email address</EvoLabel>
+          <EvoInput id="email" />
+        </EvoFloatingLabel>
+        <EvoFloatingLabel>
+          <EvoLabel htmlFor="hint">Hint</EvoLabel>
+          <EvoInput id="hint" placeholder="name@example.com" />
+        </EvoFloatingLabel>
+      </>,
+    );
+
+    await expect
+      .element(screen.getByRole("textbox", { name: "Email address" }))
+      .toHaveAttribute("placeholder", " ");
+    await expect
+      .element(screen.getByRole("textbox", { name: "Hint" }))
+      .toHaveAttribute("placeholder", "name@example.com");
   });
 
   it("forwards ref to the native input", async () => {

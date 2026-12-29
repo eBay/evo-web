@@ -16,6 +16,11 @@ export type EvoFieldProps =
       layout: "block";
     });
 
+export type EvoFloatingLabelProps = ComponentProps<"span"> & {
+  /** Keeps the label raised even while its control is empty. Defaults to `false`. */
+  static?: boolean;
+};
+
 export type EvoLabelProps = ComponentProps<"label"> & {
   /** Places the label above its associated control. Defaults to `false`. */
   stacked?: boolean;

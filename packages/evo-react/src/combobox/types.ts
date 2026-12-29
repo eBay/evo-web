@@ -52,8 +52,6 @@ export type EvoComboboxProps = Omit<
   defaultOpen?: boolean;
   /** Initial input value for uncontrolled usage. Ignored when `value` is provided. */
   defaultValue?: string;
-  /** Floating label text shown above the input when focused or filled. */
-  floatingLabel?: string;
   /** Stretches the component to fill its container. */
   fluid?: boolean;
   /**

@@ -1,4 +1,6 @@
+import { use } from "react";
 import classNames from "classnames";
+import { FloatingLabelContext } from "./context";
 import type { EvoLabelProps } from "./types";
 
 /**
@@ -15,13 +17,21 @@ export function EvoLabel({
   position = "start",
   ...rest
 }: EvoLabelProps) {
+  const floating = use(FloatingLabelContext);
   return (
     <label
       {...rest}
       className={classNames(
-        "field__label",
-        stacked && "field__label--stacked",
-        position === "end" && "field__label--end",
+        floating
+          ? [
+              "floating-label__label",
+              floating.static && "floating-label__label--static",
+            ]
+          : [
+              "field__label",
+              stacked && "field__label--stacked",
+              position === "end" && "field__label--end",
+            ],
         className,
       )}
     >

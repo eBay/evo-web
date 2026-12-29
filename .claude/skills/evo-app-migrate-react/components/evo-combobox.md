@@ -70,6 +70,7 @@ Use `defaultOpen` for an initially open uncontrolled combobox. Use `detachPopove
 
 - `dropdownRef`: use the native React 19 input `ref`; listbox refs are internal.
 - `opaqueLabel`: not supported by Evo Marko or Evo React input conventions.
+- `floatingLabel`: wrap an `EvoLabel` and the combobox in `EvoFloatingLabel` from `@evo-web/react/field`.
 - `onFloatingLabelInit`: the floating label no longer has an imperative initialization phase.
 - `onSelect`: use `onValueChange` for committed textbox value changes.
 - Option `value`: Text suggestion migrations should use the option's `text`; legacy machine-readable values identify an entity selector and require manual engineering review.

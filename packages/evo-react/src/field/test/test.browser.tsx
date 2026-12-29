@@ -2,7 +2,13 @@ import { createRef } from "react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";
-import { EvoField, EvoFieldDescription, EvoLabel } from "../index";
+import { EvoInput } from "../../input";
+import {
+  EvoField,
+  EvoFieldDescription,
+  EvoFloatingLabel,
+  EvoLabel,
+} from "../index";
 
 describe("evo-field", () => {
   let user: ReturnType<typeof userEvent.setup>;
@@ -116,5 +122,91 @@ describe("evo-field", () => {
     await expect
       .element(description)
       .toHaveClass("field__description--attention");
+  });
+
+  describe("EvoFloatingLabel", () => {
+    it("wraps its label and control in a span, or a div in a block field", async () => {
+      const screen = await render(
+        <>
+          <EvoFloatingLabel data-testid="inline">
+            <EvoLabel htmlFor="inline-email">Email</EvoLabel>
+            <EvoInput id="inline-email" />
+          </EvoFloatingLabel>
+          <EvoField layout="block">
+            <EvoFloatingLabel data-testid="block">
+              <EvoLabel htmlFor="block-email">Email</EvoLabel>
+              <EvoInput id="block-email" />
+            </EvoFloatingLabel>
+          </EvoField>
+        </>,
+      );
+      const inline = screen.getByTestId("inline");
+      const block = screen.getByTestId("block");
+
+      expect(inline.element().tagName).toBe("SPAN");
+      expect(block.element().tagName).toBe("DIV");
+      await expect.element(inline).toHaveClass("floating-label");
+      await expect.element(block).toHaveClass("floating-label");
+    });
+
+    it("gives the label its floating class, and the static modifier", async () => {
+      const screen = await render(
+        <>
+          <EvoFloatingLabel>
+            <EvoLabel htmlFor="email" stacked>
+              Email
+            </EvoLabel>
+            <EvoInput id="email" />
+          </EvoFloatingLabel>
+          <EvoFloatingLabel static>
+            <EvoLabel htmlFor="phone">Phone</EvoLabel>
+            <EvoInput id="phone" />
+          </EvoFloatingLabel>
+        </>,
+      );
+      const email = screen.getByText("Email");
+      const phone = screen.getByText("Phone");
+
+      await expect.element(email).toHaveClass("floating-label__label");
+      await expect.element(email).not.toHaveClass("field__label");
+      await expect.element(email).not.toHaveClass("field__label--stacked");
+      await expect
+        .element(email)
+        .not.toHaveClass("floating-label__label--static");
+      await expect.element(phone).toHaveClass("floating-label__label--static");
+    });
+
+    it("gives the control a blank placeholder unless it has its own", async () => {
+      const screen = await render(
+        <>
+          <EvoFloatingLabel>
+            <EvoLabel htmlFor="blank">Blank</EvoLabel>
+            <EvoInput id="blank" />
+          </EvoFloatingLabel>
+          <EvoFloatingLabel>
+            <EvoLabel htmlFor="hint">Hint</EvoLabel>
+            <EvoInput id="hint" placeholder="name@example.com" />
+          </EvoFloatingLabel>
+          <EvoFloatingLabel>
+            <EvoLabel htmlFor="empty">Empty</EvoLabel>
+            <EvoInput id="empty" placeholder="" />
+          </EvoFloatingLabel>
+          <EvoInput aria-label="Outside" />
+        </>,
+      );
+
+      await expect
+        .element(screen.getByRole("textbox", { name: "Blank" }))
+        .toHaveAttribute("placeholder", " ");
+      await expect
+        .element(screen.getByRole("textbox", { name: "Hint" }))
+        .toHaveAttribute("placeholder", "name@example.com");
+      await expect
+        .element(screen.getByRole("textbox", { name: "Empty" }))
+        .toHaveAttribute("placeholder", "");
+      await expect
+        .element(screen.getByRole("textbox", { name: "Outside" }))
+        .not.toHaveAttribute("placeholder");
+    });
   });
 });

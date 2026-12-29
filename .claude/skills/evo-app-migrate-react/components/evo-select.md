@@ -12,19 +12,23 @@ Import `EvoSelect`, `EvoSelectOption`, and (when needed) `EvoSelectOptionGroup` 
 | `EbaySelectOption optgroup="..."`      | `EvoSelectOptionGroup label="..."` | Wrap related options in an explicit native group.                                                                                 |
 
 ```tsx
+import { EvoFloatingLabel, EvoLabel } from "@evo-web/react/field";
 import {
   EvoSelect,
   EvoSelectOption,
   EvoSelectOptionGroup,
 } from "@evo-web/react/select";
 
-<EvoSelect floatingLabel="Shipping method" onChange={setShipping}>
-  <EvoSelectOption value="">Choose</EvoSelectOption>
-  <EvoSelectOptionGroup label="Domestic">
-    <EvoSelectOption value="standard">Standard</EvoSelectOption>
-    <EvoSelectOption value="express">Express</EvoSelectOption>
-  </EvoSelectOptionGroup>
-</EvoSelect>;
+<EvoFloatingLabel>
+  <EvoLabel htmlFor="shipping">Shipping method</EvoLabel>
+  <EvoSelect id="shipping" onChange={setShipping}>
+    <EvoSelectOption value="" />
+    <EvoSelectOptionGroup label="Domestic">
+      <EvoSelectOption value="standard">Standard</EvoSelectOption>
+      <EvoSelectOption value="express">Express</EvoSelectOption>
+    </EvoSelectOptionGroup>
+  </EvoSelect>
+</EvoFloatingLabel>;
 ```
 
-`className` and `style` still apply to the outer `select` wrapper. Native select and option attributes pass through to their elements.
+Replace `floatingLabel` with `EvoFloatingLabel` from `@evo-web/react/field`. For the label to sit inside an empty select, the selected empty option needs no text; an empty option with text now shows it, with the label above. `className` and `style` still apply to the outer `select` wrapper. Native select and option attributes pass through to their elements.

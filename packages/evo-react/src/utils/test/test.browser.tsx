@@ -134,13 +134,40 @@ describe("form reset", () => {
     expect(secondCleanup).toHaveBeenCalledTimes(1);
   });
 
+  it.each([undefined, "initial"])(
+    "restores EvoInput's own floating label to default %s",
+    async (defaultValue) => {
+      const screen = await render(
+        <form>
+          <EvoInput floatingLabel="Field" defaultValue={defaultValue} />
+          <button type="reset">Reset</button>
+        </form>,
+      );
+      await user.type(screen.getByRole("textbox"), "edited");
+      await user.click(screen.getByRole("button", { name: "Reset" }));
+
+      await expect
+        .element(screen.getByText("Field"))
+        .toHaveClass(
+          defaultValue
+            ? "floating-label__label"
+            : "floating-label__label--inline",
+        );
+    },
+  );
+
   describe.each([
     ["input", EvoInput],
     ["textarea", EvoTextarea],
     ["combobox", EvoCombobox],
   ] as const)("%s", (_name, Component) => {
+    const labelProps =
+      Component === EvoInput
+        ? { floatingLabel: "Field" }
+        : { "aria-label": "Field" };
+
     it.each([undefined, "initial"])(
-      "restores native value and floating label to default %s",
+      "restores native value to default %s",
       async (defaultValue) => {
         const onChange = vi.fn();
         const ref = vi.fn();
@@ -148,7 +175,7 @@ describe("form reset", () => {
           <form>
             <Component
               ref={ref}
-              floatingLabel="Field"
+              {...labelProps}
               defaultValue={defaultValue}
               onChange={onChange}
             />
@@ -163,13 +190,6 @@ describe("form reset", () => {
         await user.click(screen.getByRole("button", { name: "Reset" }));
 
         await expect.element(input).toHaveValue(defaultValue ?? "");
-        await expect
-          .element(screen.getByText("Field"))
-          .toHaveClass(
-            defaultValue
-              ? "floating-label__label"
-              : "floating-label__label--inline",
-          );
         expect(onChange).not.toHaveBeenCalled();
         expect(ref).toHaveBeenCalledWith(input.element());
         await user.click(screen.getByRole("button", { name: "Reset" }));
@@ -181,11 +201,7 @@ describe("form reset", () => {
       const onChange = vi.fn();
       const screen = await render(
         <form>
-          <Component
-            floatingLabel="Field"
-            value="controlled"
-            onChange={onChange}
-          />
+          <Component {...labelProps} value="controlled" onChange={onChange} />
           <button type="reset">Reset</button>
         </form>,
       );
