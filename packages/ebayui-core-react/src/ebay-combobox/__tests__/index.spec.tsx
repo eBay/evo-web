@@ -169,16 +169,14 @@ describe("<EbayCombobox />", () => {
         expect(screen.getByText("New Label")).toBeInTheDocument();
     });
 
-    it('should add the "floating-label__label--focus" class on focus after a floatingLabel update', async () => {
-        const { rerender } = renderCombobox();
+    it("should wrap the combobox in its floating label", () => {
+        const { container } = render(<EbayCombobox floatingLabel="Label" />);
+        expect(container.querySelector(".floating-label > .combobox")).toBeInTheDocument();
+    });
 
-        rerender(<EbayCombobox floatingLabel="Label" />);
-        rerender(<EbayCombobox floatingLabel="New Label" />);
-        const input = screen.getByRole("combobox");
-        await userEvent.tab();
-        expect(document.activeElement).toBe(input);
-
-        expect(screen.getByText("New Label")).toHaveClass("floating-label__label--focus");
+    it("should give the input a blank placeholder when it has a floating label", () => {
+        render(<EbayCombobox floatingLabel="Label" />);
+        expect(screen.getByRole("combobox")).toHaveAttribute("placeholder", " ");
     });
 
     describe("event handlers", () => {

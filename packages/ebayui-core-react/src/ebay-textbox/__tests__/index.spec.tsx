@@ -56,16 +56,16 @@ describe("<EbayTextbox>", () => {
             fireEvent.blur(screen.getByRole("textbox"), { target: { value } });
             expect(spy).toHaveBeenCalledWith(eventOfType("blur"), { value });
         });
-        it('should have "inline" class after blur event when no value is present', () => {
-            const { container } = render(<EbayTextbox floatingLabel="Test label" />);
-            fireEvent.blur(screen.getByRole("textbox"), { target: { value: "" } });
-            expect(container.querySelector(".floating-label__label")).toHaveClass("floating-label__label--inline");
+    });
+
+    describe("with a floating label", () => {
+        it("should give the input a blank placeholder", () => {
+            render(<EbayTextbox floatingLabel="Test label" />);
+            expect(screen.getByRole("textbox")).toHaveAttribute("placeholder", " ");
         });
-        it('should not have "inline" class after blur event when value is present', () => {
-            const { container } = render(<EbayTextbox floatingLabel="Test label" />);
-            fireEvent.input(screen.getByRole("textbox"), { target: { value: "New Value" } });
-            fireEvent.blur(screen.getByRole("textbox"));
-            expect(container.querySelector(".floating-label__label")).not.toHaveClass("floating-label__label--inline");
+        it("should keep a given placeholder", () => {
+            render(<EbayTextbox floatingLabel="Test label" placeholder="Hint" />);
+            expect(screen.getByRole("textbox")).toHaveAttribute("placeholder", "Hint");
         });
     });
 

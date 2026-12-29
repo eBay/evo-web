@@ -20,7 +20,7 @@ import EbayTextboxPostfixIcon from "./postfix-icon";
 import EbayTextboxPostfixText from "./postfix-text";
 import EbayTextboxPrefixIcon from "./prefix-icon";
 import EbayTextboxPrefixText from "./prefix-text";
-import { useFloatingLabel } from "../common/floating-label-utils/hooks";
+import { FloatingLabel } from "../common/floating-label-utils/floating-label";
 import {
     EbayChangeEventHandler,
     EbayEventHandler,
@@ -51,11 +51,13 @@ export type EbayTextboxProps = {
     onKeyUp?: EbayKeyboardEventHandler<HTMLTextAreaElement & HTMLInputElement, TextboxEventProps>;
     onKeyDown?: EbayKeyboardEventHandler<HTMLTextAreaElement & HTMLInputElement, TextboxEventProps>;
     onInvalid?: EbayEventHandler<HTMLTextAreaElement & HTMLInputElement, TextboxEventProps>;
+    /** @deprecated Floating labels no longer initialize; this fires on mount and update */
     onFloatingLabelInit?: () => void;
     onButtonClick?: EbayKeyboardEventHandler<HTMLInputElement, TextboxEventProps> &
         EbayMouseEventHandler<HTMLInputElement, TextboxEventProps>;
     forwardedRef?: Ref<HTMLTextAreaElement | HTMLInputElement>;
     inputRef?: Ref<HTMLTextAreaElement | HTMLInputElement>;
+    /** @deprecated A label over a textarea is opaque without it */
     opaqueLabel?: boolean;
 } & Omit<TextInputProps, "onFocus" | "onBlur" | "onChange" | "onKeyPress" | "onKeyUp" | "onKeyDown" | "onInvalid">;
 
@@ -84,22 +86,12 @@ const EbayTextbox: FC<EbayTextboxProps> = ({
     floatingLabelStatic,
     children,
     placeholder,
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     opaqueLabel,
     ...rest
 }) => {
     const oldValue = useRef(defaultValue);
     const [inputValue, setInputValue] = useState(defaultValue);
-    const floatingLabel = useFloatingLabel({
-        text: floatingLabelText,
-        disabled: rest.disabled,
-        size: inputSize,
-        invalid,
-        opaqueLabel,
-        static: floatingLabelStatic || type === "date",
-        onMount: onFloatingLabelInit,
-        containerTagName: fluid ? "div" : "span",
-    });
-
     const handleFocus = (event?: FocusEvent<HTMLInputElement & HTMLTextAreaElement>) => {
         oldValue.current = event?.target?.value;
         onFocus(event, { value: event?.target?.value || defaultValue });
@@ -171,8 +163,13 @@ const EbayTextbox: FC<EbayTextboxProps> = ({
     });
 
     return (
-        <floatingLabel.Container>
-            <floatingLabel.Label htmlFor={rest.id} />
+        <FloatingLabel
+            text={floatingLabelText}
+            htmlFor={rest.id}
+            static={floatingLabelStatic || type === "date"}
+            containerTagName={fluid ? "div" : "span"}
+            onMount={onFloatingLabelInit}
+        >
             <Wrapper className={wrapperClassName}>
                 {prefixIcon}
                 {prefixText}
@@ -192,7 +189,8 @@ const EbayTextbox: FC<EbayTextboxProps> = ({
                     onInvalid={handleInvalid}
                     autoFocus={autoFocus}
                     ref={(inputRef || forwardedRef) as LegacyRef<HTMLTextAreaElement> & LegacyRef<HTMLInputElement>}
-                    placeholder={placeholder}
+                    // Skin needs a placeholder to tell when the control is empty
+                    placeholder={placeholder ?? (floatingLabelText ? " " : undefined)}
                 />
                 {postfixText}
                 {postfixIcon &&
@@ -205,7 +203,7 @@ const EbayTextbox: FC<EbayTextboxProps> = ({
                         },
                     })}
             </Wrapper>
-        </floatingLabel.Container>
+        </FloatingLabel>
     );
 };
 

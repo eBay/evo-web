@@ -136,9 +136,7 @@ describe("ebay-textbox rendering", () => {
         const textbox = screen.getByRole("textbox");
         expect(textbox).toHaveAttribute("value", "");
         expect(textbox).toHaveAttribute("aria-invalid", "true");
-
-        const label = screen.getByText("Invalid floating label");
-        expect(label).toHaveClass("floating-label__label floating-label__label--invalid");
+        expect(screen.getByText("Invalid floating label")).toHaveClass("floating-label__label");
     });
 
     it("renders floating label type date story correctly", () => {

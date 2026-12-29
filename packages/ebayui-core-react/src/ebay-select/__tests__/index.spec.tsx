@@ -1,7 +1,6 @@
 import React from "react";
 import { vi } from "vitest";
 import { fireEvent, render } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
 import { EbaySelect, EbaySelectOption } from "../index";
 import { eventOfType } from "../../common/event-utils/__tests__/helpers";
 
@@ -14,6 +13,16 @@ const EbaySelectWith3Options = (props) => (
     </EbaySelect>
 );
 describe("<EbaySelect>", () => {
+    describe("aria-invalid", () => {
+        it("should be set by invalid", () => {
+            const { getByRole } = render(<EbaySelectWith3Options invalid />);
+            expect(getByRole("combobox")).toHaveAttribute("aria-invalid", "true");
+        });
+        it("should keep a given value when invalid is not set", () => {
+            const { getByRole } = render(<EbaySelectWith3Options aria-invalid="grammar" />);
+            expect(getByRole("combobox")).toHaveAttribute("aria-invalid", "grammar");
+        });
+    });
     describe("on render", () => {
         it("should pass a proper className to a wrapper element", () => {
             const wrapper = render(<EbaySelectWith3Options name="form-select" value="1" className="blueText" />);
@@ -23,22 +32,6 @@ describe("<EbaySelect>", () => {
         it("should pass a `disabled` prop to a `select` element", () => {
             const wrapper = render(<EbaySelectWith3Options name="form-select" value="1" disabled />);
             expect(wrapper.getByRole("combobox")).toHaveAttribute("disabled", "");
-        });
-    });
-    describe("on blur events", () => {
-        it('should have "inline" class after blur event when no value is present', () => {
-            const { container, getByRole } = render(<EbaySelectWith3Options floatingLabel="Test label" />);
-            fireEvent.blur(getByRole("combobox"));
-            expect(container.querySelector(".floating-label__label")).toHaveClass("floating-label__label--inline");
-        });
-        it('should not have "inline" class after blur event when no value is present', async () => {
-            const { container, getByRole } = render(
-                <EbaySelectWith3Options floatingLabel="Test label" defaultValue="1" />,
-            );
-            await userEvent.click(getByRole("combobox"));
-            await userEvent.tab();
-
-            expect(container.querySelector(".floating-label__label")).not.toHaveClass("floating-label__label--inline");
         });
     });
     describe("on select-dropdown change", () => {

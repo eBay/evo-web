@@ -1,7 +1,7 @@
 /* eslint-disable jsx-a11y/role-has-required-aria-props */
 import React, { ComponentProps, FC, MutableRefObject, useCallback, useMemo, useRef, useState } from "react";
 import classNames from "classnames";
-import { useFloatingLabel } from "../common/floating-label-utils/hooks";
+import { FloatingLabel } from "../common/floating-label-utils/floating-label";
 import { filterByType, findComponent } from "../utils";
 import EbayComboboxButton from "./combobox-button";
 import EbayComboboxOption from "./combobox-option";
@@ -35,6 +35,7 @@ export type EbayComboboxProps = Omit<
     defaultValue?: string;
     autocomplete?: Autocomplete;
     listSelection?: ListSelection;
+    /** @deprecated A label over a textarea is opaque without it */
     opaqueLabel?: boolean;
     dropdownRef?: MutableRefObject<HTMLElement>;
     onFocus?: ComboboxFocusHandler;
@@ -42,6 +43,7 @@ export type EbayComboboxProps = Omit<
     onExpand?: () => void;
     onCollapse?: () => void;
     onInputChange?: ComboboxInputChangeHandler;
+    /** @deprecated Floating labels no longer initialize; this fires on mount and update */
     onFloatingLabelInit?: () => void;
     onChange?: ComboboxChangeHandler;
     onSelect?: ComboboxSelectHandler;
@@ -58,6 +60,7 @@ const EbayCombobox: FC<EbayComboboxProps> = ({
     defaultValue = "",
     value: controlledValue,
     placeholder,
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     opaqueLabel,
     children,
     dropdownRef,
@@ -165,16 +168,7 @@ const EbayCombobox: FC<EbayComboboxProps> = ({
         },
     });
 
-    const containerTagName = fluid ? "div" : "span";
-    const floatingLabel = useFloatingLabel({
-        text: floatingLabelText,
-        disabled: rest.disabled,
-        containerTagName,
-        opaqueLabel,
-        onMount: onFloatingLabelInit,
-    });
-
-    const Container = containerTagName;
+    const Container = fluid ? "div" : "span";
 
     // This prevents the button from closing the listbox when clicked in the blur event of the input.
     const buttonClicked = useRef(false);
@@ -264,8 +258,12 @@ const EbayCombobox: FC<EbayComboboxProps> = ({
     };
 
     return (
-        <floatingLabel.Container>
-            <floatingLabel.Label htmlFor={rest.id} />
+        <FloatingLabel
+            text={floatingLabelText}
+            htmlFor={rest.id}
+            containerTagName={Container}
+            onMount={onFloatingLabelInit}
+        >
             <Container ref={containerRef} className={classNames("combobox", { "combobox--fluid": fluid }, className)}>
                 <span
                     className={classNames("combobox__control", {
@@ -291,7 +289,8 @@ const EbayCombobox: FC<EbayComboboxProps> = ({
                         onClick={handleComboboxClick}
                         onFocus={handleComboboxFocus}
                         onKeyDown={handleComboboxKeydown}
-                        placeholder={placeholder}
+                        // Skin needs a placeholder to tell when the control is empty
+                        placeholder={placeholder ?? (floatingLabelText ? " " : undefined)}
                     />
 
                     {button
@@ -328,7 +327,7 @@ const EbayCombobox: FC<EbayComboboxProps> = ({
                     </div>
                 )}
             </Container>
-        </floatingLabel.Container>
+        </FloatingLabel>
     );
 };
 
