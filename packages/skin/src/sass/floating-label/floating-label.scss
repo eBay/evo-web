@@ -64,35 +64,33 @@ label.floating-label__label {
     --floating-label-inline-offset: 16px;
 }
 
-/* Inline while the control is empty and unfocused, unless motion is reduced */
-@media (prefers-reduced-motion: no-preference) {
-    :where(
-            .floating-label:not(:focus-within):has(
-                    :placeholder-shown,
-                    option:checked:empty
-                )
-        )
-        label.floating-label__label:where(
-            :not(.floating-label__label--static, .floating-label__label--focus)
-        ) {
-        @include token-mixins.color-token(
-            floating-label-color,
-            color-foreground-secondary
-        );
+/* Inline while the control is empty and unfocused */
+:where(
+        .floating-label:not(:focus-within):has(
+                :placeholder-shown,
+                option:checked:empty
+            )
+    )
+    label.floating-label__label:where(
+        :not(.floating-label__label--static, .floating-label__label--focus)
+    ) {
+    @include token-mixins.color-token(
+        floating-label-color,
+        color-foreground-secondary
+    );
 
-        font-size: var(--font-size-body);
-        transform: translate(0, var(--floating-label-inline-offset, 12px));
-        width: calc(100% - 40px);
-    }
+    font-size: var(--font-size-body);
+    transform: translate(0, var(--floating-label-inline-offset, 12px));
+    width: calc(100% - 40px);
+}
 
-    /* The control needs a placeholder, even " ", for the label to know it's empty */
-    .floating-label:not(
-            :focus-within,
-            :has(.floating-label__label--static, .floating-label__label--focus)
-        )
-        :placeholder-shown::placeholder {
-        color: transparent;
-    }
+/* The control needs a placeholder, even " ", for the label to know it's empty */
+.floating-label:not(
+        :focus-within,
+        :has(.floating-label__label--static, .floating-label__label--focus)
+    )
+    :placeholder-shown::placeholder {
+    color: transparent;
 }
 
 :where(.floating-label:has(:is(input, textarea, select):disabled))

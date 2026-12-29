@@ -52,29 +52,28 @@ label.floating-label__label {
     --floating-label-offset: 3px;
     --floating-label-inline-offset: 16px;
 }
-@media (prefers-reduced-motion: no-preference) {
-    :where(
-            .floating-label:not(:focus-within):has(
-                    :placeholder-shown,
-                    option:checked:empty
-                )
-        )
-        label.floating-label__label:where(
-            :not(.floating-label__label--static, .floating-label__label--focus)
-        ) {
-        color: var(--floating-label-color, var(--color-foreground-secondary));
-        font-size: var(--font-size-body);
-        transform: translateY(var(--floating-label-inline-offset, 12px));
-        width: calc(100% - 40px);
-    }
-    .floating-label:not(
-            :focus-within,
-            :has(.floating-label__label--static, .floating-label__label--focus)
-        )
-        :placeholder-shown::placeholder {
-        color: transparent;
-    }
+:where(
+        .floating-label:not(:focus-within):has(
+                :placeholder-shown,
+                option:checked:empty
+            )
+    )
+    label.floating-label__label:where(
+        :not(.floating-label__label--static, .floating-label__label--focus)
+    ) {
+    color: var(--floating-label-color, var(--color-foreground-secondary));
+    font-size: var(--font-size-body);
+    transform: translateY(var(--floating-label-inline-offset, 12px));
+    width: calc(100% - 40px);
 }
+.floating-label:not(
+        :focus-within,
+        :has(.floating-label__label--static, .floating-label__label--focus)
+    )
+    :placeholder-shown::placeholder {
+    color: transparent;
+}
+
 :where(.floating-label:has(:is(input, textarea, select):disabled))
     label.floating-label__label {
     color: var(
