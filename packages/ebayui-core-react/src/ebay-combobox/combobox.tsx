@@ -174,7 +174,7 @@ const EbayCombobox: FC<EbayComboboxProps> = ({
         onMount: onFloatingLabelInit,
     });
 
-    const Container = floatingLabelText ? floatingLabel.Container : containerTagName;
+    const Container = containerTagName;
 
     // This prevents the button from closing the listbox when clicked in the blur event of the input.
     const buttonClicked = useRef(false);
@@ -264,70 +264,71 @@ const EbayCombobox: FC<EbayComboboxProps> = ({
     };
 
     return (
-        <Container ref={containerRef} className={classNames("combobox", { "combobox--fluid": fluid }, className)}>
+        <floatingLabel.Container>
             <floatingLabel.Label htmlFor={rest.id} />
-
-            <span
-                className={classNames("combobox__control", {
-                    "combobox__control--actionable": button,
-                    "combobox__control--borderless": borderless,
-                })}
-            >
-                <input
-                    {...rest}
-                    ref={(inputElement) => {
-                        refs.setHost(inputElement);
-                        comboboxRef.current = inputElement;
-                    }}
-                    type="text"
-                    role="combobox"
-                    value={currentValue}
-                    aria-autocomplete={autocomplete}
-                    aria-haspopup="listbox"
-                    autoComplete="off"
-                    aria-expanded="false"
-                    onChange={handleComboboxChange}
-                    onBlur={handleComboboxBlur}
-                    onClick={handleComboboxClick}
-                    onFocus={handleComboboxFocus}
-                    onKeyDown={handleComboboxKeydown}
-                    placeholder={placeholder}
-                />
-
-                {button
-                    ? React.cloneElement(button, {
-                          onClick: handleButtonClick,
-                          onMouseDown: handleButtonMouseDown,
-                      })
-                    : null}
-            </span>
-
-            {visibleOptions.length > 0 && (
-                <div
-                    role="listbox"
-                    className="combobox__listbox"
-                    ref={(listboxElement) => {
-                        refs.setOverlay(listboxElement);
-                        listboxRef.current = listboxElement;
-                    }}
-                    style={overlayStyles}
+            <Container ref={containerRef} className={classNames("combobox", { "combobox--fluid": fluid }, className)}>
+                <span
+                    className={classNames("combobox__control", {
+                        "combobox__control--actionable": button,
+                        "combobox__control--borderless": borderless,
+                    })}
                 >
-                    {visibleOptions.map((option) =>
-                        React.cloneElement(option, {
-                            selected: (option.props.value || option.props.text) === currentValue,
-                            onClick: (event) => {
-                                setComboboxValueFromSelection(event, option.props.text);
-                                option.props.onClick?.(event);
-                            },
-                            onMouseDown: (event) => {
-                                setComboboxValueFromSelection(event, option.props.text);
-                                option.props.onMouseDown?.(event);
-                            },
-                        }),
-                    )}
-                </div>
-            )}
-        </Container>
+                    <input
+                        {...rest}
+                        ref={(inputElement) => {
+                            refs.setHost(inputElement);
+                            comboboxRef.current = inputElement;
+                        }}
+                        type="text"
+                        role="combobox"
+                        value={currentValue}
+                        aria-autocomplete={autocomplete}
+                        aria-haspopup="listbox"
+                        autoComplete="off"
+                        aria-expanded="false"
+                        onChange={handleComboboxChange}
+                        onBlur={handleComboboxBlur}
+                        onClick={handleComboboxClick}
+                        onFocus={handleComboboxFocus}
+                        onKeyDown={handleComboboxKeydown}
+                        placeholder={placeholder}
+                    />
+
+                    {button
+                        ? React.cloneElement(button, {
+                              onClick: handleButtonClick,
+                              onMouseDown: handleButtonMouseDown,
+                          })
+                        : null}
+                </span>
+
+                {visibleOptions.length > 0 && (
+                    <div
+                        role="listbox"
+                        className="combobox__listbox"
+                        ref={(listboxElement) => {
+                            refs.setOverlay(listboxElement);
+                            listboxRef.current = listboxElement;
+                        }}
+                        style={overlayStyles}
+                    >
+                        {visibleOptions.map((option) =>
+                            React.cloneElement(option, {
+                                selected: (option.props.value || option.props.text) === currentValue,
+                                onClick: (event) => {
+                                    setComboboxValueFromSelection(event, option.props.text);
+                                    option.props.onClick?.(event);
+                                },
+                                onMouseDown: (event) => {
+                                    setComboboxValueFromSelection(event, option.props.text);
+                                    option.props.onMouseDown?.(event);
+                                },
+                            }),
+                        )}
+                    </div>
+                )}
+            </Container>
+        </floatingLabel.Container>
     );
 };
 
