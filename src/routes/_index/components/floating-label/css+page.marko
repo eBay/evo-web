@@ -5,7 +5,17 @@
   <p>
     If the textbox has no value and no focus, the label sits inside the textbox.
     The control needs a <code>placeholder</code>, even <code>" "</code>, so the
-    label can tell when it's empty.
+    label can tell when it's empty. An empty <code>placeholder=""</code> doesn't
+    count, so its label stays floating.
+  </p>
+  <p>
+    The label takes its state from the native <code>input</code>, <code>
+      textarea
+    </code> or <code>select</code> inside the floating label: its placeholder, <code>
+      disabled
+    </code> and <code>aria-invalid="true"</code>. A custom control needs one of
+    these elements carrying that state. The label floats while anything inside
+    it has focus, including a button next to the control.
   </p>
 
   <component-demo component="floating-label" variant="base"/>
@@ -54,9 +64,10 @@
   <component-demo component="floating-label" variant="TextArea"/>
 
   <h3 id="floating-label-combobox">Floating label with Combobox</h3>
-  <p>Use the textarea tag for a multi-line textbox.</p>
   <p>
-    A multi-line textbox allows line breaks and has a minimum height of 200px.
+    Wrap the combobox in the floating label, as with a textbox or select.
+    Putting the <code>floating-label</code> class on the combobox itself is
+    deprecated.
   </p>
   <component-demo component="floating-label" variant="combobox"/>
 

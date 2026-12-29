@@ -59,10 +59,7 @@ label.floating-label__label {
     );
 }
 
-.floating-label:is(
-    .combobox--large,
-    :has(.textbox--large, .select--large, .combobox--large)
-) {
+.floating-label:has(.textbox--large, .select--large, .combobox--large) {
     --floating-label-offset: 3px;
     --floating-label-inline-offset: 16px;
 }
@@ -128,8 +125,7 @@ label.floating-label__label {
 }
 
 .floating-label .textbox--large .textbox__control,
-.floating-label .combobox--large .combobox__control > input,
-.floating-label.combobox--large .combobox__control > input {
+.floating-label .combobox--large .combobox__control > input {
     /* Move input near the bottom */
     padding-bottom: 5px;
     padding-top: 23px;

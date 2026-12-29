@@ -147,7 +147,10 @@
     padding-top: 18px;
 }
 
-.phone-input .floating-label--large .textbox > span:first-child {
+.phone-input
+    .floating-label:is(.floating-label--large, :has(.textbox--large))
+    .textbox
+    > span:first-child {
     padding-bottom: 5px;
     padding-top: 23px;
 }

@@ -48,10 +48,7 @@ label.floating-label__label {
     );
 }
 
-.floating-label:is(
-    .combobox--large,
-    :has(.textbox--large, .select--large, .combobox--large)
-) {
+.floating-label:has(.textbox--large, .select--large, .combobox--large) {
     --floating-label-offset: 3px;
     --floating-label-inline-offset: 16px;
 }
@@ -107,8 +104,7 @@ label.floating-label__label {
 }
 
 .floating-label .combobox--large .combobox__control > input,
-.floating-label .textbox--large .textbox__control,
-.floating-label.combobox--large .combobox__control > input {
+.floating-label .textbox--large .textbox__control {
     padding-bottom: 5px;
     padding-top: 23px;
 }
@@ -153,7 +149,7 @@ label.floating-label__label--focus {
 label.floating-label__label--inline {
     color: var(--floating-label-color, var(--color-foreground-secondary));
     font-size: var(--font-size-body);
-    transform: translateY(12px);
+    transform: translateY(var(--floating-label-inline-offset, 12px));
     width: calc(100% - 40px);
 }
 
@@ -194,15 +190,24 @@ label.floating-label__label--invalid {
     padding-bottom: 5px;
     padding-top: 23px;
 }
+.floating-label.combobox--large {
+    --floating-label-offset: 3px;
+    --floating-label-inline-offset: 16px;
+}
+
+.floating-label.combobox--large .combobox__control > input {
+    padding-bottom: 5px;
+    padding-top: 23px;
+}
 label.floating-label__label.floating-label__label--inline:has(
         + .textbox > :-webkit-autofill
     ) {
-    transform: scale(0.75) translateY(2px);
+    transform: scale(0.75) translateY(var(--floating-label-offset, 2px));
 }
 label.floating-label__label.floating-label__label--inline:has(
         + .textbox > :autofill
     ) {
-    transform: scale(0.75) translateY(2px);
+    transform: scale(0.75) translateY(var(--floating-label-offset, 2px));
 }
 
 .floating-label--large

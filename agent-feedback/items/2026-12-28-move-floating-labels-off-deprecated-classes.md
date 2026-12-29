@@ -2,11 +2,13 @@
 type: cleanup
 impact: medium
 effort: medium
-site: packages/ebayui-core/src/components/ebay-textbox › floating label; packages/ebayui-core-react/src/common/floating-label-utils
+site: packages/evo-react/src › input, combobox floating labels
 ---
 
-# Move floating labels off the deprecated Skin state classes
+# Move the remaining floating labels off deprecated Skin markup
 
-Skin's floating label now takes its state from its control with CSS, and `floating-label__label--inline`, `--focus`, `--animate`, `--disabled`, `--invalid`, `floating-label--large` and `floating-label--opaque` are deprecated, to be removed in the next Skin major. `ebay-textbox`, `ebay-select` and `ebay-combobox` in `@ebay/ebayui-core`, and `ebayui-core-react`'s `floating-label-utils` with its textbox, select and combobox, still set these classes from JavaScript (through `makeup-floating-label` in ebayui-core). They keep working until the major, but should drop the classes and give their controls a placeholder (`" "` when there is none) before then. `@evo-web/react`'s floating labels need the same change, ideally by moving them into a field component as evo-marko's `evo-field` does.
+Skin's floating label now takes its state from its control with CSS. Its JavaScript-toggled state classes, and a combobox that is its own `floating-label` instead of being wrapped in one, are deprecated and removed in the next Skin major.
 
-Check: `git grep -l "floating-label__label--" -- packages/ebayui-core/src packages/ebayui-core-react/src packages/evo-react/src` returns nothing.
+`@evo-web/react`'s input and combobox still set the state classes through `makeup-floating-label`. They should drop them and give their controls a placeholder (`" "` when there is none), ideally by moving floating labels into a field component as evo-marko's `evo-field` does.
+
+Check: `git grep -n "floating-label__label--\|makeup-floating-label" -- packages/evo-react` returns nothing, and no `combobox` element in it also has the `floating-label` class.
