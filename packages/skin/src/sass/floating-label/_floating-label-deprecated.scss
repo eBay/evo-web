@@ -1,0 +1,98 @@
+@use "../mixins/private/token-mixins";
+
+// DEPRECATED: every rule in this file is removed in the next major version.
+// Floating labels take their state from the control; leave these classes off.
+
+.floating-label--opaque label.floating-label__label {
+    @include token-mixins.background-color-token(
+        floating-label-background-color,
+        color-background-secondary
+    );
+
+    padding-top: 3px;
+    top: -3px;
+    width: calc(100% - 40px);
+}
+
+label.floating-label__label--focus {
+    @include token-mixins.color-token(
+        floating-label-focus-color,
+        color-foreground-primary
+    );
+}
+
+.floating-label--opaque label.floating-label__label--focus {
+    @include token-mixins.background-color-token(
+        floating-label-focus-background-color,
+        color-background-primary
+    );
+}
+
+.floating-label--large label.floating-label__label {
+    transform: scale(0.75, 0.75) translate(0, 3px);
+}
+
+label.floating-label__label--inline {
+    @include token-mixins.color-token(
+        floating-label-color,
+        color-foreground-secondary
+    );
+
+    font-size: var(--font-size-body);
+    transform: translate(0, 12px);
+    width: calc(100% - 40px);
+}
+
+.floating-label--large label.floating-label__label--inline {
+    transform: translate(0, 16px);
+}
+
+label.floating-label__label--animate {
+    transition:
+        transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1),
+        width 0.3s cubic-bezier(0.25, 0.1, 0.25, 1),
+        bottom 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+label.floating-label__label--disabled {
+    @include token-mixins.color-token(
+        floating-label-disabled-color,
+        color-foreground-disabled
+    );
+}
+
+.floating-label--opaque label.floating-label__label--disabled {
+    @include token-mixins.background-color-token(
+        floating-label-disabled-background-color,
+        color-background-secondary
+    );
+}
+
+label.floating-label__label--invalid {
+    @include token-mixins.color-token(
+        floating-label-invalid-color,
+        color-foreground-attention
+    );
+}
+
+.floating-label--large .textbox__control,
+.floating-label--large .combobox__control > input {
+    /* Move input near the bottom */
+    padding-bottom: 5px;
+    padding-top: 23px;
+}
+
+/* Autofill */
+
+label.floating-label__label.floating-label__label--inline:has(
+        + .textbox > :autofill
+    ) {
+    transform: scale(0.75, 0.75) translate(0, 2px);
+}
+
+.floating-label--large
+    label.floating-label__label.floating-label__label--inline:has(
+        + .textbox > :autofill
+    ) {
+    transform: scale(0.75, 0.75) translate(0, 3px);
+}

@@ -4,7 +4,7 @@ export const base = () => `
 <span class="floating-label">
     <label class="floating-label__label" for="firstName">First Name</label>
     <span class="textbox">
-        <input class="textbox__control" id="firstName" type="text" />
+        <input placeholder=" " class="textbox__control" id="firstName" type="text" />
     </span>
 </span>
 `;
@@ -14,7 +14,7 @@ export const RTL = () => `
     <span class="floating-label">
         <label class="floating-label__label" for="firstNameRtl">First Name</label>
         <span class="textbox">
-            <input class="textbox__control" id="firstNameRtl" type="text" />
+            <input placeholder=" " class="textbox__control" id="firstNameRtl" type="text" />
         </span>
     </span>
 </div>
@@ -24,7 +24,7 @@ export const value = () => `
 <span class="floating-label">
     <label class="floating-label__label" for="lastName">Last Name</label>
     <span class="textbox">
-        <input class="textbox__control" id="lastName" type="text" value="Smith" />
+        <input placeholder=" " class="textbox__control" id="lastName" type="text" value="Smith" />
     </span>
 </span>
 `;
@@ -40,34 +40,34 @@ export const placeholder = () => `
 
 export const disabledTextbox = () => `
 <span class="floating-label">
-    <label class="floating-label__label floating-label__label--disabled" for="firstName02">First Name</label>
+    <label class="floating-label__label" for="firstName02">First Name</label>
     <span class="textbox textbox--disabled">
-        <input class="textbox__control" id="firstName02" type="text" disabled />
+        <input placeholder=" " class="textbox__control" id="firstName02" type="text" disabled />
     </span>
 </span>
 `;
 
 export const invalidTextbox = () => `
 <span class="floating-label">
-    <label class="floating-label__label floating-label__label--inline floating-label__label--invalid" for="firstName03">First Name</label>
+    <label class="floating-label__label" for="firstName03">First Name</label>
     <span class="textbox textbox--invalid">
-        <input class="textbox__control" id="firstName03" type="text" aria-invalid="true" />
+        <input placeholder=" " class="textbox__control" id="firstName03" type="text" aria-invalid="true" />
     </span>
 </span>
 `;
 
 export const invalidTextboxWithValue = () => `
 <span class="floating-label">
-    <label class="floating-label__label floating-label__label--invalid" for="firstName04">First Name</label>
+    <label class="floating-label__label" for="firstName04">First Name</label>
     <span class="textbox textbox--invalid">
-        <input class="textbox__control" id="firstName04" type="text" aria-invalid="true" value="value" />
+        <input placeholder=" " class="textbox__control" id="firstName04" type="text" aria-invalid="true" value="value" />
     </span>
 </span>
 `;
 
 export const invalidTextboxWithPlaceholder = () => `
 <span class="floating-label">
-    <label class="floating-label__label floating-label__label--invalid" for="firstName05">First Name</label>
+    <label class="floating-label__label" for="firstName05">First Name</label>
     <span class="textbox textbox--invalid">
         <input class="textbox__control" id="firstName05" type="text" aria-invalid="true" placeholder="placeholder" />
     </span>
@@ -78,16 +78,16 @@ export const longText = () => `
 <span class="floating-label">
     <label class="floating-label__label" for="firstNameLongText">Llanfairpwllgwyngyllgogerychwyrndrobwllllantysiliogogogoch</label>
     <span class="textbox">
-        <input class="textbox__control" id="firstNameLongText" type="text" />
+        <input placeholder=" " class="textbox__control" id="firstNameLongText" type="text" />
     </span>
 </span>
 `;
 
 export const longTextInline = () => `
 <span class="floating-label">
-    <label class="floating-label__label floating-label__label--inline" for="firstNameLongTextInline">Llanfairpwllgwyngyllgogerychwyrndrobwllllantysiliogogogoch</label>
+    <label class="floating-label__label" for="firstNameLongTextInline">Llanfairpwllgwyngyllgogerychwyrndrobwllllantysiliogogogoch</label>
     <span class="textbox">
-        <input class="textbox__control" id="firstNameLongTextInline" type="text" />
+        <input placeholder=" " class="textbox__control" id="firstNameLongTextInline" type="text" />
     </span>
 </span>
 `;
@@ -111,7 +111,7 @@ export const select = () => `
 
 export const selectInline = () => `
 <span class="floating-label">
-    <label class="floating-label__label floating-label__label--inline" for="floating-select-1-1">Select Option long text</label>
+    <label class="floating-label__label" for="floating-select-1-1">Select Option long text</label>
     <span class="select">
         <select id="floating-select-1-1" name="options">
             <option value=""></option>
@@ -128,7 +128,7 @@ export const selectInline = () => `
 
 export const selectInlineDoubled = () => `
 <span class="floating-label">
-    <label class="floating-label__label floating-label__label--inline" for="floating-select-2-1">Select Option long text with ellipsis</label>
+    <label class="floating-label__label" for="floating-select-2-1">Select Option long text with ellipsis</label>
     <span class="select">
         <select id="floating-select-2-1" name="options">
             <option value=""></option>
@@ -142,7 +142,7 @@ export const selectInlineDoubled = () => `
     </span>
 </span>
 <span class="floating-label">
-    <label class="floating-label__label floating-label__label--inline" for="floating-select-2-2">Select Option long text</label>
+    <label class="floating-label__label" for="floating-select-2-2">Select Option long text</label>
     <span class="select">
         <select id="floating-select-2-2" name="options">
             <option value=""></option>
@@ -161,7 +161,7 @@ export const selectInlineDoubled = () => `
 export const RTLSelectInline = () => `
 <div dir="rtl">
     <span class="floating-label">
-        <label class="floating-label__label floating-label__label--inline" for="floating-select-4-1">Select Option long text</label>
+        <label class="floating-label__label" for="floating-select-4-1">Select Option long text</label>
         <span class="select">
             <select id="floating-select-4-1" name="options">
                 <option value=""></option>
@@ -178,10 +178,10 @@ export const RTLSelectInline = () => `
 `;
 
 export const TextArea = () => `
-<span class="floating-label floating-label--opaque">
+<span class="floating-label">
     <label class="floating-label__label" for="floating-label-textarea-input">Enter list of users</label>
     <span class="textbox">
-        <textarea class="textbox__control" id="floating-label-textarea-input"></textarea>
+        <textarea placeholder=" " class="textbox__control" id="floating-label-textarea-input"></textarea>
     </span>
 </span>
 `;
@@ -190,7 +190,7 @@ export const textSpacing = () => `
 <span class="floating-label demo-a11y-text-spacing">
     <label class="floating-label__label" for="firstNameTextSpacing">First Name</label>
     <span class="textbox">
-        <input class="textbox__control" id="firstNameTextSpacing" type="text" />
+        <input placeholder=" " class="textbox__control" id="firstNameTextSpacing" type="text" />
     </span>
 </span>
 `;
@@ -277,10 +277,10 @@ export const phoneInput = () => `
 `;
 
 export const large = () => `
-<span class="floating-label floating-label--large">
+<span class="floating-label">
     <label class="floating-label__label" for="dob-1">Date Of Birth</label>
     <span class="textbox textbox--large">
-        <input class="textbox__control" id="dob-1" type="text">
+        <input placeholder=" " class="textbox__control" id="dob-1" type="text">
     </span>
 </span>
 `;
@@ -292,7 +292,7 @@ export const combobox = () => `
             Enter list of users
         </label>
         <span class="combobox__control">
-            <input
+            <input placeholder=" "
                 name="combobox-default"
                 role="combobox"
                 aria-expanded="false"
@@ -323,7 +323,7 @@ export const combobox = () => `
 `;
 
 export const selectLarge = () => `
-<span class="floating-label floating-label--large">
+<span class="floating-label">
     <label class="floating-label__label" for="floating-select-5-1">
         Select Option
     </label>
