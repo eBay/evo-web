@@ -177,7 +177,8 @@ export default {
                     summary: "{ el, index, selected }",
                 },
             },
-            description: "when floating label finishes initializing",
+            description:
+                "Deprecated: floating labels no longer initialize, so this fires on mount and update",
         },
         onFocus: {
             action: "on-focus",

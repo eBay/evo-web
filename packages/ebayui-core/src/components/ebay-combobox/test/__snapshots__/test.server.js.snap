@@ -564,6 +564,7 @@ exports[`combobox > renders with floating label 1`] = `
           [33mautocomplete[39m=[32m"off"[39m
           [33mid[39m=[32m"s0-input"[39m
           [33mname[39m=[32m"example1text"[39m
+          [33mplaceholder[39m=[32m" "[39m
           [33mrole[39m=[32m"combobox"[39m
           [33mtype[39m=[32m"text"[39m
           [33mvalue[39m=[32m""[39m

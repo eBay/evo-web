@@ -39,19 +39,15 @@ $ var defaultTag = fluid ? "div" : "span";
 // In floating label static, where its always floated, we allow prefix
 
 $ var disablePrefix = !!floatingLabel && !floatingLabelStatic;
+$ const htmlAttributes = processHtmlAttributes(htmlInput);
 
-<${floatingLabel && defaultTag} class=[
-    "floating-label",
-    isLarge && "floating-label--large",
-    opaqueLabel && "floating-label--opaque",
-]>
+<${floatingLabel && defaultTag} class="floating-label">
     <if(floatingLabel)>
         <label
             for=id
             class=[
                 "floating-label__label",
                 floatingLabelStatic && "floating-label__label--static",
-                disabled && "floating-label__label--disabled",
             ]
         >
             ${floatingLabel}
@@ -82,7 +78,8 @@ $ var disablePrefix = !!floatingLabel && !floatingLabelStatic;
             aria-describedby=(
                 [prefixId, postfixId].filter(Boolean).join(" ") || undefined
             )
-            ...processHtmlAttributes(htmlInput)
+            ...htmlAttributes
+            placeholder=htmlAttributes.placeholder ?? (floatingLabel && " ")
             id=id
             key="input"
             class="textbox__control"

@@ -1,4 +1,3 @@
-import FloatingLabel from "makeup-floating-label";
 import type { WithNormalizedProps } from "../../global";
 
 export interface TextboxEvent {
@@ -11,6 +10,7 @@ export interface TextboxInput extends Omit<Marko.HTML.Input, `on${string}`> {
     type?: Marko.HTML.Input["type"];
     "input-size"?: "regular" | "large";
     fluid?: boolean;
+    /** @deprecated A floating label over a textarea is opaque without it */
     "opaque-label"?: boolean;
     "floating-label"?: string;
     "floating-label-static"?: boolean;
@@ -20,6 +20,7 @@ export interface TextboxInput extends Omit<Marko.HTML.Input, `on${string}`> {
     "postfix-icon"?: Marko.AttrTag<{ renderBody: Marko.Body }>;
     invalid?: boolean;
     "button-aria-label"?: Marko.HTMLAttributes["aria-label"];
+    /** @deprecated Floating labels no longer initialize; this fires on mount and update */
     "on-floating-label-init"?: () => void;
     "on-keydown"?: (event: TextboxEvent) => void;
     "on-keypress"?: (event: TextboxEvent) => void;
@@ -39,14 +40,12 @@ export interface TextboxInput extends Omit<Marko.HTML.Input, `on${string}`> {
 export interface Input extends WithNormalizedProps<TextboxInput> {}
 
 class Textbox extends Marko.Component<Input> {
-    declare _floatingLabel: any;
-
     onMount() {
-        this._setupMakeup();
+        this._emitFloatingLabelInit();
     }
 
     onUpdate() {
-        this._setupMakeup();
+        this._emitFloatingLabelInit();
     }
 
     focus() {
@@ -65,24 +64,9 @@ class Textbox extends Marko.Component<Input> {
         el.parentElement?.classList.remove("textbox--focus");
     }
 
-    _setupMakeup() {
-        // TODO: makeup-floating-label should be updated so that we can remove the event listeners.
-        // It probably makes more sense to just move this functionality into Marko though.
+    _emitFloatingLabelInit() {
         if (this.input.floatingLabel && !this.input.floatingLabelStatic) {
-            if (this._floatingLabel) {
-                this._floatingLabel.refresh();
-                this.emit("floating-label-init");
-            } else if (document.readyState === "complete") {
-                if (this.el) {
-                    this._floatingLabel = new FloatingLabel(this.el);
-                    this.emit("floating-label-init");
-                }
-            } else {
-                this.subscribeTo(window).once(
-                    "load",
-                    this._setupMakeup.bind(this),
-                );
-            }
+            this.emit("floating-label-init");
         }
     }
 

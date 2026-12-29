@@ -27,17 +27,10 @@ $ {
 $ var hasButton = !!button;
 $ var defaultTag = fluid ? "div" : "span";
 $ var id = inputId || component.getElId("input");
+$ const htmlAttributes = processHtmlAttributes(htmlInput);
 <${floatingLabel && defaultTag} class="floating-label">
     <if(floatingLabel)>
-        <label
-            for=id
-            class=[
-                "floating-label__label",
-                disabled && "floating-label__label--disabled",
-            ]
-        >
-            ${floatingLabel}
-        </label>
+        <label for=id class="floating-label__label">${floatingLabel}</label>
     </if>
     <${defaultTag}
         key="root"
@@ -57,7 +50,8 @@ $ var id = inputId || component.getElId("input");
             respect the "off" key. Tested and works in all other browsers properly as well.
             -->
             <input
-                ...processHtmlAttributes(htmlInput)
+                ...htmlAttributes
+                placeholder=htmlAttributes.placeholder ?? (floatingLabel && " ")
                 id=id
                 key="combobox"
                 type="text"

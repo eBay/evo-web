@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, it, expect } from "vitest";
 import { composeStories } from "@storybook/marko";
-import { render, fireEvent, cleanup, waitFor } from "@marko/testing-library";
+import { render, fireEvent, cleanup } from "@marko/testing-library";
 import { createRenderBody } from "../../../common/test-utils/shared";
 import { pressKey } from "../../../common/test-utils/browser";
 import * as stories from "../combobox.stories";
@@ -657,38 +657,27 @@ describe("given an input textbox with floating label and no value", () => {
         expect(component.container.firstElementChild).toHaveClass(
             "floating-label",
         );
-    });
-
-    it("then is showing the label inline", () => {
         expect(
-            component.getByText(FloatingLabel.args.floatingLabel),
-        ).toHaveClass("floating-label__label--inline");
+            component.container.querySelector(".floating-label > .combobox"),
+        ).toBeInTheDocument();
     });
 
-    describe("when the input is focused", () => {
-        beforeEach(async () => {
-            await fireEvent.focus(component.getByRole("combobox"));
+    it("then a placeholder from htmlAttributes is kept", async () => {
+        cleanup();
+        component = await render(FloatingLabel, {
+            htmlAttributes: { placeholder: "Hint" },
         });
+        expect(component.getByRole("combobox")).toHaveAttribute(
+            "placeholder",
+            "Hint",
+        );
+    });
 
-        it("then it is not showing the label inline", () => {
-            expect(
-                component.getByText(FloatingLabel.args.floatingLabel),
-            ).not.toHaveClass("floating-label__label--inline");
-        });
-
-        describe("when the input is blurred", () => {
-            beforeEach(async () => {
-                await fireEvent.blur(component.getByRole("combobox"));
-            });
-
-            it("then is showing the label inline", async () => {
-                await waitFor(() =>
-                    expect(
-                        component.getByText(FloatingLabel.args.floatingLabel),
-                    ).toHaveClass("floating-label__label--inline"),
-                );
-            });
-        });
+    it("then the input has a blank placeholder", () => {
+        expect(component.getByRole("combobox")).toHaveAttribute(
+            "placeholder",
+            " ",
+        );
     });
 
     describe("when the component is updated/re-rendered", () => {

@@ -1,4 +1,3 @@
-import FloatingLabel from "makeup-floating-label";
 import type { WithNormalizedProps } from "../../global";
 
 export interface Option extends Omit<Marko.HTML.Option, `on${string}`> {
@@ -17,6 +16,7 @@ interface SelectInput extends Omit<Marko.HTML.Select, `on${string}`> {
         selected: string[];
         el: HTMLOptionElement;
     }) => void;
+    /** @deprecated Floating labels no longer initialize; this fires on mount and update */
     "on-floating-label-init"?: () => void;
 }
 
@@ -27,8 +27,6 @@ export interface State {
 }
 
 class Select extends Marko.Component<Input, State> {
-    declare _floatingLabel: any;
-
     get selectId() {
         return this.input.id || this.getElId("select");
     }
@@ -69,7 +67,7 @@ class Select extends Marko.Component<Input, State> {
     }
 
     onMount() {
-        this._setupMakeup();
+        this._emitFloatingLabelInit();
 
         const parentForm = this.el!.closest("form");
         if (parentForm) {
@@ -83,27 +81,12 @@ class Select extends Marko.Component<Input, State> {
     }
 
     onUpdate() {
-        this._setupMakeup();
+        this._emitFloatingLabelInit();
     }
 
-    _setupMakeup() {
-        // TODO: makeup-floating-label should be updated so that we can remove the event listeners.
-        // It probably makes more sense to just move this functionality into Marko though.
+    _emitFloatingLabelInit() {
         if (this.input.floatingLabel) {
-            if (this._floatingLabel) {
-                this._floatingLabel.refresh();
-                this.handleFloatingLabelInit();
-            } else if (document.readyState === "complete") {
-                if (this.el) {
-                    this._floatingLabel = new FloatingLabel(this.el);
-                    this.handleFloatingLabelInit();
-                }
-            } else {
-                this.subscribeTo(window).once(
-                    "load",
-                    this._setupMakeup.bind(this),
-                );
-            }
+            this.handleFloatingLabelInit();
         }
     }
 }

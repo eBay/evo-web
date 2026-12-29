@@ -44,20 +44,9 @@ $ for (const option of options) {
         list.push(option);
     }
 }
-<${floatingLabel && "span"} class=[
-    "floating-label",
-    isLarge && "floating-label--large",
-]>
+<${floatingLabel && "span"} class="floating-label">
     <if(floatingLabel)>
-        <label
-            for=id
-            class=[
-                "floating-label__label",
-                disabled && "floating-label__label--disabled",
-            ]
-        >
-            ${floatingLabel}
-        </label>
+        <label for=id class="floating-label__label">${floatingLabel}</label>
     </if>
     <span
         class=[

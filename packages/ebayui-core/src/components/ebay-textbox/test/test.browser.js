@@ -7,8 +7,6 @@ import * as stories from "../textbox.stories";
 
 const { Isolated, FloatingLabel, BothIcons } = composeStories(stories);
 
-const floatingLabel = "Email address";
-
 componentB.renderer = template._; // Allow re-rendering the split component for testing.
 afterEach(cleanup);
 
@@ -64,34 +62,23 @@ describe("given an input textbox with floating label and no value", () => {
         );
     });
 
-    it("then is showing the label inline", async () => {
-        expect(component.getByText(floatingLabel)).toHaveClass(
-            "floating-label__label--inline",
+    it("then a placeholder from htmlAttributes is kept", async () => {
+        cleanup();
+        component = await render(FloatingLabel, {
+            value: "",
+            htmlAttributes: { placeholder: "Hint" },
+        });
+        expect(component.getByRole("textbox")).toHaveAttribute(
+            "placeholder",
+            "Hint",
         );
     });
 
-    describe("when the input is focused", () => {
-        beforeEach(async () => {
-            await fireEvent.focus(component.getByRole("textbox"));
-        });
-
-        it("then it is not showing the label inline", () => {
-            expect(component.getByText(floatingLabel)).not.toHaveClass(
-                "floating-label__label--inline",
-            );
-        });
-
-        describe("when the input is blurred", () => {
-            beforeEach(async () => {
-                await fireEvent.blur(component.getByRole("textbox"));
-            });
-
-            it("then is showing the label inline", () => {
-                expect(component.getByText(floatingLabel)).toHaveClass(
-                    "floating-label__label--inline",
-                );
-            });
-        });
+    it("then the input has a blank placeholder", () => {
+        expect(component.getByRole("textbox")).toHaveAttribute(
+            "placeholder",
+            " ",
+        );
     });
 
     describe("when the component is updated/re-rendered", () => {

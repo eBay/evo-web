@@ -45,7 +45,7 @@ exports[`select > passes through additional html attributes 2`] = `
 
 exports[`select > renders a disabled input select with disabled floating label 1`] = `
 <label
-  class="floating-label__label floating-label__label--disabled"
+  class="floating-label__label"
   for="s0-select"
 >
   Email address

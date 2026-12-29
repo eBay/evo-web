@@ -1,5 +1,4 @@
 import { createLinear } from "makeup-active-descendant";
-import FloatingLabel from "makeup-floating-label";
 import Expander from "makeup-expander";
 import { DropdownUtil } from "../../common/dropdown";
 import { scroll } from "../../common/element-scroll";
@@ -50,6 +49,7 @@ interface ComboboxInput extends Omit<Marko.HTML.Input, `on${string}`> {
     "on-collapse"?: () => void;
     "on-input-change"?: (event: ComboboxEvent) => void;
     "on-change"?: (event: ComboboxEvent) => void;
+    /** @deprecated Floating labels no longer initialize; this fires on mount and update */
     "on-floating-label-init"?: (event: ComboboxEvent) => void;
     "on-select"?: (event: ComboboxEvent) => void;
     "on-keydown"?: (event: KeyboardEvent) => void;
@@ -72,7 +72,6 @@ export default class Combobox extends Marko.Component<Input, State> {
     declare listSelection: NonNullable<Input["listSelection"]>;
     declare expanded?: boolean;
     declare expandedChange: boolean;
-    declare _floatingLabel: any;
     declare dropdownUtil: DropdownUtil;
 
     focus() {
@@ -266,24 +265,6 @@ export default class Combobox extends Marko.Component<Input, State> {
         this._cleanupMakeup();
     }
 
-    _setupFloatingLabel() {
-        // TODO: makeup-floating-label should be updated so that we can remove the event listeners.
-        // It probably makes more sense to just move this functionality into Marko though.
-        if (this._floatingLabel) {
-            this._floatingLabel.refresh();
-            this.handleFloatingLabelInit();
-        } else if (document.readyState === "complete") {
-            if (this.el) {
-                this._floatingLabel = new FloatingLabel(this.el);
-                this.handleFloatingLabelInit();
-            }
-        } else {
-            this.subscribeTo(window).once("load", () => {
-                this._setupFloatingLabel();
-            });
-        }
-    }
-
     _setupMakeup() {
         if (this._hasVisibleOptions()) {
             if (!this.activeDescendant) {
@@ -333,7 +314,7 @@ export default class Combobox extends Marko.Component<Input, State> {
         }
 
         if (this.input.floatingLabel) {
-            this._setupFloatingLabel();
+            this.handleFloatingLabelInit();
         }
     }
 
@@ -347,10 +328,6 @@ export default class Combobox extends Marko.Component<Input, State> {
         if (this.expander) {
             this.expander.destroy();
             this.expander = null;
-        }
-        if (this._floatingLabel) {
-            this._floatingLabel.destroy();
-            this._floatingLabel = null;
         }
     }
 

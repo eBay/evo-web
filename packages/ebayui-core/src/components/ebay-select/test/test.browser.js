@@ -53,36 +53,6 @@ describe("given an input select with floating label and no value", () => {
         );
     });
 
-    it("then is showing the label inline", () => {
-        expect(component.getByText(input.floatingLabel)).toHaveClass(
-            "floating-label__label--inline",
-        );
-    });
-
-    describe("when the input is focused", () => {
-        beforeEach(async () => {
-            await fireEvent.focus(component.getByRole("combobox"));
-        });
-
-        it("then it is not showing the label inline", () => {
-            expect(component.getByText(input.floatingLabel)).not.toHaveClass(
-                "floating-label__label--inline",
-            );
-        });
-
-        describe("when the input is blurred", () => {
-            beforeEach(async () => {
-                await fireEvent.blur(component.getByRole("combobox"));
-            });
-
-            it("then is showing the label inline", () => {
-                expect(component.getByText(input.floatingLabel)).toHaveClass(
-                    "floating-label__label--inline",
-                );
-            });
-        });
-    });
-
     describe("when the component is updated/re-rendered", () => {
         beforeEach(async () => {
             await component.rerender();
@@ -104,12 +74,6 @@ describe("given an input select with floating label and no value with all option
     it("then component is wrapped into floating label element", () => {
         expect(component.container.firstElementChild).toHaveClass(
             "floating-label",
-        );
-    });
-
-    it("then is showing the label not inline", () => {
-        expect(component.getByText(input.floatingLabel)).not.toHaveClass(
-            "floating-label__label--inline",
         );
     });
 });

@@ -622,9 +622,6 @@ importers:
       makeup-expander:
         specifier: ~0.13.0
         version: 0.13.0
-      makeup-floating-label:
-        specifier: ~0.4.9
-        version: 0.4.9
       makeup-focusables:
         specifier: ~0.5.0
         version: 0.5.0
