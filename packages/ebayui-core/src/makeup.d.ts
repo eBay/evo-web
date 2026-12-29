@@ -1,6 +1,5 @@
 declare module "makeup-active-descendant";
 declare module "makeup-expander";
-declare module "makeup-floating-label";
 declare module "makeup-focusables";
 declare module "makeup-keyboard-trap";
 declare module "makeup-prevent-scroll-keys";

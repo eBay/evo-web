@@ -59,43 +59,38 @@ label.floating-label__label {
     );
 }
 
-.floating-label:is(
-    .combobox--large,
-    :has(.textbox--large, .select--large, .combobox--large)
-) {
+.floating-label:has(.textbox--large, .select--large, .combobox--large) {
     --floating-label-offset: 3px;
     --floating-label-inline-offset: 16px;
 }
 
-/* Inline while the control is empty and unfocused, unless motion is reduced */
-@media (prefers-reduced-motion: no-preference) {
-    :where(
-            .floating-label:not(:focus-within):has(
-                    :placeholder-shown,
-                    option:checked:empty
-                )
-        )
-        label.floating-label__label:where(
-            :not(.floating-label__label--static, .floating-label__label--focus)
-        ) {
-        @include token-mixins.color-token(
-            floating-label-color,
-            color-foreground-secondary
-        );
+/* Inline while the control is empty and unfocused */
+:where(
+        .floating-label:not(:focus-within):has(
+                :placeholder-shown,
+                option:checked:empty
+            )
+    )
+    label.floating-label__label:where(
+        :not(.floating-label__label--static, .floating-label__label--focus)
+    ) {
+    @include token-mixins.color-token(
+        floating-label-color,
+        color-foreground-secondary
+    );
 
-        font-size: var(--font-size-body);
-        transform: translate(0, var(--floating-label-inline-offset, 12px));
-        width: calc(100% - 40px);
-    }
+    font-size: var(--font-size-body);
+    transform: translate(0, var(--floating-label-inline-offset, 12px));
+    width: calc(100% - 40px);
+}
 
-    /* The control needs a placeholder, even " ", for the label to know it's empty */
-    .floating-label:not(
-            :focus-within,
-            :has(.floating-label__label--static, .floating-label__label--focus)
-        )
-        :placeholder-shown::placeholder {
-        color: transparent;
-    }
+/* The control needs a placeholder, even " ", for the label to know it's empty */
+.floating-label:not(
+        :focus-within,
+        :has(.floating-label__label--static, .floating-label__label--focus)
+    )
+    :placeholder-shown::placeholder {
+    color: transparent;
 }
 
 :where(.floating-label:has(:is(input, textarea, select):disabled))
@@ -128,8 +123,7 @@ label.floating-label__label {
 }
 
 .floating-label .textbox--large .textbox__control,
-.floating-label .combobox--large .combobox__control > input,
-.floating-label.combobox--large .combobox__control > input {
+.floating-label .combobox--large .combobox__control > input {
     /* Move input near the bottom */
     padding-bottom: 5px;
     padding-top: 23px;

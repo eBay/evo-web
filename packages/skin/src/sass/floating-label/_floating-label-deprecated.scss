@@ -39,7 +39,7 @@ label.floating-label__label--inline {
     );
 
     font-size: var(--font-size-body);
-    transform: translate(0, 12px);
+    transform: translate(0, var(--floating-label-inline-offset, 12px));
     width: calc(100% - 40px);
 }
 
@@ -82,12 +82,23 @@ label.floating-label__label--invalid {
     padding-top: 23px;
 }
 
+/* A combobox that is its own floating label; wrap it in one instead */
+.floating-label.combobox--large {
+    --floating-label-offset: 3px;
+    --floating-label-inline-offset: 16px;
+}
+
+.floating-label.combobox--large .combobox__control > input {
+    padding-bottom: 5px;
+    padding-top: 23px;
+}
+
 /* Autofill */
 
 label.floating-label__label.floating-label__label--inline:has(
         + .textbox > :autofill
     ) {
-    transform: scale(0.75, 0.75) translate(0, 2px);
+    transform: scale(0.75, 0.75) translate(0, var(--floating-label-offset, 2px));
 }
 
 .floating-label--large

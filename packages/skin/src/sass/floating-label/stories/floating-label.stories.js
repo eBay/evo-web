@@ -287,37 +287,39 @@ export const large = () => `
 
 export const combobox = () => `
 <form action="index.html">
-    <span class="combobox floating-label">
+    <span class="floating-label">
         <label class="floating-label__label" for="floating-label-combobox-input">
             Enter list of users
         </label>
-        <span class="combobox__control">
-            <input placeholder=" "
-                name="combobox-default"
-                role="combobox"
-                aria-expanded="false"
-                type="text"
-                aria-haspopup="listbox"
-                aria-owns="floating-label-combobox-listbox" aria-controls="floating-label-combobox-listbox"
-                id="floating-label-combobox-input"
-            >
-            <svg class="icon icon--12" height="8" width="8" aria-hidden="true">
-                <use href="#icon-chevron-down-12"></use>
-            </svg>
-        </span>
-        <div class="combobox__listbox">
-            <div id="floating-label-combobox-listbox" class="combobox__options" role="listbox" aria-label="Enter list of users">
-                <div class="combobox__option" role="option">
-                    <span>Option 1</span>
-                </div>
-                <div class="combobox__option" role="option">
-                    <span>Option 2</span>
-                </div>
-                <div class="combobox__option" role="option">
-                    <span>Option 3</span>
+        <span class="combobox">
+            <span class="combobox__control">
+                <input placeholder=" "
+                    name="combobox-default"
+                    role="combobox"
+                    aria-expanded="false"
+                    type="text"
+                    aria-haspopup="listbox"
+                    aria-owns="floating-label-combobox-listbox" aria-controls="floating-label-combobox-listbox"
+                    id="floating-label-combobox-input"
+                >
+                <svg class="icon icon--12" height="8" width="8" aria-hidden="true">
+                    <use href="#icon-chevron-down-12"></use>
+                </svg>
+            </span>
+            <div class="combobox__listbox">
+                <div id="floating-label-combobox-listbox" class="combobox__options" role="listbox" aria-label="Enter list of users">
+                    <div class="combobox__option" role="option">
+                        <span>Option 1</span>
+                    </div>
+                    <div class="combobox__option" role="option">
+                        <span>Option 2</span>
+                    </div>
+                    <div class="combobox__option" role="option">
+                        <span>Option 3</span>
+                    </div>
                 </div>
             </div>
-        </div>
+        </span>
     </span>
 </form>
 `;

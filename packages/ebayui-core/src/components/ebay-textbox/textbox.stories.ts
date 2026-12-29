@@ -81,7 +81,7 @@ export default {
         },
         opaqueLabel: {
             description:
-                "Only works with floating label. If set, then background is obscured of the floating label. Used with textarea to prevent label overlap",
+                "Deprecated: a floating label over a textarea is opaque without it.",
             control: { type: "boolean" },
             table: {
                 category: "floating-label",
@@ -221,7 +221,8 @@ export default {
         },
         "onFloating-label-init": {
             action: "on-floating-label-init",
-            description: "Triggered when floating label is initialized",
+            description:
+                "Deprecated: floating labels no longer initialize, so this fires on mount and update",
             table: {
                 category: "Events",
                 defaultValue: {

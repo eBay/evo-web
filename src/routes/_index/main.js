@@ -18,7 +18,6 @@ const pageWidgets = [];
 
 import * as RovingTabindex from "makeup-roving-tabindex";
 import Expander from "makeup-expander";
-import FloatingLabel from "makeup-floating-label";
 import * as ScrollKeyPreventer from "makeup-prevent-scroll-keys";
 import Combobox from "makeup-combobox";
 import DialogButton from "makeup-dialog-button";
@@ -558,16 +557,6 @@ document.querySelectorAll(".tourtip--js").forEach(function (widgetEl) {
       widgetEl.classList.remove("tourtip--expanded");
       popperTooltip.hide();
     });
-});
-
-// FLOATING LABEL
-document.querySelectorAll(".floating-label").forEach(function (el) {
-  const isPhoneInput = el.parentElement.classList.contains("phone-input");
-  // phone input always has floating label fixed to the input
-  if (isPhoneInput) {
-    return;
-  }
-  pageWidgets.push(new FloatingLabel(el));
 });
 
 // PROGRESS BAR PLAY

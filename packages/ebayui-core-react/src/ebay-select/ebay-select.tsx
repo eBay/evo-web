@@ -2,7 +2,7 @@ import React, { ChangeEvent, cloneElement, ComponentProps, FC, useState, FocusEv
 import classNames from "classnames";
 import EbaySelectOption from "./ebay-select-option";
 import { filterByType, withForwardRef } from "../common/component-utils";
-import { useFloatingLabel } from "../common/floating-label-utils/hooks";
+import { FloatingLabel } from "../common/floating-label-utils/floating-label";
 import { EbayChangeEventHandler } from "../common/event-utils/types";
 import { EbayIconChevronDown12 } from "../ebay-icon/icons/ebay-icon-chevron-down-12";
 
@@ -39,14 +39,7 @@ const EbaySelect: FC<EbaySelectProps> = ({
     invalid,
     ...rest
 }) => {
-    const isFieldInvalid = invalid || rest["aria-invalid"] === "true";
     const [value, setValue] = useState<SelectValue>(defaultValue);
-    const floatingLabel = useFloatingLabel({
-        text: floatingLabelText,
-        disabled: disabled,
-        size: inputSize,
-        invalid: isFieldInvalid,
-    });
 
     const handleSelectChange = (e: ChangeEvent<HTMLSelectElement>) => {
         const { value: newValue, selectedIndex } = e.target;
@@ -73,11 +66,11 @@ const EbaySelect: FC<EbaySelectProps> = ({
     });
 
     return (
-        <floatingLabel.Container>
-            <floatingLabel.Label htmlFor={rest.id} />
+        <FloatingLabel text={floatingLabelText} htmlFor={rest.id}>
             <span className={selectClassName}>
                 <select
                     {...rest}
+                    aria-invalid={invalid ? true : rest["aria-invalid"]}
                     name={name}
                     value={isControlled(controlledValue) ? controlledValue : value}
                     disabled={disabled}
@@ -90,7 +83,7 @@ const EbaySelect: FC<EbaySelectProps> = ({
                 </select>
                 <EbayIconChevronDown12 height="8" width="8" />
             </span>
-        </floatingLabel.Container>
+        </FloatingLabel>
     );
 };
 
