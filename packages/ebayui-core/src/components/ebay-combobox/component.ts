@@ -288,7 +288,7 @@ export default class Combobox extends Marko.Component<Input, State> {
         if (this._hasVisibleOptions()) {
             if (!this.activeDescendant) {
                 this.activeDescendant = createLinear(
-                    this.el,
+                    this.getEl("root"),
                     this.getEl("combobox"),
                     this.getEl("listbox"),
                     '[role="option"]',
@@ -303,7 +303,7 @@ export default class Combobox extends Marko.Component<Input, State> {
             }
 
             if (!this.expander) {
-                this.expander = new Expander(this.el, {
+                this.expander = new Expander(this.getEl("root"), {
                     autoCollapse: !this.expanded,
                     expandOnFocus: true,
                     collapseOnFocusOut: !this.expanded && !this.input.button,
