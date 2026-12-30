@@ -1,0 +1,187 @@
+import { localeDefault, type MonthISO } from "../../common/dates/date-utils";
+import { placeholder } from "../../common/dates/format";
+import type { DayInput as CalendarDayInput } from "<evo-calendar>";
+import type { DateInputValue, Input as TextboxInput } from "<date-textbox>";
+import type { Input as FieldInput } from "<evo-field>";
+export type { DateInputValue };
+export type { DayISO } from "../../common/dates/date-utils";
+
+export interface CalendarInput extends Omit<
+  CalendarDayInput,
+  "selectMode" | "selected" | "selectedChange" | "locale"
+> {}
+
+export interface Input extends Omit<Marko.HTML.Div, "value"> {
+  value?: DateInputValue;
+  valueChange?: (value: DateInputValue) => void;
+  name?: string;
+  locale?: string;
+  label?: Marko.AttrTag<
+    Omit<NonNullable<FieldInput["label"]>, "content"> & {
+      content?: Marko.Body<[{ format: string }]>;
+    }
+  >;
+  description?: Marko.AttrTag<
+    Omit<NonNullable<FieldInput["description"]>, "content"> & {
+      content?: Marko.Body<[{ format: string }]>;
+    }
+  >;
+  /**
+   * Accessible label for the button that opens the calendar popover, mapped
+   * to `aria-label`.
+   *
+   * English default to be overridden is `"open calendar"`
+   */
+  a11yOpenPopoverText: string;
+  collapseOnSelect?: boolean;
+  open?: boolean;
+  openChange?: (open: boolean) => void;
+  disabled?: boolean;
+  readonly?: boolean;
+  detachPopover?: boolean;
+  onInvalidDate?: TextboxInput["onInvalidDate"];
+  calendar?: Marko.AttrTag<CalendarInput>;
+}
+
+<const/{
+  class: inputClass,
+  a11yOpenPopoverText = "open calendar",
+  collapseOnSelect,
+  name,
+  label,
+  description,
+  disabled,
+  readonly,
+  detachPopover,
+  onInvalidDate,
+  calendar,
+  locale: _locale,
+  value: _value,
+  valueChange: _valueChange,
+  open: _open,
+  openChange: _openChange,
+  onKeyDown,
+  ...htmlInput
+}=input>
+<const/locale=localeDefault(input.locale)>
+<let/value:=input.value>
+<let/open:=input.open>
+<id/popoverId>
+<const/format=placeholder(locale)>
+
+<let/visibleMonth=value ? (value.slice(0, 7) as MonthISO) : undefined>
+<let/paneCount=1>
+<script>
+  const media = window.matchMedia("(min-width: 600px)");
+  const update = () => {
+    paneCount = media.matches ? 2 : 1;
+  };
+  update();
+  media.addEventListener("change", update, { signal: $signal });
+</script>
+<script>
+  if (open) {
+    document.addEventListener(
+      "pointerdown",
+      (e) => {
+        if (!$root().contains(e.target as Node)) {
+          open = false;
+        }
+      },
+      { signal: $signal },
+    );
+  }
+</script>
+
+<const/close() {
+  open = false;
+  textbox().$postfixButton?.().focus();
+}>
+
+<evo-expander/expander
+  open=open
+  placement="bottom-start"
+  detachPopover=detachPopover
+  inline=false
+  host=$root
+  overlay=$popover
+/>
+
+<div/$root
+  ...htmlInput
+  class=["date-textbox", inputClass]
+  onKeyDown(e, el) {
+    if (e.key === "Escape" && open) close();
+    onKeyDown && onKeyDown(e, el);
+  }
+  onFocusOut(e, el) {
+    if (open && e.relatedTarget && !el.contains(e.relatedTarget as Node)) {
+      open = false;
+    }
+  }
+>
+  <evo-field|{ control, invalid }| layout="block" disabled=disabled>
+    <if=label>
+      <@label ...label>
+        <${label.content} format=format/>
+      </@label>
+    </if>
+    <if=description>
+      <@description ...description>
+        <${description.content} format=format/>
+      </@description>
+    </if>
+    <else>
+      <@description>${format}</@description>
+    </else>
+    <date-textbox/textbox
+      id=control.id
+      aria-describedby=control["aria-describedby"]
+      index=0
+      value:=value
+      locale=locale
+      name=name
+      disabled=disabled
+      readonly=readonly
+      invalid=invalid
+      onInvalidDate=onInvalidDate
+    >
+      <@trigger
+        a11yText=a11yOpenPopoverText
+        aria-expanded=open ? "true" : "false"
+        aria-controls=popoverId
+        disabled=disabled || readonly
+        onClick() {
+          if (!open && value) visibleMonth = value.slice(0, 7) as MonthISO;
+          open = !open;
+        }
+      >
+        <evo-icon-calendar-24/>
+      </@trigger>
+    </date-textbox>
+  </evo-field>
+  <div/$popover
+    id=popoverId
+    hidden=!open
+    class=[
+      "date-textbox__popover",
+      detachPopover && "date-textbox__popover--fixed",
+    ]
+    style=expander.floatingStyles
+  >
+    <evo-calendar
+      visibleMonthCount=paneCount
+      visibleMonth:=visibleMonth
+      ...calendar
+      selectMode="day"
+      locale=locale
+      disable=disabled ? { callback: () => true } : calendar?.disable
+      selected=value || undefined
+      selectedChange(next) {
+        if (disabled || readonly) return;
+        value = next;
+        if (collapseOnSelect) close();
+      }
+    />
+  </div>
+</div>

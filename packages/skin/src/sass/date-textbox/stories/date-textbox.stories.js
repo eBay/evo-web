@@ -594,3 +594,67 @@ export const range = () => `
     </div>
 </span>
 `;
+
+const calendarButton = `
+            <button class="icon-button icon-button--transparent" type="button" aria-label="Open calendar">
+                <svg aria-hidden="true" class="icon icon--24">
+                    <use href="#icon-calendar-24"></use>
+                </svg>
+            </button>`;
+
+const rangeField = ({ dir = "", className = "" } = {}) => `
+<div class="date-textbox${className && ` ${className}`}"${dir && ` dir="${dir}"`}>
+    <fieldset aria-describedby="range-format">
+        <legend>Trip dates</legend>
+        <span class="field">
+            <label class="field__label field__label--stacked" for="range-start">Check-in</label>
+            <span class="textbox">
+                <input class="textbox__control" id="range-start" inputmode="numeric" autocomplete="off" placeholder="MM/DD/YYYY" />
+            </span>
+        </span>
+        <span class="field">
+            <label class="field__label field__label--stacked" for="range-end">Check-out</label>
+            <span class="textbox">
+                <input class="textbox__control" id="range-end" inputmode="numeric" autocomplete="off" placeholder="MM/DD/YYYY" />${calendarButton}
+            </span>
+        </span>
+        <div class="field__description" id="range-format"><span>MM/DD/YYYY</span></div>
+    </fieldset>
+</div>
+`;
+
+export const field = () => `
+<div class="date-textbox">
+    <div class="field">
+        <label class="field__label field__label--stacked" for="field-date">Purchase date</label>
+        <span class="textbox">
+            <input class="textbox__control" id="field-date" aria-describedby="field-date-format" inputmode="numeric" autocomplete="off" placeholder="MM/DD/YYYY" />${calendarButton}
+        </span>
+        <div class="field__description" id="field-date-format"><span>MM/DD/YYYY</span></div>
+    </div>
+</div>
+`;
+
+export const fieldInvalid = () => `
+<div class="date-textbox">
+    <div class="field">
+        <label class="field__label field__label--stacked" for="field-invalid">Delivery date</label>
+        <span class="textbox textbox--invalid">
+            <input class="textbox__control" id="field-invalid" aria-describedby="field-invalid-error" aria-invalid="true" inputmode="numeric" autocomplete="off" placeholder="MM/DD/YYYY" value="02/30/2024" />${calendarButton}
+        </span>
+        <div class="field__description field__description--attention" id="field-invalid-error">
+            <svg aria-hidden="true" class="icon icon--16">
+                <use href="#icon-attention-filled-16"></use>
+            </svg>
+            <span>Enter a real date, as MM/DD/YYYY.</span>
+        </div>
+    </div>
+</div>
+`;
+
+export const fieldRange = () => rangeField();
+
+export const fieldRangeRTL = () => rangeField({ dir: "rtl" });
+
+export const fieldRangeTextSpacing = () =>
+    rangeField({ className: "demo-a11y-text-spacing" });

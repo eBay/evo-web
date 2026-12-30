@@ -1,0 +1,232 @@
+import { localeDefault, type MonthISO } from "../../common/dates/date-utils";
+import { placeholder } from "../../common/dates/format";
+import type { RangeInput as CalendarRangeInput } from "<evo-calendar>";
+import type { DateInputValue, Input as TextboxInput } from "<date-textbox>";
+import type { Input as FieldsetInput } from "<evo-fieldset>";
+import type { Input as DateFieldInput } from "<evo-date-field>";
+export type { DateInputValue };
+export type { DayISO } from "../../common/dates/date-utils";
+
+export interface DateInputRange {
+  from?: DateInputValue;
+  to?: DateInputValue;
+}
+
+export interface CalendarInput extends Omit<
+  CalendarRangeInput,
+  "selectMode" | "selected" | "selectedChange" | "locale"
+> {}
+
+export interface Input extends Omit<Marko.HTML.Div, "value"> {
+  value?: DateInputRange;
+  valueChange?: (value: DateInputRange) => void;
+  startName?: string;
+  endName?: string;
+  locale?: string;
+  legend?: Marko.AttrTag<
+    Omit<NonNullable<FieldsetInput["legend"]>, "content"> & {
+      content?: Marko.Body<[{ format: string }]>;
+    }
+  >;
+  label?: DateFieldInput["label"];
+  description?: DateFieldInput["description"];
+  /**
+   * Accessible label for the button that opens the calendar popover, mapped
+   * to `aria-label`.
+   *
+   * English default to be overridden is `"open calendar"`
+   */
+  a11yOpenPopoverText: string;
+  collapseOnSelect?: boolean;
+  open?: boolean;
+  openChange?: (open: boolean) => void;
+  disabled?: boolean;
+  readonly?: boolean;
+  detachPopover?: boolean;
+  onInvalidDate?: TextboxInput["onInvalidDate"];
+  calendar?: Marko.AttrTag<CalendarInput>;
+}
+
+<const/{
+  class: inputClass,
+  a11yOpenPopoverText = "open calendar",
+  collapseOnSelect,
+  startName,
+  endName,
+  legend,
+  label,
+  description,
+  disabled,
+  readonly,
+  detachPopover,
+  onInvalidDate,
+  calendar,
+  locale: _locale,
+  value: _value,
+  valueChange: _valueChange,
+  open: _open,
+  openChange: _openChange,
+  onKeyDown,
+  ...htmlInput
+}=input>
+<const/locale=localeDefault(input.locale)>
+<const/format=placeholder(locale)>
+<const/[startLabel, endLabel]=[...(label ?? [])]>
+<let/value:=input.value>
+<let/open:=input.open>
+<id/popoverId>
+<const/invalid=!!description?.a11yErrorText>
+
+<const/monthOf=(range?: DateInputRange) => {
+  const iso = range?.from || range?.to;
+  return iso ? (iso.slice(0, 7) as MonthISO) : undefined;
+}>
+<let/visibleMonth=monthOf(value)>
+<let/paneCount=1>
+<script>
+  const media = window.matchMedia("(min-width: 600px)");
+  const update = () => {
+    paneCount = media.matches ? 2 : 1;
+  };
+  update();
+  media.addEventListener("change", update, { signal: $signal });
+</script>
+<script>
+  if (open) {
+    document.addEventListener(
+      "pointerdown",
+      (e) => {
+        if (!$root().contains(e.target as Node)) {
+          open = false;
+        }
+      },
+      { signal: $signal },
+    );
+  }
+</script>
+
+<const/close() {
+  open = false;
+  endTextbox().$postfixButton?.().focus();
+}>
+
+<evo-expander/expander
+  open=open
+  placement="bottom-start"
+  detachPopover=detachPopover
+  inline=false
+  host=$root
+  overlay=$popover
+/>
+
+<div/$root
+  ...htmlInput
+  class=["date-textbox", inputClass]
+  onKeyDown(e, el) {
+    if (e.key === "Escape" && open) close();
+    onKeyDown && onKeyDown(e, el);
+  }
+  onFocusOut(e, el) {
+    if (open && e.relatedTarget && !el.contains(e.relatedTarget as Node)) {
+      open = false;
+    }
+  }
+>
+  <evo-fieldset>
+    <if=legend>
+      <@legend ...legend>
+        <${legend.content} format=format/>
+      </@legend>
+    </if>
+    <if=description>
+      <@description ...description>
+        <${description.content} format=format/>
+      </@description>
+    </if>
+    <else>
+      <@description>${format}</@description>
+    </else>
+    <evo-field|{ control }| disabled=disabled>
+      <if=startLabel>
+        <@label ...startLabel>
+          <${startLabel.content} format=format/>
+        </@label>
+      </if>
+      <date-textbox
+        id=control.id
+        index=0
+        value=value?.from ?? ""
+        valueChange(from) {
+          value = { from, to: value?.to };
+        }
+        locale=locale
+        name=startName
+        disabled=disabled
+        readonly=readonly
+        invalid=invalid
+        onInvalidDate=onInvalidDate
+      />
+    </evo-field>
+    <evo-field|{ control }| disabled=disabled>
+      <if=endLabel>
+        <@label ...endLabel>
+          <${endLabel.content} format=format/>
+        </@label>
+      </if>
+      <date-textbox/endTextbox
+        id=control.id
+        index=1
+        value=value?.to ?? ""
+        valueChange(to) {
+          value = { from: value?.from, to };
+        }
+        locale=locale
+        name=endName
+        disabled=disabled
+        readonly=readonly
+        invalid=invalid
+        onInvalidDate=onInvalidDate
+      >
+        <@trigger
+          a11yText=a11yOpenPopoverText
+          aria-expanded=open ? "true" : "false"
+          aria-controls=popoverId
+          disabled=disabled || readonly
+          onClick() {
+            if (!open) visibleMonth = monthOf(value) ?? visibleMonth;
+            open = !open;
+          }
+        >
+          <evo-icon-calendar-24/>
+        </@trigger>
+      </date-textbox>
+    </evo-field>
+  </evo-fieldset>
+  <div/$popover
+    id=popoverId
+    hidden=!open
+    class=[
+      "date-textbox__popover",
+      detachPopover && "date-textbox__popover--fixed",
+    ]
+    style=expander.floatingStyles
+  >
+    <evo-calendar
+      visibleMonthCount=paneCount
+      visibleMonth:=visibleMonth
+      ...calendar
+      selectMode="range"
+      locale=locale
+      disable=disabled ? { callback: () => true } : calendar?.disable
+      selected={
+        from: value?.from || undefined,
+        to: value?.to || undefined,
+      }
+      selectedChange(next) {
+        if (disabled || readonly) return;
+        value = { from: next.from ?? "", to: next.to ?? "" };
+        if (collapseOnSelect && next.from && next.to) close();
+      }
+    />
+  </div>
+</div>

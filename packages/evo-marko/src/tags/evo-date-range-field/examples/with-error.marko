@@ -1,0 +1,11 @@
+import type { Input as DateRangeFieldInput } from "../index.marko";
+export interface Input extends DateRangeFieldInput {}
+
+<evo-date-range-field value={ from: "2024-12-20", to: "2024-12-18" } ...input>
+  <@legend>Trip dates</@legend>
+  <@label>Check-in</@label>
+  <@label>Check-out</@label>
+  <@description|{ format }| a11yErrorText="Error">
+    Check-out must be after check-in. Use ${format}.
+  </@description>
+</evo-date-range-field>

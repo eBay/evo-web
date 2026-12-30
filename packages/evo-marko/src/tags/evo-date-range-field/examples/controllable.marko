@@ -1,0 +1,24 @@
+import type {
+  DateInputRange,
+  Input as DateRangeFieldInput,
+} from "<evo-date-range-field>";
+export interface Input extends DateRangeFieldInput {}
+
+<let/range={} as DateInputRange>
+
+<p>Selected: ${range.from || "none"} – ${range.to || "none"}</p>
+
+<evo-date-range-field ...input value:=range>
+  <@label>Check-in</@label>
+  <@label>Check-out</@label>
+  <@calendar
+    a11yNavigateText(month, dir) {
+      return `Go to ${month} (${dir === "prev" ? "Previous" : "Next"} month)`;
+    }
+    a11yRangeText={
+      start: "Start of trip",
+      in: "Within trip",
+      end: "End of trip",
+    }
+  />
+</evo-date-range-field>

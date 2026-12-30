@@ -8,10 +8,6 @@ import WithLabelTemplate from "./examples/external-label.marko";
 import WithLabelCode from "./examples/external-label.marko?raw";
 import DisabledTemplate from "./examples/external-label-disabled.marko";
 import DisabledCode from "./examples/external-label-disabled.marko?raw";
-import FloatingLabelTemplate from "./examples/floating-label.marko";
-import FloatingLabelCode from "./examples/floating-label.marko?raw";
-import FloatingLabelAutocompleteTemplate from "./examples/floating-label-autocomplete.marko";
-import FloatingLabelAutocompleteCode from "./examples/floating-label-autocomplete.marko?raw";
 import WithBothIconsTemplate from "./examples/both-icons.marko";
 import WithBothIconsCode from "./examples/both-icons.marko?raw";
 import WithPostfixIconTemplate from "./examples/postfix-icon.marko";
@@ -50,19 +46,8 @@ export default {
       control: "boolean",
       description: "Input fills 100% of its container width.",
     },
-    floatingLabel: {
-      type: "string",
-      control: "text",
-      description: "If set then shows this text as the floating label.",
-    },
-    floatingLabelStatic: {
-      type: "boolean",
-      control: "boolean",
-      description: 'Floating label will _always_ stay in the "up" position',
-    },
     prefixIcon: {
-      description:
-        "An `<evo-icon-*>` to show before the input. Cannot be used with floatingLabel.",
+      description: "An `<evo-icon-*>` to show before the input.",
       "@": {},
     },
     prefixText: {
@@ -84,8 +69,7 @@ export default {
       },
     },
     postfixIcon: {
-      description:
-        "An `<evo-icon-*>` to show after the input. Cannot be used with floatingLabel.",
+      description: "An `<evo-icon-*>` to show after the input.",
       "@": {
         a11yText: {
           type: "string",
@@ -123,14 +107,6 @@ export const WithLabel = buildExtensionTemplate(
   WithLabelCode,
 );
 export const Disabled = buildExtensionTemplate(DisabledTemplate, DisabledCode);
-export const FloatingLabel = buildExtensionTemplate(
-  FloatingLabelTemplate,
-  FloatingLabelCode,
-);
-export const FloatingLabelAutocomplete = buildExtensionTemplate(
-  FloatingLabelAutocompleteTemplate,
-  FloatingLabelAutocompleteCode,
-);
 export const WithPrefixIcon = buildExtensionTemplate(
   WithPrefixIconTemplate,
   WithPrefixIconCode,

@@ -37,6 +37,8 @@ npm start
 ## Package-Specific Commands
 
 ```bash
+# Components read Skin from packages/skin/dist: rebuild it after Skin changes.
+# Use Skin's full build; its build:css deletes the rest of dist/
 # Build specific package (useful for single-package development)
 pnpm --filter ./packages/skin run build
 pnpm --filter ./packages/ebayui-core run build
@@ -53,6 +55,10 @@ pnpm --filter ./packages/evo-react test src/button
 
 # Update visual snapshots (Marko packages)
 pnpm --filter ./packages/ebayui-core run update-snapshots
+
+# Update one test's snapshots: --update goes after the paths, since
+# vitest's -u takes a value and swallows the path, updating the whole suite
+npx vitest run src/tags/evo-button --update
 
 # Start Storybook (per package)
 pnpm --filter ./packages/skin run storybook
