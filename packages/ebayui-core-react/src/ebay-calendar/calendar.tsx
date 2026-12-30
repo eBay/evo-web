@@ -6,6 +6,7 @@ import { EbayIconButton } from "../ebay-icon-button";
 import { EbayIconChevronLeft24 } from "../ebay-icon/icons/ebay-icon-chevron-left-24";
 import { EbayIconChevronRight24 } from "../ebay-icon/icons/ebay-icon-chevron-right-24";
 import { DayISO, fromISO, getWeekdayInfo, localeOverride, offsetISO, toISO } from "./date-utils";
+import { useToday } from "./use-today";
 
 export type EbayCalendarProps = {
     selected?: DayISO | DayISO[];
@@ -63,17 +64,20 @@ const EbayCalendar: FC<EbayCalendarProps> = ({
     onFocus = () => {},
     onSelect = () => {},
 }) => {
-    const todayISO = toISO(new Date());
+    const todayISO = useToday();
     const { firstDayOfWeek, weekdayLabels } = getWeekdayInfo(localeOverride(locale));
     const containerRef = useRef<HTMLDivElement>(null);
     const [offset, setOffset] = useState(0);
     const [focusISO, setFocusISO] = useState(null);
-    const [tabIndexISO, setTabIndexISO] = useState(todayISO);
+    // Until the user moves them, focus and the month follow today
+    const [chosenTabIndexISO, setTabIndexISO] = useState<DayISO>();
+    const tabIndexISO = chosenTabIndexISO ?? todayISO;
 
-    const baseISO = useRef(todayISO);
+    const baseISO = useRef<DayISO | undefined>(undefined);
+    const getBaseISO = () => baseISO.current ?? todayISO;
 
     const getMonthDate = (monthOffset: number) => {
-        const baseDate = fromISO(baseISO.current);
+        const baseDate = fromISO(getBaseISO());
         const date = new Date(Date.UTC(baseDate.getUTCFullYear(), baseDate.getUTCMonth() + monthOffset));
 
         return date;
@@ -82,7 +86,7 @@ const EbayCalendar: FC<EbayCalendarProps> = ({
     const getFirstVisibleISO = () => toISO(getMonthDate(offset));
 
     const getLastVisibleISO = () => {
-        const baseDate = fromISO(baseISO.current);
+        const baseDate = fromISO(getBaseISO());
         return toISO(
             new Date(Date.UTC(baseDate.getUTCFullYear(), baseDate.getUTCMonth() + offset + (numMonths || 1), 0)),
         );

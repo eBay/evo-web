@@ -15,6 +15,7 @@ import {
   offsetISO,
   toISO,
 } from "../utils/dates";
+import { useToday } from "../utils/use-today";
 import type {
   A11yRangeText,
   DateRange,
@@ -91,7 +92,8 @@ export function EvoCalendar({
     ...rootProps
   } = rest as StaticCalendarProps;
   const locale = localeDefault(localeProp);
-  const today = todayProp ?? getTodayISO();
+  const userToday = useToday();
+  const today = todayProp ?? userToday;
 
   const [uncontrolledSelected, setUncontrolledSelected] = useState<
     SelectedValue | undefined
@@ -99,16 +101,17 @@ export function EvoCalendar({
   const selected =
     selectedProp !== undefined ? selectedProp : uncontrolledSelected;
 
-  const initialVisibleMonth =
-    defaultVisibleMonth ?? (today.slice(0, 7) as MonthISO);
-  const [uncontrolledVisibleMonth, setUncontrolledVisibleMonth] =
-    useState<MonthISO>(initialVisibleMonth);
-  const visibleMonth = visibleMonthProp ?? uncontrolledVisibleMonth;
-  const [requestedFocusDate, setRequestedFocusDate] = useState<DayISO>(() =>
-    getInitialFocus(visibleMonth, today, visibleMonthCount),
-  );
+  const [uncontrolledVisibleMonth, setUncontrolledVisibleMonth] = useState<
+    MonthISO | undefined
+  >(defaultVisibleMonth);
+  const visibleMonth =
+    visibleMonthProp ??
+    uncontrolledVisibleMonth ??
+    (today.slice(0, 7) as MonthISO);
+  const [requestedFocusDate, setRequestedFocusDate] = useState<DayISO>();
   const focusedDate = getFocusedDate(
-    requestedFocusDate,
+    requestedFocusDate ??
+      getInitialFocus(visibleMonth, today, visibleMonthCount),
     visibleMonth,
     today,
     visibleMonthCount,
@@ -645,8 +648,4 @@ function offsetMonthForDay(iso: DayISO, offset: -1 | 1): DayISO {
   const { year, month, length } = getMonthInfo(targetMonth, 0);
   const day = Math.min(Number(iso.slice(8, 10)), length);
   return toISO(new Date(Date.UTC(year, month, day)));
-}
-
-function getTodayISO() {
-  return toISO(new Date());
 }

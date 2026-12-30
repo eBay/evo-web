@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { MonthISO } from "../calendar";
-import { toISO } from "../utils/dates";
+import { useToday } from "../utils/use-today";
 import type { DateInputRange, DateInputValue } from "./types";
 
 export function monthFromValue(
@@ -23,21 +23,15 @@ function isoMonth(value?: string) {
     : undefined;
 }
 
-function currentMonth() {
-  return toISO(new Date()).slice(0, 7) as MonthISO;
-}
-
 export function useFollowSelectedMonth(
   selectedMonth: MonthISO | undefined,
   controlledVisibleMonth: MonthISO | undefined,
   defaultVisibleMonth: MonthISO | undefined,
   open: boolean,
 ) {
-  const [visibleMonth, setVisibleMonth] = useState(
-    controlledVisibleMonth ??
-      selectedMonth ??
-      defaultVisibleMonth ??
-      currentMonth(),
+  const todayMonth = useToday().slice(0, 7) as MonthISO;
+  const [visibleMonth, setVisibleMonth] = useState<MonthISO | undefined>(
+    controlledVisibleMonth ?? selectedMonth ?? defaultVisibleMonth,
   );
   const [prevSelectedMonth, setPrevSelectedMonth] = useState(selectedMonth);
 
@@ -52,7 +46,7 @@ export function useFollowSelectedMonth(
   }
 
   return {
-    visibleMonth: controlledVisibleMonth ?? visibleMonth,
+    visibleMonth: controlledVisibleMonth ?? visibleMonth ?? todayMonth,
     setVisibleMonth,
   };
 }

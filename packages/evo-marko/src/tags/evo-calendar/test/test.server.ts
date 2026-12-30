@@ -1,4 +1,4 @@
-import { describe, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { render } from "@marko/testing-library";
 import { snapshotHTML } from "../../../common/test-utils/snapshots";
 import template from "../index.marko";
@@ -49,4 +49,25 @@ describe("evo-calendar SSR", () => {
       visibleMonthCount: 2,
     });
   });
+});
+
+// Instants when each time zone's date differs from UTC's
+it.each([
+  ["America/Los_Angeles", "2027-01-01T02:00:00Z", "December 2026", "31"],
+  ["Pacific/Kiritimati", "2026-12-31T12:00:00Z", "January 2027", "1"],
+])("marks the local today in %s at %s", async (timeZone, now, month, day) => {
+  const realTimeZone = process.env.TZ;
+  process.env.TZ = timeZone;
+  vi.useFakeTimers({ now: Date.parse(now), toFake: ["Date"] });
+  try {
+    const { container } = await render(template, { selectMode: "day" });
+    expect(container.querySelector("caption")?.textContent).toBe(month);
+    expect(container.querySelector('[aria-current="date"]')?.textContent).toBe(
+      day,
+    );
+  } finally {
+    if (realTimeZone === undefined) delete process.env.TZ;
+    else process.env.TZ = realTimeZone;
+    vi.useRealTimers();
+  }
 });
