@@ -5,7 +5,12 @@ import template from "../index.marko";
 
 describe("evo-calendar SSR", () => {
   it("renders default non-interactive calendar", async () => {
-    await snapshotHTML(template);
+    vi.useFakeTimers({ now: new Date(2026, 5, 4, 12), toFake: ["Date"] });
+    try {
+      await snapshotHTML(template);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("renders with today pinned", async () => {
