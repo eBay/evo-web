@@ -1,5 +1,15 @@
 # @evo-web/react
 
+## 0.5.4
+
+### Patch Changes
+
+- [#1221](https://github.com/eBay/evo-web/pull/1221) [`e6c2d7e`](https://github.com/eBay/evo-web/commit/e6c2d7e389519618614096cfe37ad776c731c374) Thanks [@LuLaValva](https://github.com/LuLaValva)! - Calendars mark the user's today, in their own time zone: `evo-calendar`, `EvoCalendar`, `EvoDateInput` and `EbayCalendar` read today in UTC, so it was a day off in the evening in the Americas and in the morning in Asia. A server-rendered calendar now also switches to the user's today, and its month, once it loads in a browser in a different time zone, without a React hydration mismatch.
+  
+  `toLocalISO` in `@ebay/ebayui-core` and `@ebay/ui-core-react` no longer depends on the `en-CA` locale formatting dates as YYYY-MM-DD.
+
+- [#1218](https://github.com/eBay/evo-web/pull/1218) [`489129c`](https://github.com/eBay/evo-web/commit/489129c0b50d397c01c7618e1980568dc907e98e) Thanks [@LuLaValva](https://github.com/LuLaValva)! - Floating labels move into fields: wrap an `EvoLabel` and its control in the new `EvoFloatingLabel`, which uses Skin's CSS so the label is in place before any JavaScript runs. `EvoTextarea`, `EvoSelect` and `EvoCombobox` remove `floatingLabel`, and `EvoTextarea` removes `floatingLabelStatic` (use `<EvoFloatingLabel static>`) and `opaqueLabel` (a label over a textarea is opaque without it). `EvoInput` keeps its own `floatingLabel` for now, and also works inside `EvoFloatingLabel`.
+
 ## 0.5.3
 
 ### Patch Changes
