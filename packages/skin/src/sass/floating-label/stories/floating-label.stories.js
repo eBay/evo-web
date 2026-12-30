@@ -186,6 +186,25 @@ export const TextArea = () => `
 </span>
 `;
 
+export const block = () => `
+<div class="field">
+    <div class="floating-label">
+        <label class="floating-label__label" for="floating-label-block">A long label that stays within its control</label>
+        <span class="textbox">
+            <input placeholder=" " class="textbox__control" id="floating-label-block" type="text" />
+        </span>
+    </div>
+</div>
+<div class="field">
+    <div class="floating-label">
+        <label class="floating-label__label" for="floating-label-block-fluid">Fluid control</label>
+        <div class="textbox textbox--fluid">
+            <input placeholder=" " class="textbox__control" id="floating-label-block-fluid" type="text" />
+        </div>
+    </div>
+</div>
+`;
+
 export const textSpacing = () => `
 <span class="floating-label demo-a11y-text-spacing">
     <label class="floating-label__label" for="firstNameTextSpacing">First Name</label>

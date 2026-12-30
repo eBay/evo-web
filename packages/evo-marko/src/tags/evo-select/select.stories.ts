@@ -38,12 +38,6 @@ export default {
         },
       },
     },
-    floatingLabel: {
-      type: "string",
-      control: "text",
-      description:
-        "Adds a floating label. For it to float down, the first option must have a nullable value.",
-    },
     size: {
       type: "string",
       options: ["regular (default)", "large"],

@@ -8,6 +8,8 @@ import WithDescriptionTemplate from "./examples/with-description.marko";
 import WithDescriptionCode from "./examples/with-description.marko?raw";
 import WithErrorTemplate from "./examples/with-error.marko";
 import WithErrorCode from "./examples/with-error.marko?raw";
+import FloatingLabelTemplate from "./examples/floating-label.marko";
+import FloatingLabelCode from "./examples/floating-label.marko?raw";
 
 export default {
   title: "form input/evo-field",
@@ -45,7 +47,7 @@ export default {
       name: "@label",
       control: false,
       description:
-        'The control\'s `<label>`. `position` puts it above the control (`"top"`, the default), before it (`"start"`) or after it (`"end"`).',
+        'The control\'s `<label>`. `position` puts it above the control (`"top"`, the default), before it (`"start"`), after it (`"end"`), or inside a textbox, raised once it has focus or a value (`"floating"`).',
     },
     description: {
       name: "@description",
@@ -64,4 +66,8 @@ export const WithDescription = buildExtensionTemplate(
 export const WithError = buildExtensionTemplate(
   WithErrorTemplate,
   WithErrorCode,
+);
+export const FloatingLabel = buildExtensionTemplate(
+  FloatingLabelTemplate,
+  FloatingLabelCode,
 );

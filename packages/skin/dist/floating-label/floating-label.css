@@ -9,6 +9,11 @@ span.floating-label {
 div.floating-label {
     display: block;
 }
+div.floating-label:not(
+        :has(.textbox--fluid, .select--fluid, .combobox--fluid)
+    ) {
+    display: inline-block;
+}
 
 label.floating-label__label {
     color: var(--floating-label-focus-color, var(--color-foreground-primary));

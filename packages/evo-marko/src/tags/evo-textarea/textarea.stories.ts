@@ -36,22 +36,6 @@ export default {
       control: "boolean",
       description: "Textarea fills 100% of its container width.",
     },
-    opaqueLabel: {
-      type: "boolean",
-      control: "boolean",
-      description:
-        "Only works with floating label. If set, then background is obscured of the floating label. Used to prevent label overlap",
-    },
-    floatingLabel: {
-      type: "string",
-      control: "text",
-      description: "If set then shows this text as the floating label.",
-    },
-    floatingLabelStatic: {
-      type: "boolean",
-      control: "boolean",
-      description: 'Floating label will _always_ stay in the "up" position',
-    },
     invalid: {
       type: "boolean",
       control: "boolean",

@@ -14,6 +14,13 @@ div.floating-label {
     display: block;
 }
 
+/* A block floating label fits its control, unless the control is fluid */
+div.floating-label:not(
+        :has(.textbox--fluid, .select--fluid, .combobox--fluid)
+    ) {
+    display: inline-block;
+}
+
 label.floating-label__label {
     @include token-mixins.color-token(
         floating-label-focus-color,

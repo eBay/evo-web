@@ -30,23 +30,3 @@ export const basic3Options1Selected = {
     selected: i === 1,
   })),
 };
-
-export const floatingLabel_Always = Object.assign({}, basic3Options, {
-  floatingLabel: "Email address",
-});
-
-export const floatingLabel = Object.assign({}, basic3OptionsWithBlank, {
-  floatingLabel: "Email address",
-});
-
-export const floatingLabelNoValue = Object.assign({}, floatingLabel, {
-  value: undefined,
-});
-
-export const floatingLabelWithId = Object.assign({}, floatingLabel, {
-  id: "select-id",
-});
-
-export const floatingLabelDisabled = Object.assign({}, floatingLabel, {
-  disabled: true,
-});

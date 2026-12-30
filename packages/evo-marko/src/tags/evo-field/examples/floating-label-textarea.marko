@@ -1,0 +1,7 @@
+import type { Input as FieldInput } from "../index.marko";
+export interface Input extends FieldInput {}
+
+<evo-field|{ control }| layout="block" ...input>
+  <@label position="floating">Item description</@label>
+  <evo-textarea ...control/>
+</evo-field>
