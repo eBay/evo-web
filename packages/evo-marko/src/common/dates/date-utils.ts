@@ -80,8 +80,12 @@ export function toISO(date: Date) {
   return date.toISOString().slice(0, 10) as DayISO;
 }
 
+/** Today in the local time zone, the date on the user's clock */
 export function getTodayISO() {
-  return toISO(new Date());
+  const now = new Date();
+  return toISO(
+    new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())),
+  );
 }
 
 export function getMonthDate(date: DayISO | MonthISO, offset: number) {

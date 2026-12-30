@@ -94,7 +94,6 @@ export interface RangeInput extends BaseInput {
 export type Input = StaticInput | DayInput | RangeInput;
 
 <let/systemDay=getTodayISO()>
-<script>systemDay = getTodayISO();</script>
 
 <const/locale=localeDefault(input.locale)>
 
@@ -114,6 +113,15 @@ export type Input = StaticInput | DayInput | RangeInput;
   valueChange=input.visibleMonthChange
 >
 <let/focus=getInitialFocus(viewStart, today, numMonths)>
+<lifecycle onMount() {
+  // The server rendered its own today, which <let> keeps; move to the user's
+  const userDay = getTodayISO();
+  if (userDay === systemDay || input.today) return;
+  systemDay = userDay;
+  const userMonth = userDay.slice(0, 7) as MonthISO;
+  if (!input.visibleMonth && userMonth !== viewStart) viewStart = userMonth;
+  focus = userDay;
+}>
 <script>
   // If viewStart changes externally and focus is no longer in the window, reset it.
   if (
