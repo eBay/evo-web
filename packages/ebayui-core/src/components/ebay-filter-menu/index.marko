@@ -21,8 +21,9 @@ $ const {
 } = input;
 $ var isRadio = type === "radio";
 $ var prefixName = isRadio ? "radio" : "checkbox";
-$ var baseClass = classPrefix || "filter-menu";
 $ var isForm = variant === "form";
+$ var defaultControlName = component.elId(`${prefixName}-filter`);
+$ var baseClass = classPrefix || (isForm ? "filter-menu-form" : "filter-menu");
 <span
     ...processHtmlAttributes(htmlInput)
     class=[classPrefix ? `${baseClass}__menu` : baseClass, inputClass]
@@ -66,6 +67,7 @@ $ var isForm = variant === "form";
                 $ const {
                     class: itemClass,
                     disabled,
+                    name: itemName,
                     renderBody,
                     value,
                     ...htmlItem
@@ -74,9 +76,12 @@ $ var isForm = variant === "form";
                 <${isForm ? "label" : "div"}
                     ...processHtmlAttributes(htmlItem)
                     class=[`${baseClass}__item`, itemClass]
-                    role=isRadio ? "menuitemradio" : "menuitemcheckbox"
-                    aria-checked=String(isChecked)
-                    aria-disabled=disabled && "true"
+                    role=(
+                        !isForm &&
+                        (isRadio ? "menuitemradio" : "menuitemcheckbox")
+                    )
+                    aria-checked=!isForm && String(isChecked)
+                    aria-disabled=!isForm && disabled && "true"
                     for=isForm && component.elId(`${prefixName}-${i}`)
                     onClick("handleItemClick", i)
                     onKeydown("handleItemKeydown", i)
@@ -85,14 +90,21 @@ $ var isForm = variant === "form";
                         <if(isRadio)>
                             <ebay-radio
                                 id:scoped=`${prefixName}-${i}`
+                                name=itemName || defaultControlName
+                                value=value
                                 checked=isChecked
-                                on-change("handleRadioClick", i)
+                                disabled=disabled
+                                on-change("handleControlChange", i)
                             />
                         </if>
                         <else>
                             <ebay-checkbox
                                 id:scoped=`${prefixName}-${i}`
+                                name=itemName || defaultControlName
+                                value=value
                                 checked=isChecked
+                                disabled=disabled
+                                on-change("handleControlChange", i)
                             />
                         </else>
                     </if>

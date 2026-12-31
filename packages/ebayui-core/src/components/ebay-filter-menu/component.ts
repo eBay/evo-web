@@ -7,6 +7,7 @@ import setupMenu, {
     type MenuState,
 } from "../../common/menu-utils";
 import type { RadioEvent } from "../ebay-radio/component-browser";
+import type { CheckboxEvent } from "../ebay-checkbox/component-browser";
 import type { WithNormalizedProps } from "../../global";
 
 export interface FilterMenuEvent<T extends Event = Event> {
@@ -74,16 +75,16 @@ export default class extends MenuUtils<Input, State> {
         this.emit("search-change", this.state.searchTerm);
     }
 
-    handleRadioClick(index: number, ev: RadioEvent, itemEl: Element) {
+    handleControlChange(
+        index: number,
+        ev: RadioEvent | CheckboxEvent,
+        itemEl: Element,
+    ) {
         this._toggleItemChecked(index, ev.originalEvent, itemEl);
     }
 
     handleItemClick(index: number, ev: MouseEvent, itemEl: Element) {
-        const targetEv = (ev as any).originalEvent || ev;
-        if (
-            this.input.variant !== "form" ||
-            targetEv.target.tagName !== "INPUT"
-        ) {
+        if (this.input.variant !== "form") {
             this._toggleItemChecked(index, ev, itemEl);
         }
     }

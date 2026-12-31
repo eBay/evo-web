@@ -25,6 +25,7 @@
         "@html-attributes": "expression",
         "@checked": "boolean",
         "@value": "string",
+        "@name": "string",
         "@role": "never",
         "@aria-checked": "never",
         "@for": "never"

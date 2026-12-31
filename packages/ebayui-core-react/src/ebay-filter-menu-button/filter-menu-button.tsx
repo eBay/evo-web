@@ -92,7 +92,7 @@ const EbayFilterMenuButton: React.FC<EbayFilterMenuButtonProps> = ({
                 )}
                 ref={refs.setHost}
                 aria-expanded="false"
-                aria-haspopup="true"
+                aria-haspopup={filterMenuProps.variant === "form" ? undefined : "true"}
                 aria-label={ariaLabel}
             >
                 <span className="filter-menu-button__button-cell">

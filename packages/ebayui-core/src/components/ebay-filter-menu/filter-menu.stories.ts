@@ -87,6 +87,14 @@ export default {
             description:
                 "the item's value (returned in emitted events when checked)",
         },
+        name: {
+            table: {
+                category: "@item attributes",
+            },
+            control: { type: "text" },
+            description:
+                'name of the native radio/checkbox control when variant="form" (a generated name shared by all items is used when omitted)',
+        },
         disabled: {
             table: {
                 category: "@item attributes",

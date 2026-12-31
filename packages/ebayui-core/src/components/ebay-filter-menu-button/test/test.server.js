@@ -7,7 +7,6 @@ import { testPassThroughAttributes } from "../../../common/test-utils/server";
 const { Default, WithFooter } = composeStories(stories);
 
 const htmlSnap = snapshotHTML(__dirname);
-const items = [...Default.args.item];
 
 describe("filter-menu", () => {
     it("renders basic version", async () => {
@@ -30,13 +29,19 @@ describe("filter-menu", () => {
     });
 
     it(`renders checked item`, async () => {
-        items[1] = Object.assign({ checked: true }, items[1]);
-        await htmlSnap(Default);
+        await htmlSnap(Default, {
+            item: Default.args.item.map((item, i) =>
+                i === 1 ? { ...item, checked: true } : item,
+            ),
+        });
     });
 
     it(`renders disabled item`, async () => {
-        items[1] = Object.assign({ disabled: true }, items[1]);
-        await htmlSnap(Default);
+        await htmlSnap(Default, {
+            item: Default.args.item.map((item, i) =>
+                i === 1 ? { ...item, disabled: true } : item,
+            ),
+        });
     });
 
     testPassThroughAttributes(Default);

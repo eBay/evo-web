@@ -510,7 +510,7 @@ exports[`filter-menu > renders checked item 1`] = `
       [33maria-expanded[39m=[32m"false"[39m
       [33maria-haspopup[39m=[32m"true"[39m
       [33maria-label[39m=[32m"filter menu button a11y text"[39m
-      [33mclass[39m=[32m"filter-menu-button__button"[39m
+      [33mclass[39m=[32m"filter-menu-button__button filter-menu-button__button--selected"[39m
       [33mtype[39m=[32m"button"[39m
     [36m>[39m
       [36m<span[39m
@@ -541,6 +541,11 @@ exports[`filter-menu > renders checked item 1`] = `
             [33mhref[39m=[32m"#icon-chevron-down-12"[39m
           [36m/>[39m
         [36m</svg>[39m
+      [36m</span>[39m
+      [36m<span[39m
+        [33mclass[39m=[32m"clipped"[39m
+      [36m>[39m
+        [0mFilter Applied[0m
       [36m</span>[39m
     [36m</button>[39m
     [36m<span[39m
@@ -585,7 +590,8 @@ exports[`filter-menu > renders checked item 1`] = `
           [36m</span>[39m
         [36m</div>[39m
         [36m<div[39m
-          [33maria-checked[39m=[32m"false"[39m
+          [33maria-checked[39m=[32m"true"[39m
+          [33mchecked[39m=[32m""[39m
           [33mclass[39m=[32m"filter-menu-button__item"[39m
           [33mrole[39m=[32m"menuitemcheckbox"[39m
         [36m>[39m
@@ -596,8 +602,18 @@ exports[`filter-menu > renders checked item 1`] = `
               [33maria-hidden[39m=[32m"true"[39m
               [33mclass[39m=[32m"icon icon--18"[39m
             [36m>[39m
+              [36m<defs>[39m
+                [36m<symbol[39m
+                  [33mid[39m=[32m"icon-checkbox-checked-18"[39m
+                  [33mviewBox[39m=[32m"0 0 18 18"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M0 6.4c0-2.24 0-3.36.436-4.216A4 4 0 0 1 2.184.436C3.04 0 4.16 0 6.4 0h5.2c2.24 0 3.36 0 4.216.436a4 4 0 0 1 1.748 1.748C18 3.04 18 4.16 18 6.4v5.2c0 2.24 0 3.36-.436 4.216a4 4 0 0 1-1.748 1.748C14.96 18 13.84 18 11.6 18H6.4c-2.24 0-3.36 0-4.216-.436a4 4 0 0 1-1.748-1.748C0 14.96 0 13.84 0 11.6V6.4Zm14.71-2.11a1 1 0 0 0-1.41 0L7 10.59l-2.29-2.3a1.004 1.004 0 0 0-1.42 1.42l3 3a1 1 0 0 0 1.41 0l7-7a1 1 0 0 0 .01-1.42Z"[39m
+                  [36m/>[39m
+                [36m</symbol>[39m
+              [36m</defs>[39m
               [36m<use[39m
-                [33mhref[39m=[32m"#icon-checkbox-unchecked-18"[39m
+                [33mhref[39m=[32m"#icon-checkbox-checked-18"[39m
               [36m/>[39m
             [36m</svg>[39m
           [36m</span>[39m
@@ -721,6 +737,7 @@ exports[`filter-menu > renders disabled item 1`] = `
         [36m</div>[39m
         [36m<div[39m
           [33maria-checked[39m=[32m"false"[39m
+          [33maria-disabled[39m=[32m"true"[39m
           [33mclass[39m=[32m"filter-menu-button__item"[39m
           [33mrole[39m=[32m"menuitemcheckbox"[39m
         [36m>[39m

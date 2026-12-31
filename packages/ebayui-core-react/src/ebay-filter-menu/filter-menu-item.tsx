@@ -12,6 +12,7 @@ import { EbayIconCheckboxUnchecked18 } from "../ebay-icon/icons/ebay-icon-checkb
 export type EbayFilterMenuItemProps = Omit<ComponentProps<"label"> & ComponentProps<"div">, "children" | "onClick"> & {
     checked?: boolean;
     value?: string;
+    name?: string;
     disabled?: boolean;
     children: ReactNode;
     onClick?: FilterMenuItemClick;
@@ -26,11 +27,14 @@ export type EbayFilterMenuItemProps = Omit<ComponentProps<"label"> & ComponentPr
     __type?: Type;
     /** @deprecated */
     __variant?: Variant;
+    /** @deprecated */
+    __name?: string;
 };
 
 const EbayFilterMenuItem: FC<EbayFilterMenuItemProps> = ({
     checked,
     value,
+    name,
     disabled,
     children,
     className,
@@ -38,13 +42,14 @@ const EbayFilterMenuItem: FC<EbayFilterMenuItemProps> = ({
     __type: type,
     __variant: variant,
     __classPrefix,
+    __name,
     ...rest
 }) => {
     const isForm = variant === "form";
     const isRadio = type === "radio";
     const prefixId = isRadio ? "radio" : "checkbox";
     const uniqueId = useRandomId();
-    const inputId = `'${prefixId}-${uniqueId}`;
+    const inputId = `${prefixId}-${uniqueId}`;
     const Container = isForm ? "label" : "div";
     const FieldComponent = isRadio ? EbayRadio : EbayCheckbox;
     const fieldClassName = isRadio ? `${__classPrefix}__radio` : `${__classPrefix}__checkbox`;
@@ -63,13 +68,19 @@ const EbayFilterMenuItem: FC<EbayFilterMenuItemProps> = ({
             {...rest}
             className={classNames(className, `${__classPrefix}__item`)}
             htmlFor={isForm ? inputId : undefined}
-            role={isRadio ? "menuitemradio" : "menuitemcheckbox"}
+            role={isForm ? undefined : isRadio ? "menuitemradio" : "menuitemcheckbox"}
             onClick={handleItemClick}
-            aria-checked={checked}
-            aria-disabled={disabled}
+            aria-checked={isForm ? undefined : checked}
+            aria-disabled={isForm ? undefined : disabled}
         >
             {isForm ? (
-                <FieldComponent id={inputId} checked={checked} />
+                <FieldComponent
+                    id={inputId}
+                    name={name || __name}
+                    value={value}
+                    checked={checked}
+                    disabled={disabled}
+                />
             ) : (
                 <span className={fieldClassName}>{checked ? <FieldIconChecked /> : <FieldIconUnchecked />}</span>
             )}
