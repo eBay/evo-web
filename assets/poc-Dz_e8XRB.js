@@ -1,0 +1,2 @@
+import{S as e,v as t}from"./_DxHs8lr8.js";import"./_CJi4A0VW.js";import"./_BrxzB-tS.js";t(`Z0`,e=>document.addEventListener(`submit`,e=>{e.target instanceof Element&&e.target.closest(`.poc-chat-dialog`)&&e.preventDefault()})),e();
+//# sourceMappingURL=poc-Dz_e8XRB.js.map

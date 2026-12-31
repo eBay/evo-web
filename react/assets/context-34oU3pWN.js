@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-sJBDdmOt.js";import{t}from"./react-Bqic0Zac.js";function n(e){return e??((0,r.use)(a)?` `:void 0)}var r,i,a;function o(){return(o=e((()=>{r=t(),i=(0,r.createContext)(`inline`),a=(0,r.createContext)(null)})))()}export{n as i,a as n,o as r,i as t};

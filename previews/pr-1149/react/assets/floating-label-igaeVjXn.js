@@ -1,0 +1,17 @@
+import{a as e,n as t}from"./rolldown-runtime-sJBDdmOt.js";import{t as n}from"./react-Bqic0Zac.js";import{t as r}from"./jsx-runtime-MKhVqBIO.js";import{t as i}from"./classnames-DQoS6hca.js";import{n as a,r as o,t as s}from"./context-34oU3pWN.js";import{t as c}from"./floating-label-COJximNu.js";function l({className:e,children:t,stacked:n=!1,required:r=!1,position:i=`start`,...o}){let s=(0,u.use)(a);return(0,f.jsxs)(`label`,{...o,className:(0,d.default)(s?[`floating-label__label`,s.static&&`floating-label__label--static`]:[`field__label`,n&&`field__label--stacked`,i===`end`&&`field__label--end`],e),children:[t,r&&(0,f.jsxs)(f.Fragment,{children:[` `,(0,f.jsx)(`sup`,{"aria-hidden":`true`,children:`*`})]})]})}var u,d,f;function p(){return(p=t((()=>{u=n(),d=e(i(),1),o(),f=r();try{l.displayName=`EvoLabel`,l.__docgenInfo={description:"Names a field control. Set `htmlFor` to the control's `id`; `required` adds\nonly the visual mark, so the control also needs native `required`.",displayName:`EvoLabel`,filePath:`/home/runner/work/evo-web/evo-web/packages/evo-react/src/field/label.tsx`,methods:[],props:{stacked:{defaultValue:{value:`false`},declarations:[{fileName:`evo-react/src/field/types.ts`,name:`TypeLiteral`}],description:"Places the label above its associated control. Defaults to `false`.",name:`stacked`,required:!1,tags:{},type:{name:`boolean`}},required:{defaultValue:{value:`false`},declarations:[{fileName:`evo-react/src/field/types.ts`,name:`TypeLiteral`}],description:"Adds a visible asterisk; also set `required` on the control itself.",name:`required`,required:!1,tags:{},type:{name:`boolean`}},position:{defaultValue:{value:`start`},declarations:[{fileName:`evo-react/src/field/types.ts`,name:`TypeLiteral`}],description:'Places the label before or after the control. Defaults to `"start"`.',name:`position`,required:!1,tags:{},type:{name:`enum`,raw:`LabelPosition`,value:[{value:`"start"`},{value:`"end"`}]}}},tags:{summary:`Associated field label.`}}}catch{}})))()}function m({static:e=!1,className:t,children:n,...r}){let i=(0,g.default)(`floating-label`,t),o=(0,_.jsx)(a,{value:{static:e},children:n});return(0,h.use)(s)===`block`?(0,_.jsx)(`div`,{...r,className:i,children:o}):(0,_.jsx)(`span`,{...r,className:i,children:o})}var h,g,_;function v(){return(v=t((()=>{h=n(),g=e(i(),1),o(),c(),_=r();try{m.displayName=`EvoFloatingLabel`,m.__docgenInfo={description:`Puts an \`EvoLabel\` inside its control, raised once the control has focus or
+a value. Wrap the label and one control; Skin takes the label's state from
+the control, so set \`disabled\` and \`invalid\` on the control.
+
+## Usage
+
+\`\`\`tsx
+import { EvoField, EvoFloatingLabel, EvoLabel } from "@evo-web/react/field";
+import { EvoInput } from "@evo-web/react/input";
+
+<EvoField layout="block">
+  <EvoFloatingLabel>
+    <EvoLabel htmlFor="email">Email address</EvoLabel>
+    <EvoInput id="email" type="email" />
+  </EvoFloatingLabel>
+</EvoField>
+\`\`\``,displayName:`EvoFloatingLabel`,filePath:`/home/runner/work/evo-web/evo-web/packages/evo-react/src/field/floating-label.tsx`,methods:[],props:{static:{defaultValue:{value:`false`},declarations:[{fileName:`evo-react/src/field/types.ts`,name:`TypeLiteral`}],description:"Keeps the label raised even while its control is empty. Defaults to `false`.",name:`static`,required:!1,tags:{},type:{name:`boolean`}}},tags:{summary:`Floating label around a field's label and control.`}}}catch{}})))()}export{p as i,v as n,l as r,m as t};

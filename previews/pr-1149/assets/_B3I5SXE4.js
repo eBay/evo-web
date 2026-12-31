@@ -1,0 +1,2 @@
+import{s as e}from"./_DxHs8lr8.js";import{a as t,i as n,o as r,r as i,t as a}from"./_V1S_4RuL.js";import{n as o,t as s}from"./_DtosW-QI.js";var c=t,l=(e=>`/${e}&`)(r),u=e(`ne0`,`Miscellaneous`);function d(e){i(e.a,o({content:u(e)})),n(e.a,`misc`),a(e.a)}var f=s(`ne`,c,l,d);export{d as $setup,c as $template,l as $walks,f as default};
+//# sourceMappingURL=_B3I5SXE4.js.map
