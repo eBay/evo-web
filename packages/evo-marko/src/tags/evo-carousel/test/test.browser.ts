@@ -1,0 +1,540 @@
+import { afterEach, beforeEach, describe, it, expect, vi } from "vitest";
+import { render, cleanup, fireEvent } from "@marko/testing-library";
+import { composeStories } from "@storybook/marko";
+import { userEvent } from "vitest/browser";
+import * as stories from "../carousel.stories";
+import LinkedItems from "./linked-items.marko";
+const { Continuous, Discrete, Controlled } = composeStories(stories);
+
+afterEach(cleanup);
+
+let component: Awaited<ReturnType<typeof render>>;
+
+const root = () =>
+  component.container.querySelector(".carousel") as HTMLElement;
+const list = () =>
+  component.container.querySelector(".carousel__list") as HTMLElement;
+const items = () =>
+  Array.from(list().querySelectorAll(":scope > li")) as HTMLElement[];
+const control = (direction: "prev" | "next") =>
+  component.container.querySelector(
+    `.carousel__control--${direction}`,
+  ) as HTMLElement;
+const disabled = (direction: "prev" | "next") =>
+  control(direction).getAttribute("aria-disabled") === "true";
+const button = (label: string) =>
+  Array.from(component.container.querySelectorAll("button")).find((el) =>
+    el.textContent?.includes(label),
+  ) as HTMLElement;
+
+const offset = (item: HTMLElement) => {
+  const bounds = list().getBoundingClientRect();
+  const rect = item.getBoundingClientRect();
+  return getComputedStyle(list()).direction === "rtl"
+    ? bounds.right - rect.right
+    : rect.left - bounds.left;
+};
+const leading = () => items().findIndex((item) => Math.abs(offset(item)) < 1);
+const firstCut = () =>
+  items().findIndex(
+    (item) =>
+      offset(item) + item.getBoundingClientRect().width >
+      list().clientWidth + 1,
+  );
+const reachable = () => items().flatMap((item, i) => (item.inert ? [] : [i]));
+const inView = () => {
+  const box = list().getBoundingClientRect();
+  return items().flatMap((item, i) => {
+    const rect = item.getBoundingClientRect();
+    return rect.right > box.left + 1 && rect.left < box.right - 1 ? [i] : [];
+  });
+};
+const reordered = () => items().some((item) => item.style.order);
+
+const settles = () =>
+  vi.waitFor(
+    () => {
+      const before = list().scrollLeft;
+      return new Promise((resolve, reject) =>
+        setTimeout(
+          () => (list().scrollLeft === before ? resolve(true) : reject()),
+          150,
+        ),
+      );
+    },
+    { timeout: 3000 },
+  );
+
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+// userEvent.unhover hovers the middle of <body>, which can be over a carousel.
+const pointerAway = () =>
+  userEvent.hover(document.body, { position: { x: 0, y: 0 } });
+
+describe("evo-carousel", () => {
+  describe("given a continuous carousel", () => {
+    beforeEach(async () => {
+      component = await render(Continuous);
+      await settles();
+    });
+
+    it("should be a labelled group whose controls name the list they move", () => {
+      expect(root().getAttribute("role")).toBe("group");
+      expect(root().getAttribute("aria-roledescription")).toBe("carousel");
+      expect(root().getAttribute("aria-label")).toBe("Top products");
+      expect(control("prev").getAttribute("aria-label")).toBe("Previous slide");
+      expect(control("next").getAttribute("aria-label")).toBe("Next slide");
+      expect(control("next").getAttribute("aria-controls")).toBe(list().id);
+    });
+
+    it("should let taps through its paddles until they show", () => {
+      const next = control("next");
+      const { left, top, width, height } = next.getBoundingClientRect();
+      const tapped = () =>
+        document.elementFromPoint(left + width / 2, top + height / 2);
+      expect(getComputedStyle(next).opacity).toBe("0");
+      expect(tapped()).not.toBe(next);
+
+      next.focus();
+      expect(tapped()).toBe(next);
+    });
+
+    it("should let text in its items wrap", () => {
+      expect(getComputedStyle(items()[0]).whiteSpace).toBe("normal");
+    });
+
+    it("should keep everything not wholly in view out of reach", () => {
+      const cut = firstCut();
+      expect(cut).toBeGreaterThan(0);
+      expect(reachable()).toEqual(Array.from({ length: cut }, (_, i) => i));
+    });
+
+    it("should page forwards to the first item cut off, and back again", async () => {
+      expect(disabled("prev")).toBe(true);
+      expect(disabled("next")).toBe(false);
+      const cut = firstCut();
+
+      control("next").click();
+      await settles();
+      expect(leading()).toBe(cut);
+      expect(reachable()[0]).toBe(cut);
+      expect(disabled("prev")).toBe(false);
+
+      control("prev").click();
+      await settles();
+      expect(list().scrollLeft).toBe(0);
+      expect(disabled("prev")).toBe(true);
+    });
+
+    it("should add up presses that arrive mid-scroll", async () => {
+      control("next").click();
+      await settles();
+      control("next").click();
+      await settles();
+      const twice = list().scrollLeft;
+
+      control("prev").click();
+      control("prev").click();
+      await settles();
+      expect(list().scrollLeft).toBe(0);
+
+      control("next").click();
+      await wait(50);
+      control("next").click();
+      await settles();
+      expect(list().scrollLeft).toBeCloseTo(twice, 0);
+    });
+
+    it("should keep its speed when pressed again mid-scroll", async () => {
+      component = await render(Continuous, { style: "width: 700px" });
+      await settles();
+
+      const samples: [number, number][] = [];
+      let sampling = true;
+      requestAnimationFrame(function sample(time) {
+        samples.push([time, list().scrollLeft]);
+        if (sampling) requestAnimationFrame(sample);
+      });
+
+      control("next").click();
+      await wait(150);
+      const pressed = performance.now();
+      control("next").click();
+      await settles();
+      sampling = false;
+
+      const at = (time: number) =>
+        samples.find(([sampled]) => sampled >= pressed + time)!;
+      const speed = (from: number, to: number) => {
+        const [start, left] = at(from);
+        const [end, right] = at(to);
+        return (right - left) / (end - start);
+      };
+      expect(speed(20, 80)).toBeGreaterThan(speed(-60, 0) * 0.6);
+    });
+
+    it("should finish its move when an item is pressed on the way", async () => {
+      const cut = firstCut();
+
+      control("next").click();
+      await wait(60);
+      await fireEvent.pointerDown(list());
+      await settles();
+      expect(leading()).toBe(cut);
+    });
+
+    it("should give way when something else scrolls it mid-move", async () => {
+      const cut = firstCut();
+
+      control("next").click();
+      await wait(60);
+      list().scrollBy({ left: 600, behavior: "instant" });
+      await settles();
+      expect(list().scrollLeft).toBeGreaterThan(items()[cut].offsetLeft + 100);
+      expect(list().style.scrollSnapType).toBe("");
+    });
+
+    it("should page item by item when items are wider than the view", async () => {
+      component = await render(Continuous, { style: "width: 150px" });
+      await settles();
+
+      control("next").click();
+      await settles();
+      expect(leading()).toBe(1);
+
+      control("prev").click();
+      await settles();
+      expect(leading()).toBe(0);
+    });
+
+    it("should page from wherever scrolling by hand leaves it", async () => {
+      list().scrollTo({ left: items()[2].offsetLeft, behavior: "instant" });
+      await settles();
+      list().scrollTo({ left: items()[5].offsetLeft, behavior: "instant" });
+      await settles();
+
+      control("next").click();
+      await settles();
+      expect(leading()).toBe(6);
+    });
+
+    it("should page without scrolling the page", async () => {
+      document.body.style.paddingTop = `${window.innerHeight - 50}px`;
+      window.scrollTo(0, 0);
+      try {
+        component = await render(Continuous);
+        await settles();
+        const cut = firstCut();
+
+        control("next").click();
+        await settles();
+        expect(leading()).toBe(cut);
+        expect(window.scrollY).toBe(0);
+      } finally {
+        document.body.style.paddingTop = "";
+      }
+    });
+
+    it("should bring every item wholly into view on the way back", async () => {
+      component = await render(Continuous, { style: "width: 840px" });
+      await settles();
+
+      for (let i = 0; i < 10 && !disabled("next"); i++) {
+        control("next").click();
+        await settles();
+      }
+
+      const seen = new Set(reachable());
+      for (let i = 0; i < 10 && !disabled("prev"); i++) {
+        control("prev").click();
+        await settles();
+        reachable().forEach((item) => seen.add(item));
+      }
+
+      expect([...seen].sort((a, b) => a - b)).toEqual(items().map((_, i) => i));
+    });
+
+    it("should fade its trailing edge until the end, and disable next there", async () => {
+      const viewport = () =>
+        component.container.querySelector(".carousel__viewport")!;
+      expect(viewport().classList).toContain("carousel__viewport--mask");
+
+      for (let i = 0; i < 10 && !disabled("next"); i++) {
+        control("next").click();
+        await settles();
+      }
+
+      expect(disabled("next")).toBe(true);
+      expect(reachable()).toContain(items().length - 1);
+      expect(viewport().classList).not.toContain("carousel__viewport--mask");
+    });
+
+    it("should follow scrolling by hand once it comes to rest", async () => {
+      const indexChange = vi.fn();
+      component = await render(Continuous, { indexChange });
+      await settles();
+
+      list().scrollTo({ left: items()[4].offsetLeft, behavior: "instant" });
+      await vi.waitFor(() => expect(indexChange).toHaveBeenLastCalledWith(4));
+      expect(disabled("prev")).toBe(false);
+      expect(reachable()).toContain(4);
+      expect(reachable()).not.toContain(0);
+    });
+  });
+
+  describe("given items with links in them", () => {
+    const tabindexes = (i: number) =>
+      Array.from(items()[i].querySelectorAll("a"), (link) =>
+        link.getAttribute("tabindex"),
+      );
+
+    beforeEach(async () => {
+      component = await render(LinkedItems, { style: "width: 400px" });
+      await settles();
+    });
+
+    it("should make items out of view inert, and leave tabindexes alone", async () => {
+      const cut = firstCut();
+      expect(items()[0].inert).toBe(false);
+      expect(items()[cut].inert).toBe(true);
+
+      control("next").click();
+      await settles();
+      expect(items()[0].inert).toBe(true);
+      expect(items()[cut].inert).toBe(false);
+      expect(tabindexes(cut)).toEqual([null, "-1"]);
+    });
+  });
+
+  describe("given everything fits", () => {
+    it("should hide both controls", async () => {
+      component = await render(Continuous, { style: "width: 3000px" });
+      await settles();
+
+      expect(
+        component.container.querySelector(
+          ".carousel__container--controls-disabled",
+        ),
+      ).not.toBeNull();
+      expect(reachable()).toHaveLength(items().length);
+    });
+  });
+
+  describe("given a discrete carousel", () => {
+    beforeEach(async () => {
+      component = await render(Discrete, { style: "width: 800px" });
+      await settles();
+    });
+
+    it("should fit three items and a tenth of the next in view", () => {
+      const gap = parseFloat(getComputedStyle(list()).columnGap);
+      const width = items()[0].getBoundingClientRect().width;
+      expect(width * 3.1 + gap * 2.1).toBeCloseTo(list().clientWidth, 0);
+      expect(reachable()).toEqual([0, 1, 2]);
+      expect(
+        component.container.querySelector(".carousel__viewport--mask"),
+      ).toBeNull();
+    });
+
+    it("should rest on any item and page by a view from there", async () => {
+      list().scrollTo({
+        left: items()[1].offsetLeft + 20,
+        behavior: "instant",
+      });
+      await settles();
+      expect(leading()).toBe(1);
+      expect(reachable()).toEqual([1, 2, 3]);
+
+      control("next").click();
+      await settles();
+      expect(leading()).toBe(4);
+
+      control("prev").click();
+      await settles();
+      expect(leading()).toBe(1);
+    });
+
+    it("should go back as far as it came with a wide peek", async () => {
+      component = await render(Discrete, {
+        style: "width: 800px",
+        itemsPerSlide: 2.7,
+      });
+      await settles();
+
+      control("next").click();
+      await settles();
+      control("next").click();
+      await settles();
+      expect(leading()).toBe(4);
+
+      control("prev").click();
+      await settles();
+      expect(leading()).toBe(2);
+
+      control("prev").click();
+      await settles();
+      expect(leading()).toBe(0);
+    });
+
+    it("should open on any item it is given", async () => {
+      component = await render(Discrete, { style: "width: 800px", index: 4 });
+      expect(leading()).toBe(4);
+    });
+
+    it("should move a slide per press, reporting each once", async () => {
+      const indexChange = vi.fn();
+      component = await render(Discrete, {
+        style: "width: 800px",
+        indexChange,
+      });
+      await settles();
+
+      control("next").click();
+      await settles();
+      expect(leading()).toBe(3);
+      control("prev").click();
+      await settles();
+      expect(leading()).toBe(0);
+
+      expect(indexChange.mock.calls.map(([i]) => i)).toEqual([3, 0]);
+    });
+
+    it("should report a slide again after the parent turned it down", async () => {
+      const indexChange = vi.fn();
+      component = await render(Discrete, {
+        style: "width: 800px",
+        index: 0,
+        indexChange,
+      });
+      await settles();
+
+      for (const item of [3, 0, 3]) {
+        list().scrollTo({
+          left: items()[item].offsetLeft,
+          behavior: "instant",
+        });
+        await settles();
+      }
+      await vi.waitFor(() =>
+        expect(indexChange.mock.calls.map(([i]) => i)).toEqual([3, 3]),
+      );
+    });
+
+    it("should fill the view exactly without a peek", async () => {
+      component = await render(Discrete, {
+        style: "width: 800px",
+        noPeek: true,
+      });
+      await settles();
+
+      const gap = parseFloat(getComputedStyle(list()).columnGap);
+      const width = items()[0].getBoundingClientRect().width;
+      expect(width * 3 + gap * 2).toBeCloseTo(list().clientWidth, 0);
+    });
+  });
+
+  describe("given a controlled index", () => {
+    beforeEach(async () => {
+      component = await render(Controlled);
+      await settles();
+    });
+
+    it("should scroll to an index set from outside", async () => {
+      button("Jump to card 9").click();
+      await settles();
+
+      expect(leading()).toBe(8);
+      expect(component.getByText("Showing card 9")).toBeTruthy();
+    });
+
+    it("should re-aim when the index changes mid-move", async () => {
+      button("Jump to card 9").click();
+      await wait(100);
+      button("Back to the start").click();
+      await settles();
+
+      expect(list().scrollLeft).toBe(0);
+      expect(component.getByText("Showing card 1")).toBeTruthy();
+    });
+
+    it("should report back where a paddle takes it", async () => {
+      control("next").click();
+      await settles();
+
+      expect(leading()).toBe(2);
+      expect(component.getByText("Showing card 3")).toBeTruthy();
+    });
+
+    it("should open on a starting index without scrolling the page to it", async () => {
+      document.body.style.paddingTop = "3000px";
+      window.scrollTo(0, 0);
+      try {
+        component = await render(Discrete, { index: 6 });
+        expect(leading()).toBe(6);
+        expect(window.scrollY).toBe(0);
+      } finally {
+        document.body.style.paddingTop = "";
+      }
+    });
+
+    it("should open on a starting index without travelling to it", async () => {
+      const indexChange = vi.fn();
+      component = await render(Discrete, { index: 6, indexChange });
+
+      expect(leading()).toBe(6);
+      await settles();
+      expect(indexChange).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("given a browser without scrollend", () => {
+    let descriptor: PropertyDescriptor | undefined;
+    let owner: object;
+
+    beforeEach(async () => {
+      owner = "onscrollend" in Window.prototype ? Window.prototype : window;
+      descriptor = Object.getOwnPropertyDescriptor(owner, "onscrollend");
+      delete (owner as { onscrollend?: unknown }).onscrollend;
+      component = await render(Continuous, { dir: "rtl" });
+      await settles();
+    });
+
+    afterEach(() => {
+      if (descriptor) Object.defineProperty(owner, "onscrollend", descriptor);
+    });
+
+    it("should still settle, and page both ways", async () => {
+      expect("onscrollend" in window).toBe(false);
+      const cut = firstCut();
+
+      control("next").click();
+      await settles();
+      expect(leading()).toBe(cut);
+      await vi.waitFor(() => expect(disabled("prev")).toBe(false));
+
+      control("prev").click();
+      await settles();
+      expect(list().scrollLeft).toBe(0);
+      await vi.waitFor(() => expect(disabled("prev")).toBe(true));
+    });
+  });
+
+  describe("given a right-to-left carousel", () => {
+    beforeEach(async () => {
+      component = await render(Continuous, { dir: "rtl" });
+      await settles();
+    });
+
+    it("should page towards the left and back", async () => {
+      const cut = firstCut();
+
+      control("next").click();
+      await settles();
+      expect(list().scrollLeft).toBeLessThan(0);
+      expect(leading()).toBe(cut);
+
+      control("prev").click();
+      await settles();
+      expect(list().scrollLeft).toBe(0);
+    });
+  });
+});

@@ -1,0 +1,123 @@
+import { pageTarget, scrollToPosition } from "../../common/carousel";
+import type { Control } from "../tags/evo-carousel-paddle/index.marko";
+
+export interface Input extends Omit<Marko.HTML.Div, "role" | "aria-label"> {
+  /**
+   * The accessible name for the carousel
+   *
+   * Pass `null` explicitly _only_ if alternative accessibility information is present
+   */
+  a11yText: string | null;
+  item?: Marko.AttrTag<Marko.HTML.LI>;
+  previous?: Marko.AttrTag<Control>;
+  next?: Marko.AttrTag<Control>;
+  itemsPerSlide?: number;
+  noPeek?: boolean;
+  gap?: number | string;
+  imageTreatment?: "none" | "matte" | "large";
+  hiddenScrollbar?: boolean;
+  index?: number;
+  indexChange?: (index: number) => void;
+}
+
+<const/{
+  class: inputClass,
+  style: inputStyle,
+  a11yText,
+  item: items,
+  previous,
+  next,
+  itemsPerSlide,
+  noPeek,
+  gap,
+  imageTreatment = "none",
+  hiddenScrollbar,
+  index,
+  indexChange,
+  "aria-roledescription": ariaRoledescription = "carousel",
+  ...htmlInput
+}=input>
+
+<const/itemList=[...(items || [])]>
+<const/inView=(
+  itemsPerSlide
+    ? Math.max(Math.floor(itemsPerSlide), 1) +
+      (itemsPerSlide % 1 || (noPeek ? 0 : 0.1))
+    : 0
+)>
+
+<evo-carousel-scroll/{ atStart, atEnd, hidden }
+  list=$list
+  items=itemList
+  index:=input.index
+/>
+
+<const/page(direction: 1 | -1) {
+  const to = pageTarget($list(), direction);
+  if (to !== undefined) scrollToPosition($list(), to);
+}>
+
+<id/listId>
+
+<div
+  ...htmlInput
+  role="group"
+  aria-roledescription=ariaRoledescription
+  aria-label=a11yText
+  class=[
+    "carousel",
+    hiddenScrollbar && "carousel--hidden-scrollbar",
+    !!inView && "carousel--slides",
+    !!(inView % 1) && "carousel--peek",
+    inputClass,
+  ]
+  style=[
+    inputStyle,
+    gap != null &&
+      `--carousel-gap: ${typeof gap === "number" ? `${gap}px` : gap}`,
+    !!inView && `--carousel-items-in-view: ${inView}`,
+  ]
+>
+  <div class=[
+    "carousel__container",
+    atStart && atEnd && "carousel__container--controls-disabled",
+  ]>
+    <evo-carousel-paddle
+      control=previous
+      direction=-1
+      disabled=atStart
+      listId=listId
+      onPress() {
+        page(-1);
+      }
+    />
+    <div class=[
+      "carousel__viewport",
+      !inView && !atEnd && "carousel__viewport--mask",
+    ]>
+      <ul/$list
+        id=listId
+        class=[
+          "carousel__list",
+          "carousel__list--snap",
+          !!inView && "carousel__list--slides",
+          imageTreatment === "matte" && "carousel__list--image-treatment",
+          imageTreatment === "large" && "carousel__list--image-treatment-large",
+        ]
+      >
+        <for|item, i| of=itemList>
+          <li ...item inert=hidden[i]/>
+        </for>
+      </ul>
+    </div>
+    <evo-carousel-paddle
+      control=next
+      direction=1
+      disabled=atEnd
+      listId=listId
+      onPress() {
+        page(1);
+      }
+    />
+  </div>
+</div>

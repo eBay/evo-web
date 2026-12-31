@@ -1,0 +1,61 @@
+import {
+  maxScroll,
+  measure,
+  onRest,
+  scrolled,
+  scrollToIndex,
+  visibility,
+} from "../../../common/carousel";
+
+export interface Input {
+  list: () => HTMLElement;
+  items: readonly unknown[];
+  index?: number;
+  indexChange?: (index: number) => void;
+}
+
+<let/index:=input.index>
+<let/atStart=true>
+<let/atEnd=false>
+<let/shown=[] as boolean[]>
+<const/hidden=input.items.map((_, i) => shown.length > 0 && !shown[i])>
+
+<script>
+  const list = input.list();
+  const update = () => {
+    shown = visibility(list);
+    atStart = scrolled(list) < 1;
+    atEnd = scrolled(list) > maxScroll(list) - 1;
+  };
+  onRest(list, update, $signal);
+  const observer = new ResizeObserver(update);
+  observer.observe(list);
+  input.items.forEach((_, i) => observer.observe(list.children[i]));
+  $signal.onabort = () => observer.disconnect();
+</script>
+
+<script>
+  const list = input.list();
+  let settled: number | undefined;
+  onRest(
+    list,
+    () => {
+      const visible = visibility(list);
+      const at = measure(list).find((item) => visible[item.index])?.index;
+      if (at !== undefined && at !== settled && at !== index) index = at;
+      settled = at;
+    },
+    $signal,
+  );
+</script>
+
+<lifecycle
+  onMount() {
+    if (index) scrollToIndex(input.list(), index, "instant");
+  }
+  onUpdate() {
+    if (index !== undefined) scrollToIndex(input.list(), index);
+  }
+>
+
+<return={ atStart, atEnd, hidden }>
