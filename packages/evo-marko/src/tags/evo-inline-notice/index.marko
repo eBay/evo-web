@@ -1,0 +1,36 @@
+export type Input = Marko.HTML.Div &
+  (
+    | { status?: undefined; a11yText?: undefined }
+    | {
+        status: "attention" | "confirmation" | "information" | "warning";
+        /** Accessible name for the status icon, such as `"Attention"`. */
+        a11yText: string;
+      }
+  );
+
+<const/{ class: inputClass, status, a11yText, content, ...htmlInput }=input>
+
+<div
+  ...htmlInput
+  class=["inline-notice", status && `inline-notice--${status}`, inputClass]
+>
+  <if=status>
+    <span class="inline-notice__header">
+      <if=status === "attention">
+        <evo-icon-attention-filled-16 a11yText=a11yText/>
+      </if>
+      <else-if=status === "confirmation">
+        <evo-icon-confirmation-filled-16 a11yText=a11yText/>
+      </else-if>
+      <else-if=status === "information">
+        <evo-icon-information-filled-16 a11yText=a11yText/>
+      </else-if>
+      <else>
+        <evo-icon-attention-triangle-filled-16 a11yText=a11yText/>
+      </else>
+    </span>
+  </if>
+  <div class="inline-notice__main">
+    <${content}/>
+  </div>
+</div>
