@@ -10,7 +10,7 @@ interface Properties {
 }
 
 const properties: Properties = {
-  priority: ["primary", "secondary", "delete"],
+  emphasis: ["primary", "secondary", "tertiary", "borderless"],
   size: ["large", "small"],
 };
 

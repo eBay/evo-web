@@ -1,17 +1,15 @@
 import IconButton from "<evo-icon-button>";
 import Button, { type Input as ButtonInput } from "<evo-button>";
+import FormButton from "<evo-form-button>";
 import { type Item as FakeMenuItem } from "<evo-fake-menu>";
 export interface Input extends Marko.HTML.Span {
   open?: boolean;
   openChange?: (open: boolean) => void;
   collapseOnSelect?: boolean;
   variant?: "form" | "button" | "icon";
-  borderless?: boolean;
-  priority?: "primary" | "secondary" | "tertiary" | "delete" | "none";
+  emphasis?: ButtonInput["emphasis"];
   size?: ButtonInput["size"];
-  transparent?: boolean;
   disabled?: boolean;
-  noToggleIcon?: boolean;
   a11yText?: string;
   label?: Marko.AttrTag<Marko.HTML.Span>;
   reverse?: boolean;
@@ -22,14 +20,12 @@ export interface Input extends Marko.HTML.Span {
 }
 const/{
   class: inputClass,
-  noToggleIcon,
   reverse,
   detachPopover,
   fixWidth,
   flip,
-  borderless,
   size,
-  priority: inputPriority,
+  emphasis,
   disabled,
   variant,
   item: items,
@@ -37,7 +33,6 @@ const/{
   open: inputOpen,
   openChange,
   collapseOnSelect,
-  transparent: inputTransparent,
   a11yText,
   onKeyDown,
   onFocusOut,
@@ -46,25 +41,9 @@ const/{
 
 let/open:=input.open
 
-const/{ tagName, transparent, priority }=(() => {
-  let priority = null;
-  let transparent;
-  let tagName;
-
-  if (variant === "icon") {
-    tagName = IconButton;
-    transparent = inputTransparent;
-  } else {
-    tagName = Button;
-    priority = inputPriority;
-  }
-
-  return {
-    tagName,
-    transparent,
-    priority,
-  };
-})()
+const/tagName=(
+  variant === "icon" ? IconButton : variant === "form" ? FormButton : Button
+)
 
 evo-expander/expander
   ,open=open
@@ -89,10 +68,7 @@ span/$root
   }
   ${tagName as any}.fake-menu-button__button
     ,size=size
-    ,priority=priority as ButtonInput["priority"]
-    ,borderless=borderless
-    ,variant=(variant === "form" ? ("form" as any) : undefined)
-    ,transparent=transparent
+    ,emphasis=emphasis
     ,aria-expanded=expander.ariaExpanded
     ,aria-label=a11yText
     ,disabled=disabled
@@ -107,7 +83,7 @@ span/$root
     else
       span
         ${input.content}
-      if=!noToggleIcon
+      if=variant !== "form"
         evo-icon-chevron-down-12
   evo-fake-menu/$fakeMenuEls
     ,style=expander.floatingStyles
